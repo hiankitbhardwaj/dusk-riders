@@ -178,6 +178,13 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
 .slim{flex-wrap:nowrap}#home .slim{gap:6px}#home .slim button{padding:8px 4px;white-space:nowrap}
 @media(max-width:600px){#home .slim{flex-wrap:wrap}#home .slim button{flex:1 1 30%}}
 
+/* ---------- choose and test keys ---------- */
+.guide kbd.lock{box-shadow:0 0 0 2px #fff}
+#controls .foot{background:#211225e6;border-radius:10px;padding:14px;width:min(560px,100%)}#controls .foot p{text-shadow:none}#controls .slim button{background:#ffffff1c}
+#kTest{background:#ffffff14;border-radius:8px;padding:11px 13px;display:grid;gap:7px}#kTest b{font-size:18px}#kHeld{font-weight:600;color:var(--sun)}#kTest div{display:flex;gap:8px;flex-wrap:wrap}#kTest span{padding:5px 10px;border-radius:5px;background:#ffffff1c;font-weight:600;font-size:15px}#kTest span.ok{background:#7be0a0;color:var(--ink)}
+#kList{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}#kList div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:15px}#kList button{min-width:92px;min-height:36px;padding:5px 9px;font-size:17px;background:var(--paper);color:var(--ink)}#kList button.wait{background:var(--sun)}#kNote{min-height:1.4em}
+@media(max-width:600px){#kList{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -197,8 +204,8 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
   <div class="foot">
     <div class="row duo"><button id="bPlay" class="main">Race bikes</button><button id="bBus" class="main">Drive a bus</button><button id="bTrain" class="main">Drive a train</button></div>
     <div class="trio"><button id="bFriends">Friends<small>Split screen or online</small></button><button id="bEndless">Endless<small id="bestTxt"></small></button><button id="bGarage">Garage<small id="bikeTxt"></small></button></div>
-    <div class="row slim"><button id="bTunes">Music</button><button id="bSfx" aria-pressed="true">Sound on</button><button id="bFull">Full screen</button><button id="bGuide" aria-pressed="true">Guide on</button><button id="bCloud" hidden>Google sync</button></div>
-    <p id="keys">The control guide shows the keys while you play. Press G to hide it or bring it back, C to change the view and P to pause.</p>
+    <div class="row slim"><button id="bTunes">Music</button><button id="bSfx" aria-pressed="true">Sound on</button><button id="bFull">Full screen</button><button id="bKeys">Controls</button><button id="bCloud" hidden>Google sync</button></div>
+    <p id="keys">The control guide shows the keys while you play. Press G to hide it or bring it back, and P to pause. Choose your own keys in Controls.</p>
   </div>
 </section>
 
@@ -254,7 +261,17 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
   <div class="foot"><p id="acState" role="status"></p><p id="acWhat">Sign in once and the game makes a Dusk Riders folder in your own Google Drive. Your coins, stars, bikes, buses and trains are saved there by themselves whenever you are online, and your PC and phone share them. The game can only see files it made.</p><button id="acGo" class="main">Sign in with Google</button><div class="row slim"><button id="acNow" hidden>Sync now</button><button id="acOut" hidden>Sign out</button></div></div>
 </section>
 
-<section id="pause" class="screen mid" hidden><div class="card"><h2 id="pTitle">Paused</h2><button id="pResume" class="main">Resume</button><div class="row"><button id="pRetry">Restart</button><button id="pQuit">Quit to menu</button></div><div class="row slim"><button id="pMusic">Music on</button><button id="pSfx">Sound on</button><button id="pGuide" aria-pressed="true">Guide on</button><button id="pNext" hidden>Next song</button></div></div></section>
+<section id="controls" class="screen" hidden>
+  <header><button id="kBack" class="back">Back</button><h2>Controls</h2><span></span></header>
+  <div class="foot">
+    <p>Tap gas or nitro once and it stays on. Tap it again, or brake, to stop. Holding works too, and so does a mouse click for nitro.</p>
+    <div id="kTest"><b>Test your keyboard</b><p id="kHeld"></p><div><span id="kLeft"></span><span id="kRight"></span></div><p>If one never works, your keyboard cannot send those keys together. Tap instead of holding, or give nitro another key below.</p></div>
+    <div id="kList"></div><p id="kNote" role="status"></p>
+    <div class="row slim"><button id="bGuide" aria-pressed="true">Guide on</button><button id="kReset">Usual keys</button></div><p>Version 8</p>
+  </div>
+</section>
+
+<section id="pause" class="screen mid" hidden><div class="card"><h2 id="pTitle">Paused</h2><button id="pResume" class="main">Resume</button><div class="row"><button id="pRetry">Restart</button><button id="pKeys">Controls</button><button id="pQuit">Quit to menu</button></div><div class="row slim"><button id="pMusic">Music on</button><button id="pSfx">Sound on</button><button id="pGuide" aria-pressed="true">Guide on</button><button id="pNext" hidden>Next song</button></div></div></section>
 
 <section id="result" class="screen mid" hidden><div class="card"><h2 id="rTitle"></h2><div id="rStars"></div><ol id="rBoard"></ol><table><tbody id="rRows"></tbody></table><button id="rNext" class="main"></button><div class="row"><button id="rRetry">Race again</button><button id="rGarage">Garage</button><button id="rMenu">Menu</button></div></div></section>
 
@@ -1761,7 +1778,7 @@ const Cloud = {
 const Guide = {
   // [what it does, [[key cap, key codes], ...]]
   KEYS: {
-    bike: [['Steer', [['←', 'ArrowLeft KeyA'], ['→', 'ArrowRight KeyD']]], ['Gas', [['↑', 'ArrowUp KeyW']]], ['Brake', [['↓', 'ArrowDown KeyS']]], ['Nitro: tap or hold', [['Shift', 'ShiftLeft ShiftRight'], ['Space', 'Space']]], ['Wheelie, flip', [['X', 'KeyX KeyQ']]], ['Camera', [['C', 'KeyC']]]],
+    bike: [['Steer', [['←', 'ArrowLeft KeyA'], ['→', 'ArrowRight KeyD']]], ['Gas: tap or hold', [['↑', 'ArrowUp KeyW']]], ['Brake', [['↓', 'ArrowDown KeyS']]], ['Nitro: tap or hold', [['Shift', 'ShiftLeft ShiftRight'], ['Space', 'Space']]], ['Wheelie, flip', [['X', 'KeyX KeyQ']]], ['Camera', [['C', 'KeyC']]]],
     bus: [['Steer', [['←', 'ArrowLeft KeyA'], ['→', 'ArrowRight KeyD']]], ['Go', [['↑', 'ArrowUp KeyW']]], ['Brake, reverse', [['↓', 'ArrowDown KeyS']]], ['Signal', [['Q', 'KeyQ'], ['E', 'KeyE']]], ['Doors', [['Space', 'Space']]], ['Horn', [['H', 'KeyH']]], ['Camera', [['C', 'KeyC']]]],
     train: [['Power', [['↑', 'ArrowUp KeyW']]], ['Brake', [['↓', 'ArrowDown KeyS']]], ['Doors', [['Space', 'Space']]], ['Answer warning', [['Q', 'KeyQ']]], ['Horn', [['H', 'KeyH']]], ['Camera', [['C', 'KeyC']]]],
     one: [['Steer', [['A', 'KeyA'], ['D', 'KeyD']]], ['Gas, brake', [['W', 'KeyW'], ['S', 'KeyS']]], ['Nitro', [['Shift', 'ShiftLeft'], ['Space', 'Space']]], ['Wheelie', [['Q', 'KeyQ']]], ['Camera', [['C', 'KeyC']]]],
@@ -1769,13 +1786,78 @@ const Guide = {
   },
   TAP: { bike: 'Hold Gas to ride and steer with the arrows. Hold Nitro for speed, Wheelie for tricks.', bus: 'Hold Go to drive and steer with the arrows. Small arrows at the top signal. Doors when stopped.', train: 'Hold Power to speed up, Brake to slow down. Doors at the platform. Rails do the steering.' },
   html(kind) {
-    const solo = kind in this.TAP, rows = this.KEYS[kind].map(([t, caps]) => `<div><span>${caps.map(([c, codes]) => `<kbd data-c="${codes}">${c}</kbd>`).join('')}</span>${t}</div>`).join('');
+    const solo = kind in this.TAP, rows = this.KEYS[kind].map(([t, caps]) => `<div><span>${caps.filter(([, codes]) => !(kind === 'bike' && codes === 'Space' && Keys.mine.nitro === 'Space')).map(([c, codes]) => `<kbd data-c="${codes}">${this.cap(kind, c, codes)}</kbd>`).join('')}</span>${t}</div>`).join('');
     return `<div class="guide board2" aria-hidden="true">${rows}${kind === 'two' ? '' : '<div><span><kbd data-c="KeyG">G</kbd></span>Hide this guide</div>'}</div>${solo ? `<div class="guide tap" aria-hidden="true">${this.TAP[kind]}</div>` : ''}`;
   },
+  cap(kind, c, codes) { if (!(kind in this.TAP)) return c; const a = Keys.ACTS.find(x => x[2] === codes.split(' ')[0] && x[3].split(' ').includes(kind)); return a && Keys.mine[a[0]] ? Keys.name(Keys.mine[a[0]]).replace('<', '&lt;') : c; },
+  redraw() { const b = document.querySelector('.hud .board2'); if (!b || G.players.length > 1) return; const t = document.createElement('template'); t.innerHTML = this.html(Keys.mode()); b.replaceWith(t.content.firstChild); this.was = ''; },
+  // A white ring marks gas or nitro that is staying on by itself.
+  lock(p, gas, nitro) { if (p.k) return; const s = (gas ? 'g' : '') + (nitro ? 'n' : ''); if (s === this.was) return; this.was = s; const g = document.querySelector('.guide'); if (g) g.querySelectorAll('kbd').forEach(k => k.classList.toggle('lock', !!(/ArrowUp|KeyW/.test(k.dataset.c) ? gas : /Shift|Space/.test(k.dataset.c) && nitro))); },
   light(code, on) { document.querySelectorAll('.guide kbd').forEach(k => { if (k.dataset.c.split(' ').includes(code)) k.classList.toggle('on', on); }); },
   dark() { document.querySelectorAll('.guide kbd.on').forEach(k => k.classList.remove('on')); },
   draw() { document.body.classList.toggle('noguide', !save.guide); for (const id of ['bGuide', 'pGuide']) { $(id).textContent = 'Guide ' + (save.guide ? 'on' : 'off'); $(id).setAttribute('aria-pressed', save.guide); } },
   flip() { save.guide = !save.guide; store(); this.draw(); },
+};
+
+</script>
+<script>
+// Choosing and testing keys. The choice belongs to this computer's keyboard, so it is kept here and not sent to Google sync.
+'use strict';
+
+const Keys = {
+  // [action, what it does, the key the game understands, where it applies]
+  ACTS: [['left', 'Steer left', 'ArrowLeft', 'bike bus'], ['right', 'Steer right', 'ArrowRight', 'bike bus'], ['up', 'Gas, power', 'ArrowUp', 'bike bus train'], ['down', 'Brake', 'ArrowDown', 'bike bus train'], ['nitro', 'Nitro', 'ShiftLeft', 'bike'], ['wheel', 'Wheelie, flip', 'KeyX', 'bike'], ['doors', 'Bus and train doors', 'Space', 'bus train'], ['sigl', 'Signal left, answer warning', 'KeyQ', 'bus train'], ['sigr', 'Signal right', 'KeyE', 'bus'], ['horn', 'Horn', 'KeyH', 'bus train'], ['view', 'Camera', 'KeyC', 'bike bus train']],
+  FIXED: { Escape: 'pauses the game', KeyP: 'pauses the game', KeyG: 'hides the guide', KeyN: 'skips a song', KeyR: 'restarts from the pause screen' },
+  mine: {}, held: {}, phys: new Set(), wait: null, seen: new Set(), upAt: 0, blocks: 0,
+  load() { try { const o = JSON.parse(localStorage.getItem('dusk-riders-keys') || '{}'); for (const [a] of this.ACTS) if (typeof o[a] === 'string' && /^\w{1,24}$/.test(o[a])) this.mine[a] = o[a]; } catch (e) { /* use the usual keys */ } },
+  keep() { try { localStorage.setItem('dusk-riders-keys', JSON.stringify(this.mine)); } catch (e) { /* private window */ } },
+  mode() { return G.train ? 'train' : G.bus ? 'bus' : 'bike'; },
+  map(code, mode = this.mode()) {
+    if (G.players.length > 1) return code; // split screen shares one keyboard, so its keys are fixed
+    for (const [a, , to, where] of this.ACTS) if (this.mine[a] === code && where.split(' ').includes(mode)) return to;
+    return code === 'MouseLeft' ? (mode === 'bike' ? 'ShiftLeft' : code) : code;
+  },
+  press(code) { const to = this.held[code] || this.map(code); this.held[code] = to; this.phys.add(code); return to; },
+  lift(code) { const to = this.held[code] || code; delete this.held[code]; this.phys.delete(code); return { to, still: Object.values(this.held).includes(to) }; },
+  clear() { this.held = {}; this.phys.clear(); },
+  name(c) { return { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', ShiftLeft: 'Shift', ShiftRight: 'Right Shift', MouseLeft: 'Left click', MouseRight: 'Right click', Period: '.', Comma: ',', Slash: '/', Semicolon: ';', Quote: "'", BracketLeft: '[', BracketRight: ']', Backslash: '\\', Minus: '-', Equal: '=', Backquote: '`' }[c] || c.replace(/^(Key|Digit)/, '').replace(/^Numpad/, 'Num '); },
+  of(a) { return this.mine[a] || this.ACTS.find(x => x[0] === a)[2]; },
+  // A blocked key usually shows up the moment nitro is let go. Seeing that twice means this keyboard cannot send the set.
+  watch(code, to, down) {
+    const now = performance.now(); if (!down) { if (to === 'ShiftLeft' || to === 'Space') this.upAt = now - (this.nitroAt || now) > 350 ? now : 0; return; }
+    if (to === 'ShiftLeft' || to === 'Space') this.nitroAt = now; else if (/^(ArrowLeft|ArrowRight|KeyA|KeyD)$/.test(to) && this.upAt && now - this.upAt < 45 && G.players.length === 1 && this.mode() === 'bike') { this.upAt = 0; if (++this.blocks === 2) UI.pop(G.players[0], 'Your keyboard blocked a key', 'Tap nitro once, then steer'); }
+  },
+  open() { this.wait = null; this.seen.clear(); this.note = ''; this.draw(); UI.show('controls'); },
+  close() { this.wait = null; if (UI.paused) { Guide.redraw(); UI.show('pause'); } else UI.home(); },
+  draw() {
+    $('kList').innerHTML = this.ACTS.map(([a, t]) => `<div><span>${t}</span><button data-act="${a}" class="${this.wait === a ? 'wait' : ''}">${this.wait === a ? 'Press a key' : this.name(this.of(a)).replace('<', '&lt;')}</button></div>`).join('');
+    $('kNote').textContent = this.note; this.test();
+  },
+  test() {
+    const on = a => [...this.phys].some(c => { const to = this.map(c, 'bike'); return to === this.ACTS.find(x => x[0] === a)[2] || SOLO[a].includes(to); }), both = on('up') && on('nitro');
+    for (const d of ['left', 'right']) if (both && on(d)) this.seen.add(d);
+    $('kHeld').textContent = this.phys.size ? 'Arriving now: ' + [...this.phys].map(c => this.name(c)).join('  +  ') : 'Hold gas and nitro together, then press left, then right.';
+    for (const d of ['left', 'right']) { const e = $(d === 'left' ? 'kLeft' : 'kRight'); e.className = this.seen.has(d) ? 'ok' : ''; e.textContent = 'Gas + nitro + ' + d + (this.seen.has(d) ? ': works' : ': not seen yet'); }
+  },
+  bind(code) {
+    const a = this.wait; if (!a) return; if (code === 'Escape') { this.wait = null; this.note = ''; this.draw(); return; }
+    if (this.FIXED[code] || /^(F\d+|Tab|Meta|Control|Alt|CapsLock|ContextMenu|Unidentified$|$)/.test(code)) { this.note = this.FIXED[code] ? `${this.name(code)} ${this.FIXED[code]}. Choose another key.` : 'That key is used by the computer. Choose another key.'; this.draw(); return; }
+    const me = this.ACTS.find(x => x[0] === a), meets = x => x[3].split(' ').some(w => me[3].split(' ').includes(w)); let lost = null;
+    for (const x of this.ACTS) if (x[0] !== a && meets(x) && this.of(x[0]) === code) lost = x;
+    if (code === me[2]) delete this.mine[a]; else this.mine[a] = code;
+    if (lost) { const old = this.ACTS.find(x => x[0] === lost[0]); if (this.mine[lost[0]] === code) delete this.mine[lost[0]]; this.note = old[2] === code ? `${this.name(code)} was also ${lost[1].toLowerCase()}. Choose a new key for that too.` : `${lost[1]} went back to its usual key.`; } else this.note = 'Saved.';
+    this.wait = null; this.seen.clear(); this.keep(); this.draw();
+  },
+  wire(on) {
+    this.load(); on('bKeys', () => this.open()); on('pKeys', () => this.open()); on('kBack', () => this.close()); on('kReset', () => { this.mine = {}; this.wait = null; this.seen.clear(); this.note = 'Back to the usual keys.'; this.keep(); this.draw(); });
+    $('kList').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !this.just) { this.wait = this.wait === b.dataset.act ? null : b.dataset.act; this.note = this.wait ? 'Press the new key, or click the mouse. Esc cancels.' : ''; this.draw(); } });
+    const here = () => UI.screen === 'controls', eat = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+    addEventListener('keydown', e => { if (!here() || (e.code === 'Escape' && !this.wait)) return; if (/^(Tab|Enter)$/.test(e.code) && !this.wait) return; eat(e); if (e.repeat) return; if (this.wait) { this.bind(e.code); return; } this.phys.add(e.code); this.test(); }, true);
+    addEventListener('keyup', e => { if (here()) { eat(e); this.phys.delete(e.code); this.held = {}; keys[e.code] = 0; this.test(); } }, true);
+    const btn = e => e.button === 0 ? 'MouseLeft' : e.button === 2 ? 'MouseRight' : '';
+    addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || !here() || !btn(e)) return; if (this.wait && !e.target.closest('header,[data-act],#kReset,#bGuide')) { eat(e); this.bind(btn(e)); return; } if (!e.target.closest('button')) { this.phys.add(btn(e)); this.test(); } }, true);
+    addEventListener('pointerup', e => { if (here()) { this.phys.delete(btn(e)); this.test(); } }, true);
+  },
 };
 
 </script>
@@ -1799,6 +1881,8 @@ function readInput(p, two) {
   // Many keyboards cannot report Space with two arrow keys, so nitro need not be held: a quick tap keeps it running until the next tap, the brake, or an empty tank.
   const held = m.nitro.some(c => c[1] !== '-' && keys[c]); if (held && !p.nk) { p.nt = G.time; p.nw = !!p.latch; } if (!held && p.nk) p.latch = !p.nw && !!p.boosting && G.time - p.nt < .3;
   p.nk = held; if (p.latch && (!p.boosting || i.down || p.crash > 0 || G.state !== 'race')) p.latch = false; if (p.latch) i.nitro = 1;
+  // Gas works the same way on a bike: tap it and it stays on, so two arrow keys and nitro are never needed together.
+  if (!G.bus && !G.train) { const gas = m.up.some(c => c[1] !== '-' && keys[c]); if (gas && !p.gk) { p.gt = G.time; p.gw = !!p.gas; p.gas = false; } if (!gas && p.gk) p.gas = !p.gw && G.time - p.gt < .25; p.gk = gas; if (i.down || !['race', 'count'].includes(G.state)) p.gas = false; if (p.gas) i.up = 1; Guide.lock(p, p.gas, p.latch); }
   let pads = []; try { pads = [...(navigator.getGamepads ? navigator.getGamepads() : [])].filter(Boolean); } catch (e) { /* blocked in some frames */ }
   const pad = two ? (pads.length > 1 ? pads[p.k] : p.k === 1 ? pads[0] : null) : pads[0];
   if (pad) {
@@ -2757,7 +2841,7 @@ const UI = {
   screen: 'home', world: 0, sel: 0, paused: false, tryOn: null, gearKind: 'helmet', gearPick: null, tab: 'bike', way: 'same', hudEls: [],
 
   show(id) {
-    this.screen = id; for (const s of ['home', 'stages', 'bus', 'train', 'garage', 'friends', 'music', 'account', 'pause', 'result']) $(s).hidden = s !== id; $('hud').hidden = !(id === null || id === 'pause');
+    this.screen = id; for (const s of ['home', 'stages', 'bus', 'train', 'garage', 'friends', 'music', 'account', 'controls', 'pause', 'result']) $(s).hidden = s !== id; $('hud').hidden = !(id === null || id === 'pause');
     document.querySelectorAll('[data-coins]').forEach(e => { e.textContent = fmt(save.coins); }); document.querySelectorAll('[data-tokens]').forEach(e => { e.textContent = fmt(save.tokens); });
   },
   seg(id, items, cur, pick) { const box = $(id); box.innerHTML = items.map((t, i) => `<button data-i="${i}" aria-pressed="${i === cur}">${t}</button>`).join(''); box.onclick = e => { const b = e.target.closest('[data-i]'); if (b && !b.disabled) { Sound.play('click'); pick(+b.dataset.i); } }; },
@@ -2882,7 +2966,7 @@ const UI = {
     });
     let hint = '';
     if (p.hints) {
-      const T = document.body.classList.contains('touch'), H = [[0, T ? 'Hold Gas to ride. Let go and you slow down' : 'Hold the up arrow to ride. Let go and you slow down'], [215, T ? 'Bends throw you outwards. Steer into them with the arrows' : 'Bends throw you outwards. Steer into them with ← →'], [430, 'Pass close to vehicles to earn nitro'], [650, T ? 'Hold Nitro for a burst of speed' : 'Tap Shift for nitro, and tap again to stop'], [960, T ? 'On a straight, hold Wheelie, and let go before you tip over' : 'On a straight, hold X for a wheelie, and let go before you tip over'], [1330, T ? 'In the air, hold Wheelie to backflip and let go to level out' : 'In the air, hold X to backflip and let go to level out'], [1650, 'Violet tokens buy the rarest gear. Each race has three'], [1900, 'Ride behind a rival to catch their slipstream'], [2150, T ? 'Tap View to change the camera' : 'Press C to change the camera view']];
+      const T = document.body.classList.contains('touch'), H = [[0, T ? 'Hold Gas to ride. Let go and you slow down' : 'Tap the up arrow once to ride. Press the down arrow to brake'], [215, T ? 'Bends throw you outwards. Steer into them with the arrows' : 'Bends throw you outwards. Steer into them with ← →'], [430, 'Pass close to vehicles to earn nitro'], [650, T ? 'Hold Nitro for a burst of speed' : 'Tap Shift for nitro, and tap again to stop'], [960, T ? 'On a straight, hold Wheelie, and let go before you tip over' : 'On a straight, hold X for a wheelie, and let go before you tip over'], [1330, T ? 'In the air, hold Wheelie to backflip and let go to level out' : 'In the air, hold X to backflip and let go to level out'], [1650, 'Violet tokens buy the rarest gear. Each race has three'], [1900, 'Ride behind a rival to catch their slipstream'], [2150, T ? 'Tap View to change the camera' : 'Press C to change the camera view']];
       for (const [s, x] of H) if (p.s > s && p.s < s + 210) hint = x; if (p.s > 2380) { p.hints = false; save.taught2 = true; store(); }
     } else if (G.players.length > 1 && G.state === 'count') hint = p.k ? '↑ gas, ↓ brake, ← → steer, Enter nitro, . wheelie, / view' : 'W gas, S brake, A and D steer, Shift nitro, Q wheelie, C view';
     set(m.hint, hint);
@@ -2917,8 +3001,8 @@ const UI = {
     Models.build(); let n = 0; while (n < STAGES.length - 1 && save.stars[n] & 1) n++; UI.world = STAGES[n].w; UI.home(); Net.onChange = () => UI.onNet(); Net.init(); Cloud.init();
     const on = (id, f) => $(id).addEventListener('click', e => { Sound.start(); Sound.setMusic(save.music); Sound.setSfx(save.sfx); Sound.play('click'); f(e); }), tap = (id, attr, f) => $(id).addEventListener('click', e => { const b = e.target.closest(`[data-${attr}]`); if (b && !b.disabled) f(b.dataset[attr], b); });
     on('bPlay', () => UI.stages()); on('bEndless', () => UI.play({ mode: 'endless', stage: 0, level: save.level, cond: 'stage' })); on('bGarage', () => UI.garage()); on('bFriends', () => UI.friends()); on('bGo', () => UI.play({ mode: 'stage', stage: UI.sel, level: save.level, cond: save.cond }));
-    document.querySelectorAll('.back').forEach(b => b.addEventListener('click', () => { Sound.play('click'); if (UI.screen === 'friends') Net.leave(); UI.home(); }));
-    const mus = () => { save.music = !save.music; Sound.setMusic(save.music); store(); UI.audioLabels(); }, sfx = () => { save.sfx = !save.sfx; Sound.setSfx(save.sfx); store(); UI.audioLabels(); }; Tunes.wire(on); on('bGuide', () => Guide.flip()); on('pGuide', () => Guide.flip()); Guide.draw(); on('bMusic', mus); on('pMusic', mus); on('bSfx', sfx); on('pSfx', sfx);
+    document.querySelectorAll('.back:not(#kBack)').forEach(b => b.addEventListener('click', () => { Sound.play('click'); if (UI.screen === 'friends') Net.leave(); UI.home(); }));
+    const mus = () => { save.music = !save.music; Sound.setMusic(save.music); store(); UI.audioLabels(); }, sfx = () => { save.sfx = !save.sfx; Sound.setSfx(save.sfx); store(); UI.audioLabels(); }; Tunes.wire(on); on('bGuide', () => Guide.flip()); on('pGuide', () => Guide.flip()); Guide.draw(); Keys.wire(on); on('bMusic', mus); on('pMusic', mus); on('bSfx', sfx); on('pSfx', sfx);
     on('bFull', () => { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => { $('bFull').textContent = 'Not available here'; }); }); if (!document.documentElement.requestFullscreen) $('bFull').hidden = true;
     tap('stList', 's', i => { Sound.play('click'); UI.sel = +i; UI.stages(true); });
     const step = d => { G.menuBike = SHOP_ORDER[clamp(SHOP_ORDER.indexOf(G.menuBike) + d, 0, BIKES.length - 1)]; UI.garage(); }; on('gPrev', () => step(-1)); on('gNext', () => step(1)); on('gBuy', () => UI.buy()); tap('gItems', 'gear', id => { Sound.play('click'); UI.pickGear(id); });
@@ -2930,12 +3014,16 @@ const UI = {
     const after = f => () => Portal.adBreak(f); on('rNext', after(() => UI.next ? UI.play(UI.next) : UI.toMenu(() => { UI.way = 'net'; UI.friends(); }))); on('rRetry', after(() => UI.play(UI.last))); on('rGarage', () => { const { bus, train } = G; UI.toMenu(() => train ? TrainUI.open() : bus ? BusUI.open() : UI.garage()); }); BusUI.wire(on, tap); TrainUI.wire(on, tap); Cloud.wire(on); on('rMenu', () => { Net.leave(); UI.toMenu(); });
 
     const playing = () => ['race', 'count'].includes(G.state) && !UI.paused, typing = e => /^(INPUT|SELECT)$/.test(e.target.tagName);
+    const act = code => { if (playing() && G.bus && code === 'Space') Bus.door(); if (playing() && G.bus && code === 'KeyH') Bus.horn(); if (playing() && G.train) { if (code === 'Space') Train.door(); if (code === 'KeyH') Train.horn(); if (code === 'KeyQ') Train.answer(); } if (playing() && G.bus) { if (code === 'KeyQ') Bus.signalTo(-1); if (code === 'KeyE') Bus.signalTo(1); } if (playing() && code === 'KeyC') G.nextView(0); if (playing() && code === 'Slash' && G.players.length > 1) { G.nextView(1); } };
     addEventListener('keydown', e => {
-      if (GAME_KEYS.has(e.code) && !typing(e)) { keys[e.code] = 1; if (playing()) e.preventDefault(); } if (e.repeat) return; if (playing()) Guide.light(e.code, true); if (e.code === 'KeyG' && !typing(e) && (playing() || UI.paused)) Guide.flip();
-      if (playing() && G.bus && e.code === 'Space') Bus.door(); if (playing() && G.bus && e.code === 'KeyH') Bus.horn(); if (playing() && G.train) { if (e.code === 'Space') Train.door(); if (e.code === 'KeyH') Train.horn(); if (e.code === 'KeyQ') Train.answer(); } if (playing() && G.bus) { if (e.code === 'KeyQ') Bus.signalTo(-1); if (e.code === 'KeyE') Bus.signalTo(1); } if (playing() && e.code === 'KeyC') G.nextView(0); if (playing() && e.code === 'Slash' && G.players.length > 1) { e.preventDefault(); G.nextView(1); }
-      if (e.code === 'Escape' || (e.code === 'KeyP' && !typing(e))) { if (UI.paused) UI.resume(); else if (playing()) UI.pause(); else if (G.state === 'menu' && e.code === 'Escape' && UI.screen !== 'home') { if (UI.screen === 'friends') Net.leave(); UI.home(); } } if (e.code === 'KeyN' && playing() && Tunes.own()) Tunes.skip(); if (e.code === 'KeyR' && UI.paused && !G.net) UI.play(UI.last); // only from the pause screen: R sits next to E and D
+      const code = typing(e) ? e.code : Keys.press(e.code); if (GAME_KEYS.has(code) && !typing(e)) { keys[code] = 1; if (playing()) e.preventDefault(); } if (e.repeat) return; if (playing()) { Keys.watch(e.code, code, true); Guide.light(code, true); } if (e.code === 'KeyG' && !typing(e) && (playing() || UI.paused)) Guide.flip();
+      if (code === 'Slash' && playing()) e.preventDefault(); act(code);
+      if (e.code === 'Escape' || (e.code === 'KeyP' && !typing(e))) { if (UI.screen === 'controls') Keys.close(); else if (UI.paused) UI.resume(); else if (playing()) UI.pause(); else if (G.state === 'menu' && e.code === 'Escape' && UI.screen !== 'home') { if (UI.screen === 'friends') Net.leave(); UI.home(); } } if (e.code === 'KeyN' && playing() && Tunes.own()) Tunes.skip(); if (e.code === 'KeyR' && UI.screen === 'pause' && !G.net) UI.play(UI.last); // only from the pause screen: R sits next to E and D
     });
-    addEventListener('keyup', e => { keys[e.code] = 0; Guide.light(e.code, false); }); const drop = () => { for (const k in keys) keys[k] = 0; Guide.dark(); }; addEventListener('blur', drop);
+    const lift = c => { const { to, still } = Keys.lift(c); if (!still) { keys[to] = 0; Guide.light(to, false); } Keys.watch(c, to, false); }; addEventListener('keyup', e => lift(e.code)); const drop = () => { for (const k in keys) keys[k] = 0; Keys.clear(); Guide.dark(); };
+    // mouse buttons never clash with the keyboard, so a click works for nitro or any action you choose
+    addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || !playing() || e.target.closest('button') || G.players.length > 1) return; const c = ['MouseLeft', , 'MouseRight'][e.button]; if (!c) return; const to = Keys.map(c); if (to === c) return; Keys.press(c); if (GAME_KEYS.has(to)) keys[to] = 1; Guide.light(to, true); act(to); });
+    addEventListener('pointerup', e => { if (e.pointerType === 'mouse') lift(e.button === 2 ? 'MouseRight' : 'MouseLeft'); }); addEventListener('blur', drop);
     document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing() && !G.net) UI.pause(); else Sound.hush(true); } else if (!UI.paused) Sound.hush(false); });
     const touchMode = () => document.body.classList.add('touch'); if (matchMedia('(pointer:coarse)').matches) touchMode(); addEventListener('touchstart', touchMode, { once: true, passive: true });
     document.querySelectorAll('#touch button').forEach(b => { const k = 't-' + b.dataset.k, up = () => { keys[k] = 0; b.classList.remove('dn'); }; b.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = 1; b.classList.add('dn'); if (G.bus && k === 't-nitro') Bus.door(); if (G.train) { if (k === 't-nitro') Train.door(); if (k === 't-horn') Train.horn(); } try { b.setPointerCapture(e.pointerId); } catch (x) { /* synthetic */ } }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, up); });
