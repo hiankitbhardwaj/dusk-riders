@@ -185,6 +185,10 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
 #kList{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}#kList div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:15px}#kList button{min-width:92px;min-height:36px;padding:5px 9px;font-size:17px;background:var(--paper);color:var(--ink)}#kList button.wait{background:var(--sun)}#kNote{min-height:1.4em}
 @media(max-width:600px){#kList{grid-template-columns:1fr}}
 
+/* ---------- more ways to ride and drive ---------- */
+#stModes,#buShift{display:grid;grid-template-columns:repeat(3,1fr)}#stModes button,#buShift button{min-height:34px;padding:4px 6px;font-size:17px}#stModes button[aria-pressed=true],#buShift button[aria-pressed=true]{background:var(--sky);color:var(--ink)}
+.place.hot{color:#ff8d78;animation:warn2 .4s infinite alternate}@keyframes warn2{to{transform:scale(1.06)}}.place{transform-origin:0 50%}
+
 </style>
 </head>
 <body>
@@ -211,12 +215,12 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
 
 <section id="stages" class="screen" hidden>
   <header><button class="back">Back</button><h2 id="stWorld"></h2><div class="purse"><span class="coins"><i class="coin"></i><b data-coins>0</b></span></div></header>
-  <div class="foot"><div id="stTabs" class="seg" role="group" aria-label="World"></div><div id="stList"></div><div id="stInfo"></div><div id="stLevel" class="seg" role="group" aria-label="Difficulty"></div><div id="stCond" class="seg" role="group" aria-label="Weather and time"></div><p id="stNote"></p><button id="bGo" class="main">Start race</button></div>
+  <div class="foot"><div id="stModes" class="seg" role="group" aria-label="Way to ride"></div><div id="stTabs" class="seg" role="group" aria-label="World"></div><div id="stList"></div><div id="stInfo"></div><div id="stLevel" class="seg" role="group" aria-label="Difficulty"></div><div id="stCond" class="seg" role="group" aria-label="Weather and time"></div><p id="stNote"></p><button id="bGo" class="main">Start race</button></div>
 </section>
 
 <section id="bus" class="screen" hidden>
   <header><button class="back">Back</button><h2>Bus routes</h2><div class="purse"><span class="coins"><i class="coin"></i><b data-coins>0</b></span></div></header>
-  <div class="foot"><div id="buRoutes" role="group" aria-label="Route"></div><div id="buLevel" class="seg" role="group" aria-label="Difficulty"></div><p id="buNote"></p><div id="buBuses" class="seg" role="group" aria-label="Bus"></div><p id="buDesc"></p><div id="buPaint" role="group" aria-label="Paint colour"></div><div id="buHorn" class="seg" role="group" aria-label="Horn"></div><button id="buGo" class="main">Start driving</button></div>
+  <div class="foot"><div id="buRoutes" role="group" aria-label="Route"></div><div id="buLevel" class="seg" role="group" aria-label="Difficulty"></div><div id="buShift" class="seg" role="group" aria-label="Kind of trip"></div><p id="buNote"></p><div id="buBuses" class="seg" role="group" aria-label="Bus"></div><p id="buDesc"></p><div id="buPaint" role="group" aria-label="Paint colour"></div><div id="buHorn" class="seg" role="group" aria-label="Horn"></div><button id="buGo" class="main">Start driving</button></div>
 </section>
 
 <section id="train" class="screen" hidden>
@@ -267,7 +271,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
     <p>Tap gas or nitro once and it stays on. Tap it again, or brake, to stop. Holding works too, and so does a mouse click for nitro.</p>
     <div id="kTest"><b>Test your keyboard</b><p id="kHeld"></p><div><span id="kLeft"></span><span id="kRight"></span></div><p>If one never works, your keyboard cannot send those keys together. Tap instead of holding, or give nitro another key below.</p></div>
     <div id="kList"></div><p id="kNote" role="status"></p>
-    <div class="row slim"><button id="bGuide" aria-pressed="true">Guide on</button><button id="kReset">Usual keys</button></div><p>Version 8</p>
+    <div class="row slim"><button id="bGuide" aria-pressed="true">Guide on</button><button id="kReset">Usual keys</button></div><p>Version 9</p>
   </div>
 </section>
 
@@ -812,6 +816,7 @@ const fresh = () => ({
   best: 0, music: true, sfx: true, taught2: false, gear: Object.fromEntries(Object.keys(GEAR).map(k => [k, [GEAR[k].items[0][0]]])), wear: { ...PLAIN }, level: 1, cond: 'stage', name: '', tune: 'dhol', shuffle: false,
   view: 0, bus: 0, busOwned: [1, 0, 0, 0], busPaint: [0, 3, 0, 2], busStars: Array(15).fill(0), busRoute: 0, busLevel: 0, busView: 0, busHorn: 0,
   train: 0, trainOwned: [1, 0, 0, 0], trainPaint: [0, 3, 2, 1], trainStars: Array(18).fill(0), trainRoute: 0, trainLevel: 0, trainView: 0, guide: true,
+  race: 0, modeStars: Array(5 * STAGES.length).fill(0), times: STAGES.map(() => 0), shows: STAGES.map(() => 0), gates: STAGES.map(() => 0), busShift: 0, busDone: Array(25).fill(0), sights: 0,
 });
 let save = fresh();
 try {
@@ -1157,6 +1162,17 @@ const BUS_LEVELS = [
   { name: 'Medium', cars: 12, assist: .28, centre: .5, pace: .64, stops: 5, blocks: 3, bay: 6, gust: .95, hurt: 1, pay: 1.2, text: 'Normal traffic and a fair timetable' },
   { name: 'Hard', cars: 17, assist: .15, centre: .35, pace: .75, stops: 6, blocks: 5, bay: 4.5, gust: 1.45, hurt: 1.4, pay: 1.8, text: 'Heavy traffic, the least steering help, a tight timetable' },
 ];
+/* ---------- kinds of trip ---------- changes on top of the route and the difficulty: lim = km/h added, gap = distance between stops, pace = timetable, fare = pay */
+const BUS_SHIFTS = [
+  { id: '', name: 'Regular', text: '' },
+  { id: 'express', name: 'Express', lim: 20, gap: 2.1, pace: .85, fare: 2.4, stops: [3, 3, 4], text: 'Few stops, a higher speed limit and a tight timetable' },
+  { id: 'school', name: 'School bus', lim: 0, gap: 1, pace: .8, fare: 1.3, text: 'Children cross in front of you. Your stop arm halts all traffic while the doors are open' },
+  { id: 'night', name: 'Night bus', lim: 0, gap: 1.1, pace: .95, fare: 1.5, cars: .7, text: 'The last bus home, in the dark' },
+  { id: 'tour', name: 'City tour', lim: 0, gap: 1.35, pace: 1, fare: 1.6, text: 'No timetable. Pass each golden statue below 30 km/h so your guests can take photos' },
+  { id: 'free', name: 'Free drive', lim: 10, gap: 1, pace: 1, fare: 0, text: 'No stops, no timetable and no damage. Just drive' },
+];
+const BUS_STARS = { school: ['Every stop served', 'Never late', 'Comfort above 85%'], tour: ['Every stop served', 'Photos at every statue', 'Comfort above 90%'] };
+const TOUR_TALK = ['Look at that statue', 'My camera is full already', 'Could we stop for ice cream?', 'What a view', 'Best tour of the holiday'], KID_TALK = ['Are we there yet?', 'I forgot my homework', 'Can you honk the horn?', 'We have a maths test today', 'Can I sit at the back?'];
 const BUS_HORNS = ['City', 'Air horn', 'Highway tune', 'Party tune'];
 const BUS_TALK = {
   good: ['Lovely smooth driving', 'Best driver on this route', 'I might fall asleep, so comfy', 'You make this look easy'],
@@ -1411,6 +1427,299 @@ const Rail = {
     if (opt.buffer && here(opt.buffer)) for (const X of [-TX, TX]) at(opt.buffer, X, 0, () => { b.box(0, .4, 0, 2.8, 1.1, .6, RED, .15); for (const s of [-1, 1]) b.box(s * .8, 0, -.8, .25, 1.3, 1.6, DARK); b.box(0, .8, .32, 2.8, .25, .05, WHITE, .3); });
   },
 };
+
+</script>
+<script>
+// People with moving arms and legs: passengers, pedestrians, school children, the start marshal and the bus driver.
+// Forward is -z, feet are at y = 0. Far away, one still model stands in for the moving one.
+'use strict';
+
+// shirt, trousers, skin, hair, height, extra
+const LOOKS = [
+  ['#e23b2e', '#26355c', '#c68a62', '#1a1412', 1, 'bag'], ['#f2b01e', '#23262e', '#8a5a3c', '#120e0d', 1.04, 'cap'], ['#2f6fdd', '#4a4038', '#e6b48c', '#5b3a22', .97, 'long'], ['#1c8a72', '#2b2a35', '#c68a62', '#1a1412', 1.02, ''], ['#e0318c', '#30343f', '#a8744e', '#120e0d', .94, 'long'],
+  ['#f4f1ea', '#3b4a63', '#5f3d2a', '#0f0c0b', 1.05, 'bag'], ['#7c2f4f', '#23262e', '#e6b48c', '#8a8580', .96, 'bun'], ['#d8662b', '#26355c', '#8a5a3c', '#1a1412', 1, 'cap'], ['#5b3fa8', '#3a3a44', '#c68a62', '#2a1a12', .98, 'long'], ['#8fa3ad', '#2a2a31', '#a8744e', '#1a1412', 1.03, 'bag'],
+];
+const DRIVER = ['#dfe6ee', '#23262e', '#a8744e', '#1a1412', 1, 'driver'];
+
+const xf = (m, p) => [m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]];
+// matrix that lays a part built along +y, `len` long, from a to b
+function bone(a, b, len) {
+  const v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...v) || 1e-4, d = v.map(q => q / l), u = norm(cross(d, Math.abs(d[2]) > .9 ? [1, 0, 0] : [0, 0, 1])), w = cross(u, d), k = l / len;
+  return [u[0], u[1], u[2], 0, d[0] * k, d[1] * k, d[2] * k, 0, w[0], w[1], w[2], 0, a[0], a[1], a[2], 1];
+}
+// where the elbow or knee goes when a limb of two parts reaches from a to c
+function joint(a, c, l1, l2, pole) {
+  const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], L = Math.hypot(...v) || 1e-4, d = v.map(q => q / L), k = Math.min(L, (l1 + l2) * .999), x = clamp((l1 * l1 - l2 * l2 + k * k) / (2 * k), -l1, l1), h = Math.sqrt(Math.max(0, l1 * l1 - x * x)), t = dot(pole, d), n = norm([pole[0] - d[0] * t, pole[1] - d[1] * t, pole[2] - d[2] * t]), q = L > l1 + l2 ? L * l1 / (l1 + l2) : x;
+  return [a[0] + d[0] * q + n[0] * h, a[1] + d[1] * q + n[1] * h, a[2] + d[2] * q + n[2] * h];
+}
+
+const People = {
+  HIP: .86, SH: 1.38,
+  // each part is built around the joint it hangs from
+  PARTS: {
+    thigh(b, c) { b.limb([0, 0, 0], [0, -.42, 0], .092, .07, c.legs, 7); b.ball(0, -.42, 0, .07, .07, .07, c.legs, 6); },
+    shin(b, c) { b.limb([0, 0, 0], [0, -.38, 0], .068, .05, c.legs, 7); b.box(0, -.44, -.04, .095, .085, .25, INK); },
+    arm(b, c) { b.ball(0, 0, 0, .075, .07, .07, c.shirt, 7); b.limb([0, 0, 0], [0, -.27, 0], .064, .05, c.shirt, 7); },
+    fore(b, c) { b.ball(0, 0, 0, .05, .05, .05, c.skin, 6); b.limb([0, 0, 0], [0, -.24, 0], .045, .035, c.skin, 7); b.ball(0, -.28, 0, .036, .055, .045, c.skin, 6); },
+  },
+  body(b, c, extra) { // from the hips up, origin at the hips
+    const hair = c.hair, y = -this.HIP; b.ball(0, .02, 0, .155, .12, .12, c.legs, 9); b.limb([0, .04, 0], [0, .34, 0], .135, .165, c.shirt, 9); b.limb([0, .34, 0], [0, .52, 0], .165, .12, c.shirt, 9); b.ball(0, .47, 0, .2, .09, .11, c.shirt, 9); b.limb([0, .5, 0], [0, .66, 0], .05, .05, c.skin, 6);
+    if (extra === 'bag') { b.ext([[.1, .08], [.12, .46], [.24, .42], [.27, .1]], .14, hex('#3b5a7a'), 0, .85); for (const s of [-1, 1]) b.box(s * .11, .1, -.125, .035, .4, .02, hex('#3b5a7a')); }
+    if (extra === 'driver') { b.box(0, .18, -.155, .05, .3, .02, hex('#26355c')); }
+  },
+  head(b, c, extra) { // origin at the neck
+    b.ball(0, .13, 0, .1, .13, .115, c.skin, 10); b.ball(0, .16, .025, .108, .115, .115, c.hair, 9); b.ball(0, .12, -.115, .018, .025, .02, c.skin, 5); for (const s of [-1, 1]) b.ball(s * .038, .15, -.103, .014, .016, .012, INK, 5);
+    if (extra === 'cap' || extra === 'driver') { const k = hex(extra === 'cap' ? '#d5402c' : '#1c2740'); b.ball(0, .21, .005, .117, .07, .125, k, 9); b.box(0, .19, -.13, .15, .015, .1, k); }
+    if (extra === 'long') { b.ball(0, .05, .07, .1, .15, .06, c.hair, 8); } if (extra === 'bun') b.ball(0, .26, .09, .055, .055, .055, c.hair, 7);
+  },
+
+  /* ---------- poses ---------- legs: [hip, knee]; arms: [forward, outward, elbow]. Angles in radians */
+  still: { l: [0, 0], r: [0, 0], al: [.05, .1, .15], ar: [.05, .1, .15] },
+  walk(ph, k = 1) { const s = Math.sin(ph), c = Math.cos(ph); return { l: [.5 * s * k, (.12 + .8 * Math.max(0, c)) * k], r: [-.5 * s * k, (.12 + .8 * Math.max(0, -c)) * k], al: [-.5 * s * k, .08, .25 + .35 * k], ar: [.5 * s * k, .08, .25 + .35 * k], bob: -.03 * Math.abs(s) * k, pitch: .05 * k }; },
+  idle(t, m) { // shifting weight, looking about, some on the phone
+    const w = Math.sin(t * .6 + m * 1.9), phone = m % 3 === 1; return { l: [.05 * w, .08 + .08 * w], r: [-.05 * w, .08 - .08 * w], al: [.05, .1, .2], ar: phone ? [.45, -.1, 1.9] : [.05 + .05 * w, .1, .25], roll: .035 * w, yaw: phone ? .1 : .7 * Math.sin(t * .37 + m) * Math.max(0, Math.sin(t * .21 + m * 2.3)), nod: phone ? -.45 : 0, bob: .004 * Math.sin(t * 1.7 + m) };
+  },
+  hail(t, m) { return { l: [.1, .1], r: [-.12, .05], al: [.05, .12, .2], ar: [.35, 2.35 + .3 * Math.sin(t * 7 + m), .25], roll: -.05, yaw: -.4, bob: 0 }; },
+  cheer(t, m) { const j = Math.abs(Math.sin(t * 5 + m)); return { l: [.12 * (1 - j), .3 * (1 - j)], r: [.12 * (1 - j), .3 * (1 - j)], al: [.2, 2.5 + .3 * j, .35], ar: [.2, 2.5 + .3 * j, .35], bob: .14 * j }; },
+  sit: { l: [1.45, 1.4], r: [1.45, 1.4], al: [.5, .06, .8], ar: [.45, .06, .9] },
+  flag(t) { return { l: [.1, .1], r: [-.1, .05], al: [.05, .15, .2], ar: [.3, 2.2 + .7 * Math.sin(t * 6), .1], yaw: 0 }; },
+
+  layout(P, sitting = false) { // [part, matrix] for a pose, standing on the ground
+    const M = Mat, out = [], root = M.T(0, (sitting ? 0 : this.HIP) + (P.bob || 0), 0), up = M.chain(root, M.RZ(P.roll || 0), M.RX(-(P.pitch || 0)));
+    out.push(['body', up], ['head', M.chain(up, M.T(0, .6, 0), M.RY(P.yaw || 0), M.RX(P.nod || 0))]);
+    for (const [s, k, a] of [[-1, P.l, P.al], [1, P.r, P.ar]]) {
+      const h = M.chain(root, M.T(s * .09, 0, 0), M.RX(k[0])), q = M.chain(up, M.T(s * .205, .5, 0), M.RZ(s * a[1]), M.RX(a[0]));
+      out.push(['thigh', h], ['shin', M.chain(h, M.T(0, -.42, 0), M.RX(-k[1]))], ['arm', q], ['fore', M.chain(q, M.T(0, -.27, 0), M.RX(a[2]))]);
+    } return out;
+  },
+  statue(look, pose, sitting) { const b = new Builder(), c = this.dye(look); for (const [k, m] of this.layout(pose, sitting)) { b.at(Mat.mul(Mat.S(look[4]), m)); (this.PARTS[k] || this[k]).call(this, b, c, look[5]); } b.at(null); return b; },
+  dye: k => ({ shirt: hex(k[0]), legs: hex(k[1]), skin: hex(k[2]), hair: hex(k[3]) }),
+  // m: where the person stands; i: which look; size below 1 for a child
+  draw(m, i, pose, size = 1, cast = true, sitting = false) {
+    const L = i < 0 ? DRIVER : LOOKS[i], c = this.tone[i < 0 ? 10 : i], q = this.meshes[i < 0 ? 10 : i], g = Mat.mul(m, Mat.S(L[4] * size));
+    for (const [k, a] of this.layout(pose, sitting)) { const n = Mat.mul(g, a); if (q[k]) Gfx.draw(q[k], n, null, null, cast); else Gfx.draw(this.limbs[k], n, k === 'arm' ? c.shirt : k === 'fore' ? c.skin : c.legs, null, cast); }
+  },
+};
+
+{
+  const base = Models.build;
+  Models.build = function () {
+    base.call(this); const m = f => { const b = new Builder(); f(b); return Gfx.mesh(b); }, all = [...LOOKS, DRIVER], T = { shirt: TINT, legs: TINT, skin: TINT, hair: TINT };
+    People.tone = all.map(People.dye); People.meshes = all.map((k, i) => ({ body: m(b => People.body(b, People.tone[i], k[5])), head: m(b => People.head(b, People.tone[i], k[5])) }));
+    People.limbs = {}; for (const k in People.PARTS) People.limbs[k] = m(b => People.PARTS[k](b, T));
+    this.people = LOOKS.map(k => Gfx.mesh(People.statue(k, People.still, false))); this.peopleSit = LOOKS.map(k => Gfx.mesh(People.statue(k, People.sit, true)));
+    // head and shoulders seen through a window: flattened when drawn, and darker because it sits behind glass
+    this.busts = all.map((k, i) => m(b => { const c = {}, t = People.tone[i]; for (const q in t) c[q] = t[q].map(v => v * .5 + .012); b.limb([0, 0, 0], [0, .24, 0], .16, .12, c.shirt, 9); b.ball(0, .19, 0, .2, .09, .12, c.shirt, 9); b.limb([0, .2, 0], [0, .36, 0], .05, .05, c.skin, 6); for (const s of [-1, 1]) b.limb([s * .19, .2, 0], [s * .22, 0, -.03], .06, .05, c.shirt, 7); b.at(Mat.T(0, .32, 0)); People.head(b, c, k[5]); b.at(null); }));
+    this.fist = m(b => { b.ball(0, 0, 0, .046, .04, .05, TINT, 12); for (let i = 0; i < 4; i++) b.ball(-.03 + i * .02, .022, -.032, .012, .016, .022, TINT, 7); b.ball(0, .03, .02, .03, .016, .016, TINT, 7); });
+    this.stopArm = m(b => { b.box(.24, .06, 0, .5, .05, .04, STEEL, 5); for (const s of [-1, 1]) for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * TAU, c = (i + 1.5) / 8 * TAU, P = (t, r) => [.62 + Math.cos(t) * r, .08 + Math.sin(t) * r, s * .02]; b.tri([.62, .08, s * .021], P(a, .31), P(c, .31), WHITE, .3); b.tri([.62, .08, s * .026], P(a, .27).map((v, j) => j === 2 ? s * .026 : v), P(c, .27).map((v, j) => j === 2 ? s * .026 : v), RED, .45); } for (const s of [-1, 1]) b.box(.62, .045, s * .03, .36, .08, .01, WHITE, .5); });
+    this.flag = m(b => { b.limb([0, 0, 0], [0, .95, 0], .014, .012, STEEL, 5); for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) b.quad([i * .1, .5 + j * .11, Math.sin(i) * .03], [i * .1 + .1, .5 + j * .11, Math.sin(i + 1) * .03], [i * .1 + .1, .61 + j * .11, Math.sin(i + 1) * .03], [i * .1, .61 + j * .11, Math.sin(i) * .03], (i + j) % 2 ? INK : WHITE, .2); });
+    this.statue = m(b => { const g = hex('#d9a441'); b.box(0, -3, 0, 4.6, 3.5, 4.6, hex('#b9b2a4')); b.box(0, .5, 0, 3.4, 1.3, 3.4, hex('#d6cfc0')); b.at(Mat.chain(Mat.T(0, 1.8, 0), Mat.S(3.1))); const c = { shirt: g, legs: g, skin: g, hair: g }; for (const [k, a] of People.layout({ l: [.1, .1], r: [-.15, .05], al: [.1, .25, .5], ar: [.3, 2.5, .2] })) { b.at(Mat.chain(Mat.T(0, 1.8, 0), Mat.S(3.1), a)); (People.PARTS[k] || People[k]).call(People, b, c, ''); } b.at(null); });
+  };
+}
+
+</script>
+<script>
+// The moving bike rider: hangs off in bends, tucks in for speed, sits up to brake, puts a foot down, stands in the air, celebrates and tumbles.
+// Also the bike's suspension, tyre marks, wheelspin smoke, exhaust pops and brake light.
+'use strict';
+
+const HAND_Y = [1.09, 1.16, .95, .95, 1.12, 1.09, .99, .95, .96]; // where the grips are on each bike style
+
+const Rider = {
+  SH: sp => [.2, 1.4 + (sp ? -.05 : .06), sp ? -.06 : .1], UP: .3, LOW: sp => sp ? .3 : .41, THIGH: .46, SHIN: .56, HIP: [0, .96, .3],
+  fresh: () => ({ hang: 0, tuck: 0, foot: 0, stand: 0, cheer: 0, sup: 0, look: 0, sus: 0, susV: 0, pitch: 0, acc: 0, pv: 0, wasY: 0, turn: 0, pop: 0 }),
+
+  /* ---------- movement, once per step for every rider ---------- */
+  step(o, dt) {
+    const g = o.rig || (o.rig = this.fresh()), me = !!o.inp, up = o.y > .15 && o.crash <= 0; let a = (o.v - g.pv) / dt; if (Math.abs(a) > 60) a = 0; g.pv = o.v; g.acc = damp(g.acc, a, 8, dt); const d = (k, v, r) => { g[k] = damp(g[k], v, r, dt); };
+    const lean = o.lean || 0, braking = g.acc < -9 && o.v > 8, fast = clamp(o.v / 25, 0, 1);
+    if (o.fin && o.win === undefined) o.win = G.race && G.race !== 'ko' ? !!Modes.win : G.order().indexOf(o) < 3;
+    d('hang', clamp(lean * 1.25, -.85, .85) * fast, 7); d('tuck', o.wh > .2 ? -.55 : braking ? -.8 : o.boosting ? 1 : smooth(42, 74, o.v) * .65, 5); d('foot', o.v < 2.5 && !up ? 1 : 0, 6); d('stand', up ? 1 : 0, 9);
+    d('cheer', o.fin && o.win && o.state !== 'race' ? 1 : 0, 4); d('sup', up && o.trickAir ? 1 : 0, o.trickAir ? 8 : 12); d('turn', me ? o.steer * (o.v < 14 ? .3 : .1) : lean * .1, 8);
+    // head: into the bend, or a quick glance over the shoulder at whoever is close behind
+    let look = clamp(lean * 1.1, -.7, .7); if (!me && G.players[0] && !o.fin) { const b = o.s - G.players[0].s; if (b > 2 && b < 14 && (G.time * .23 + (o.skill || 0) * 37) % 1 < .16) look = (G.players[0].x > o.x ? 1 : -1) * 1.5; } if (o.v < 1 && o.y < .1) look = Math.sin(G.time * .9 + (o.bold || 0) * 9) * .5; d('look', look, 7);
+    // suspension: a damped spring, pushed by landings, bumps, brakes and power
+    if (g.wasY > .3 && o.y <= .05) g.susV += 1.5; g.wasY = o.y; if (!calm && o.v > 6 && o.y < .05) g.susV += (Math.random() - .5) * Math.min(o.v, 60) * .012; g.susV += (-g.sus * 260 - g.susV * 17) * dt; g.sus = clamp(g.sus + g.susV * dt, -.05, .11); d('pitch', up ? .03 : clamp(g.acc * .0042, -.07, .045), 9);
+    if (!me || o.crash > 0) return;
+    // tyre marks and smoke from wheelspin and hard braking
+    const launch = o.inp.up && o.v < 17 && g.acc > 7 && o.state === 'race' && G.state === 'race', slide = o.inp.down && o.v > 14 && !o.air; g.brake = o.inp.down && !o.air && G.state === 'race' && o.state === 'race' ? 1 : 0;
+    if ((launch || slide) && o.y < .05 && !(Math.abs(o.s - g.markS) < .85)) { g.markS = o.s; G.marks.push({ s: o.s - .6, x: o.x }); if (G.marks.length > 80) G.marks.shift(); }
+    if ((launch || slide) && o.y < .05 && Math.random() < dt * 40) G.puff(o.s - .8, o.x, .12, G.cond.id === 'snow' ? [.85, .9, 1] : [.62, .6, .6], .22, .3);
+    // the exhaust pops when you shut the throttle at speed
+    const gas = o.inp.up || o.boosting; if (g.gas && !gas && o.v > 26 && !BIKES[o.look.bike].electric) g.pop = .35; g.gas = gas; if (g.pop > 0) { const w = g.pop; g.pop -= dt; if ((w * 11 | 0) !== (g.pop * 11 | 0) && Math.random() < .75) { for (let i = 0; i < 4; i++) G.parts.push({ p: G.track.pos(o.s - 1 - i * .1, o.x + .2, .56 + o.y), v: [0, .2, 0], t: .09, l: .09, c: [1.6, .7, .2], z: .13 - i * .02, g: 0, a: 0 }); Sound.burst(.07, 700, 160, .16, 1.2); } }
+  },
+  body(m, o) { const g = o && o.rig; return g ? Mat.chain(m, Mat.T(0, -g.sus, 0), Mat.T(0, .45, .1), Mat.RX(g.pitch), Mat.T(0, -.45, -.1)) : m; },
+
+  /* ---------- drawing ---------- */
+  // m: the bike body, or the tumbling rider after a crash; only: 'arms' for the view from the saddle
+  draw(m, look, o, fall = 0, only = '') {
+    const M = Mat, g = o.rig || this.fresh(), st = BIKES[look.bike].style, sp = SPORT_STYLES.includes(st) ? 1 : 0, w = look.wear, D = (mesh, q) => Gfx.draw(mesh, M.mul(m, q), look.c, look.c2, !o.ghost, o.ghost ? .55 : 0), t = G.time, R = Models.rig, P = this.HIP, k = 1 - g.sup, hang = fall ? 0 : g.hang * k;
+    const breathe = Math.sin(t * 1.9 + (o.bold || 0) * 7) * .012 * g.foot, off = [hang * .2, -Math.abs(hang) * .05 + g.stand * .13 * k + g.sup * .5 + g.cheer * .1, g.sup * .62 - g.stand * .03 * k], bend = fall ? -.25 + Math.sin(fall * 9) * .3 : (-g.tuck * (sp ? .13 : .26) - g.stand * .16) * k - g.sup * .75 + g.cheer * .2 + breathe;
+    const L = M.chain(M.T(...off), M.T(...P), M.RZ(-hang * .42), M.RX(bend), M.T(-P[0], -P[1], -P[2])), S = this.SH(sp), low = this.LOW(sp), hy = HAND_Y[st];
+    if (!only) {
+      const neck = [0, S[1] + .08, S[2] - .1], H = M.chain(L, M.T(...neck), M.RY(-g.look), M.RZ(hang * .3), M.RX(-bend * .75 + g.cheer * .12), M.T(-neck[0], -neck[1], -neck[2])); D(R.torso[sp], L); D(R.head[sp], H);
+      if (w.helmet !== 'plain') D(Models.gear[w.helmet][sp], H); if (w.back !== 'none') { const wind = clamp((o.v || 0) / 40, .12, 1), q = [0, 1.3, S[2] + .16], fl = w.back === 'cape' ? Math.sin(t * 15) * .09 * wind + wind * .16 : w.back === 'flag' ? Math.sin(t * 19) * .03 * wind : w.back === 'wings' ? Math.sin(t * 5) * .05 : 0; D(Models.gear[w.back][sp], fl ? M.chain(L, M.T(...q), M.RX(-fl), M.T(-q[0], -q[1], -q[2])) : L); }
+    }
+    for (const s of [-1, 1]) {
+      const a = xf(L, [s * S[0], S[1], S[2]]); let h = [s * .31, hy, -.36 + s * g.turn * .16]; if (fall) h = [s * (.62 + .12 * Math.sin(fall * 11)), 1.45 + .4 * Math.sin(fall * 13 + s), -.05 + .35 * Math.cos(fall * 10 + s * 2)]; else if (g.cheer > .02 && s > 0) { const q = g.cheer; h = [lerp(h[0], .46, q), lerp(h[1], 2 + Math.sin(t * 9) * .12, q), lerp(h[2], .12, q)]; }
+      const e = joint(a, h, this.UP, low, [s * (.8 + Math.max(0, hang * s)), -.55 + g.cheer * (s > 0 ? .8 : 0), .35]); if (!only) D(R.uarm, bone(a, e, this.UP)); D(sp ? R.fsport : R.farm, bone(e, h, low)); D(R.glove, M.T(...h)); if (only) continue;
+      const hip = [s * .1 + off[0], P[1] + off[1], P[2] - .02 + off[2]]; let f = st === 5 ? [s * .13, .45, -.05] : [s * .21, .42, .24]; if (fall) f = [s * .34, .3 + .28 * Math.sin(fall * 9 + s * 2), .2 + .42 * Math.cos(fall * 8 + s)]; else { if (s < 0 && g.foot > .01) { const q = g.foot; f = [lerp(f[0], -.47, q), lerp(f[1], .1, q), lerp(f[2], .1, q)]; } if (g.sup > .01) f = f.map((v, i) => lerp(v, [s * .14, hip[1] + .1 + Math.sin(t * 9 + s) * .04, hip[2] + .98][i], g.sup)); }
+      const kn = joint(hip, f, this.THIGH, this.SHIN, [s * (.42 + Math.max(0, hang * s) * 1.7), .55, -.7]); D(R.thigh, bone(hip, kn, this.THIGH)); D(R.shin, bone(kn, f, this.SHIN)); D(R.boot, M.chain(M.T(f[0], f[1] - .08, f[2] - .03), M.RX(g.sup * 1.2)));
+    }
+  },
+};
+
+{
+  const base = Models.build;
+  Models.build = function () {
+    base.call(this); const m = f => { const b = new Builder(); f(b); return Gfx.mesh(b); }, R = this.rig = { torso: [], head: [] };
+    for (const sp of [0, 1]) {
+      const z = sp ? -.06 : .1, y = sp ? -.05 : .06, mid = [0, 1.2 + y * .5, (.3 + z) / 2 + .04], sh = [0, 1.4 + y, z], hy = 1.62 + y, hz = z - .12;
+      R.torso.push(m(b => { b.limb([0, .95, .34], mid, .155, .18, TINT2, 11); b.limb(mid, sh, .18, .165, TINT2, 11); b.ball(...sh, .22, .12, .13, TINT2, 11); b.limb([0, 1.2 + y, (.3 + z) / 2 + .18], [0, 1.4 + y, z + .13], .07, .06, WHITE, 6); b.ball(0, .96, .32, .17, .13, .17, INK, 9); b.limb([0, 1.42 + y, z], [0, 1.55 + y, z - .09], .065, .06, INK, 7); for (const s of [-1, 1]) b.ball(s * .2, 1.4 + y, z, .088, .08, .088, TINT2, 8); }));
+      R.head.push(m(b => { b.ball(0, hy, hz, .148, .165, .175, TINT, 16, 5); b.ball(0, hy - .01, hz - .06, .142, .07, .15, INK, 16, 5); b.box(0, hy + .03, hz + .1, .05, .13, .085, WHITE, 5); b.ball(0, hy - .09, hz - .09, .1, .055, .1, TINT, 10, 5); }));
+    }
+    const limb = (n, l, r1, r2, c, k = 0) => { R[n] = m(b => { b.limb([0, 0, 0], [0, l, 0], r1, r2, c, 8, k); b.ball(0, 0, 0, r1, r1, r1, c, 7, k); }); };
+    limb('uarm', Rider.UP, .078, .06, TINT2); for (const [n, l] of [['farm', Rider.LOW(0)], ['fsport', Rider.LOW(1)]]) R[n] = m(b => { b.limb([0, 0, 0], [0, l, 0], .058, .042, TINT2, 8); b.ball(0, 0, 0, .064, .064, .064, WHITE, 7); b.limb([0, l * .74, 0], [0, l * .95, 0], .052, .05, INK, 8); });
+    limb('thigh', Rider.THIGH, .1, .08, INK); R.shin = m(b => { b.ball(0, 0, 0, .084, .084, .084, TINT2, 8); b.limb([0, 0, 0], [0, Rider.SHIN - .06, 0], .078, .055, INK, 8); b.limb([0, Rider.SHIN * .5, 0], [0, Rider.SHIN - .02, 0], .072, .062, DARK, 8); });
+    R.glove = m(b => { b.ball(0, 0, 0, .055, .05, .062, INK, 7); b.box(0, .025, -.035, .075, .02, .04, STEEL); }); R.boot = m(b => { b.box(0, 0, 0, .1, .1, .27, DARK); b.box(0, 0, -.1, .098, .06, .1, INK); });
+    this.mark = m(b => { b.quad([-.07, 0, -.5], [.07, 0, -.5], [.07, 0, .5], [-.07, 0, .5], TINT); });
+  };
+}
+
+</script>
+<script>
+// The other ways to ride a stage: knockout, time trial, police chase, stunt show and checkpoints.
+// Tuning numbers are at the top; the rules of the ordinary race stay in game.js.
+'use strict';
+
+const RACE_MODES = [
+  { id: '', name: 'Race' },
+  { id: 'ko', name: 'Knockout', go: 'Start knockout', text: 'Eight riders. The last one drops out each time the clock runs down', stars: ['Reach the last 3', 'Be the last one riding', 'Win without crashing'] },
+  { id: 'trial', name: 'Time trial', go: 'Start time trial', text: 'You against the clock, and against a ghost of your own best run', stars: [] },
+  { id: 'cops', name: 'Police chase', go: 'Start the chase', text: 'Reach the finish before the police box you in. Crashes and slow riding fill the capture bar', stars: ['Escape', 'Wreck 2 police cars', 'Escape without crashing'] },
+  { id: 'stunt', name: 'Stunt show', go: 'Start the show', text: 'Ramps everywhere and 75 seconds. Flips, wheelies, close passes and big air all score', stars: [] },
+  { id: 'gates', name: 'Checkpoints', go: 'Start the run', text: 'Ride through the gates. Each one adds time, and a missed gate adds nothing', stars: [] },
+];
+const KO = { first: 26, every: 15 }, STUNT = { time: 75, goals: [4000, 9000, 16000], level: [.75, 1, 1.3] }, GATE = { gap: 420, n: 20, start: 13, goals: [7, 13, 20], pace: [.76, .86, .95] };
+const COPS = { n: [2, 3, 4], cap: [1.01, 1.06, 1.1], fill: [.17, .23, .28], block: 1100 };
+const GHOST_KEY = 'dusk-riders-ghosts', trialGoals = st => [.9, 1.05, 1.17].map(k => Math.round(st.len / (st.v * k) + 4)); // bronze, silver, gold, in seconds
+const clockOf = (t, d = 1) => `${Math.floor(t / 60)}:${(t % 60).toFixed(d).padStart(d ? 3 + d : 2, '0')}`;
+
+const Modes = {
+  get m() { return RACE_MODES.find(m => m.id === G.race) || RACE_MODES[0]; },
+  slot: (race, stage) => (RACE_MODES.findIndex(m => m.id === race) - 1) * STAGES.length + stage,
+  stars(race, i, level = save.level) { return race === 'trial' ? trialGoals(STAGES[i]).map(t => 'Finish in ' + clockOf(t, 0)) : race === 'stunt' ? STUNT.goals.map(n => `Score ${fmt(Math.round(n * STUNT.level[level] / 100) * 100)}`) : race === 'gates' ? GATE.goals.map(n => n === GATE.n ? `Pass all ${n} gates` : `Pass ${n} gates`) : RACE_MODES.find(m => m.id === race).stars; },
+  // the stage as this mode uses it
+  stage(cfg) {
+    const s = STAGES[cfg.stage], r = cfg.race; if (r === 'ko') return { ...s, len: 13000 }; if (r === 'stunt') return { ...s, len: 12000, onc: 0, traf: Math.min(.7, s.traf) };
+    if (r === 'gates') return { ...s, len: 300 + GATE.gap * GATE.n, traf: s.traf * .85 }; if (r === 'cops') return { ...s, len: Math.max(4600, s.len), traf: s.traf * .6, onc: 0 }; return { ...s, traf: s.traf * .75 };
+  },
+  begin(cfg) { // after the track and the riders are ready
+    const r = G.race, p = G.players[0], L = cfg.level; Object.assign(this, { win: false, cops: [], blocks: [], gates: [], ghost: null, heat: 0, wrecked: 0, passed: 0, left: 0, sirenT: 0, rec: [], recT: 0, place: 0, seen: '' });
+    if (r === 'ko') this.left = KO.first; if (r === 'stunt') this.left = STUNT.time; if (r === 'gates') { this.left = GATE.start; for (let i = 0; i < GATE.n; i++) this.gates.push({ i, s: 300 + i * GATE.gap, x: [0, 3.5, -3.5, 1.75, -1.75][(i * 7 + cfg.stage * 3) % 5], state: 0 }); }
+    if (r === 'cops') { for (let i = 0; i < COPS.n[L]; i++) this.cops.push({ i, s: -40 - i * 16, x: LANES[(i * 2 + 1) % 4], v: 0, down: 0, spin: 0, slot: [0, -2.6, 2.6, 0][i], hitT: -9 }); for (let s = 1300, k = 0; s < G.st.len - 350; s += COPS.block, k++) { const gap = (k * 3 + cfg.stage + 1) % 4; this.blocks.push({ s, gap, lanes: [0, 1, 2, 3].filter(l => l !== gap && (L === 2 || l !== (gap + 1) % 4)) }); } }
+    if (r === 'trial') { const g = this.ghosts()[cfg.stage]; if (g && Array.isArray(g.d) && g.d.length > 4) this.ghost = { t: g.t, d: g.d, name: 'Your best', ghost: true, s: p.s, x: p.x, y: 0, v: 0, lean: 0, wh: 0, flip: 0, spin: 0, crash: 0, safe: 0, look: { ...cleanLook({ bk: g.bk, pt: g.pt, w: PLAIN }), c: [.25, .75, 1.3], c2: [.1, .4, .8] } }; }
+  },
+  ghosts() { try { const g = JSON.parse(localStorage.getItem(GHOST_KEY) || '{}'); return g && typeof g === 'object' ? g : {}; } catch (e) { return {}; } },
+
+  finish(p, win, text, halt) { if (p.state !== 'race') return; this.win = win; p.win = win; p.fin = G.t; p.state = 'finish'; p.endT = 0; p.halt = halt; UI.big(text, p); Sound.play(win ? 'win' : 'lose'); if (win) { Sound.play('cheer'); G.confetti = 2.4; G.confP = p; UI.flash(.4); } Sound.intensity = .25; },
+  arrive(p) { // crossed the finish line
+    if (G.race === 'trial') { this.time = G.t; this.finish(p, G.t <= trialGoals(G.st)[0] || !!this.ghost && G.t < this.ghost.t, clockOf(G.t)); } else if (G.race === 'cops') this.finish(p, true, 'Escaped'); else this.finish(p, true, 'Finished');
+  },
+
+  /* ---------- rules, each step of the race ---------- */
+  step(dt) {
+    const p = G.players[0], r = G.race; if (p.state !== 'race') { if (r === 'cops') this.copStep(p, dt); return; }
+    if (this.left > 0 && r !== 'cops') { const was = Math.ceil(this.left); this.left -= dt; const now = Math.ceil(this.left); if (now !== was && now <= 5 && now > 0) Sound.play('beep', 0); }
+    if (r === 'ko' && this.left <= 0) this.knock(p); if (r === 'trial') this.trialStep(p, dt); if (r === 'cops') this.copStep(p, dt);
+    if (r === 'stunt' && this.left <= 0) this.finish(p, p.stat.score >= this.goal(0), "Time's up");
+    if (r === 'gates') {
+      for (const g of this.gates) if (!g.state && p.s > g.s) { const hit = Math.abs(p.x - g.x) < 2.7 && p.crash <= 0; g.state = hit ? 1 : 2; if (hit) { this.passed++; const more = GATE.gap / (G.st.v * GATE.pace[G.cfg.level]) * (1 - g.i * .006); this.left += more; UI.pop(p, 'Gate ' + (g.i + 1), `+${more.toFixed(1)}s`); G.award(p, '', 150, .12); Sound.play('token'); } else { UI.pop(p, 'Missed the gate'); Sound.play('bump'); } }
+      if (this.left <= 0) this.finish(p, this.passed >= GATE.goals[0], 'Out of time', true); else if (!this.gates.some(g => !g.state)) this.finish(p, true, 'All gates done');
+    }
+  },
+  goal(i) { return Math.round(STUNT.goals[i] * STUNT.level[G.cfg.level] / 100) * 100; },
+  alive() { return G.order().filter(q => !q.gone); },
+  knock(p) {
+    const list = this.alive(), last = list[list.length - 1]; this.left = KO.every;
+    if (last === p) { this.place = list.length; this.finish(p, list.length <= 3, 'Knocked out', true); return; }
+    last.gone = true; last.out = list.length; UI.pop(p, last.name + ' is out'); Sound.play('shield'); for (let i = 0; i < 12; i++) G.puff(last.s, last.x + Math.random() - .5, .4, [.5, .48, .46], .5, .4);
+    if (list.length === 2) { this.place = 1; this.finish(p, true, 'Last one riding'); }
+  },
+  trialStep(p, dt) {
+    if ((this.recT -= dt) <= 0) { this.recT += .2; const n = v => Math.round(v * 100) / 100; this.rec.push([n(p.s), n(p.x), n(p.y), n(p.lean), n(p.wh)]); }
+    const g = this.ghost; if (!g) return; const f = G.t / .2, i = Math.min(g.d.length - 2, Math.floor(f)), k = clamp(f - i, 0, 1), a = g.d[i], b = g.d[i + 1], q = j => lerp(num(a[j], -20, 2e4), num(b[j], -20, 2e4), k); g.v = clamp((num(b[0], 0, 2e4) - num(a[0], 0, 2e4)) / .2, 0, 120); g.s = q(0); g.x = q(1); g.y = q(2); g.lean = q(3); g.wh = q(4); g.spin += g.v * dt / .33; Rider.step(g, dt);
+  },
+  // seconds ahead of (or behind) the ghost at this point of the road
+  gap(p) { const d = this.ghost.d; let i = this.gi || 0; if (d[i][0] > p.s) i = 0; while (i < d.length - 1 && d[i + 1][0] < p.s) i++; this.gi = i; const a = d[i], b = d[i + 1]; return b && b[0] > a[0] ? (i + (p.s - a[0]) / (b[0] - a[0])) * .2 - G.t : this.ghost.t - G.t; },
+
+  /* ---------- police ---------- */
+  copStep(p, dt) {
+    const L = G.cfg.level, cap = p.stats.top * COPS.cap[L]; let near = 999, close = 0;
+    for (const c of this.cops) {
+      if (c.down > 0) { c.down -= dt; c.v = damp(c.v, 0, 1.3, dt); c.s += c.v * dt; c.spin += c.v * dt * .12; if (Math.random() < dt * 16 && Math.abs(c.s - p.s) < 150) G.puff(c.s + 1.2, c.x, .9, [.13, .13, .14], .6, .6); if (c.down <= 0) { c.s = p.s - 120 - c.i * 12; c.v = Math.max(20, p.v * .9); c.spin = 0; c.x = LANES[c.i % 4]; } continue; }
+      const gap = p.s - c.s, busted = p.halt; let want = p.state !== 'race' && !busted ? 0 : clamp(p.v + (gap - 1.6 - (c.i % 2) * 1.5 - (G.time - c.hitT < 4 ? 14 : 0)) * .42, 0, gap > 170 ? 130 : cap + (gap > 60 ? 9 : 0)); if (G.state !== 'race') want = 0; if (busted) want = gap > 8 ? 22 : 0;
+      let tx = gap < 45 ? clamp(p.x + c.slot * (gap < 12 ? .55 : .9), -6.9, 6.9) : LANES[(c.i * 2 + 1) % 4], hit = null;
+      for (const q of G.near) { const d = q.s - c.s, w = q.d.w / 2 + 1.1; if (d < -3 || d > 34) continue; const key = 'cop' + c.i; if (q[key] === undefined) q[key] = Math.random() < .17; if (d > 0 && !(q[key] && c.s < p.s) && Math.abs(q.x - tx) < w) tx = q.x + (c.x >= q.x ? 1 : -1) * (w + .3); if (Math.abs(d) < q.d.l / 2 + 2.1 && Math.abs(q.x - c.x) < q.d.w / 2 + .8) hit = q; }
+      for (const b of this.blocks) { const d = b.s - c.s; if (d > -4 && d < 60) tx = LANES[b.gap]; } for (const o of this.cops) if (o !== c && o.down <= 0 && Math.abs(o.s - c.s) < 4.8 && Math.abs(o.x - c.x) < 2.1) { c.x += (c.x >= o.x ? 1 : -1) * 2.2 * dt; if (o.s > c.s) want = Math.min(want, o.v - 1); }
+      if (hit && c.v > 18 && c.s > 20) { c.down = 8; c.v *= .6; c.spin = .1; if (Math.abs(gap) < 160) { this.wrecked++; G.award(p, 'Police car wrecked', 400, .2); Sound.play('crash'); for (let i = 0; i < 22; i++) G.spark(c.s + 1.5, c.x, .8, 9); } continue; }
+      c.v = want > c.v ? Math.min(want, c.v + 17 * dt) : damp(c.v, want, 2.4, dt); c.s += c.v * dt; const dx = clamp((tx - c.x) * 2.2, -6, 6) * clamp(c.v / 14, 0, 1); c.x += dx * dt; c.yaw = damp(c.yaw || 0, dx * .03, 6, dt); near = Math.min(near, Math.abs(gap)); if (Math.abs(gap) < 15) close++;
+      if (p.state === 'race' && p.crash <= 0 && p.safe <= 0 && p.y < 1 && Math.abs(gap) < 3 && Math.abs(c.x - p.x) < 1.3 && G.time - c.hitT > .9) { c.hitT = G.time; const k = p.x >= c.x ? 1 : -1; p.x += k * .55; p.v *= .9; c.v = p.v * .86; p.shake = Math.max(p.shake, .55); this.heat += .05; UI.pop(p, 'Rammed'); Sound.play('bump'); for (let i = 0; i < 10; i++) G.spark(p.s - .5, p.x - k * .3, .6, 7); }
+    }
+    this.near = near; if (p.state !== 'race') return;
+    for (const b of this.blocks) { if (!b.told && b.s - p.s < 330 && b.s > p.s) { b.told = true; UI.pop(p, 'Roadblock ahead'); Sound.play('beep', 0); } if (Math.abs(b.s - p.s) < 1.9 && p.y < 1.25 && p.crash <= 0 && b.lanes.some(l => Math.abs(p.x - LANES[l]) < 1.75)) G.crash(p); }
+    const slow = p.crash > 0 || p.v < 16; this.heat = clamp(this.heat + (close && slow && G.t > 6 ? COPS.fill[L] * (1 + (close - 1) * .25) : -.07) * dt, 0, 1);
+    if (this.heat >= 1) { p.crash = 0; this.finish(p, false, 'Busted', true); p.y = 0; p.v = Math.min(p.v, 9); }
+    if (near < 170 && (this.sirenT -= dt) <= 0) { this.sirenT = .42; const v = .055 * clamp(1.15 - near / 170, .1, 1); this.hi = !this.hi; Sound.tone(this.hi ? 960 : 720, this.hi ? 940 : 705, .4, 'triangle', v); }
+  },
+  bend(c) { // ordinary traffic files past a roadblock through the gap
+    if (c.hx === undefined) c.hx = c.x; let x = c.hx; for (const b of this.blocks) { const d = Math.abs(b.s - c.s); if (d < 75 && b.lanes.some(l => Math.abs(LANES[l] - c.hx) < 1.6)) x = lerp(c.hx, LANES[b.gap], smooth(70, 18, d)); } c.x = x;
+  },
+
+  /* ---------- on screen ---------- */
+  hud(p, m) { // everything except knockout, which keeps the race display
+    const set = UI.set, r = G.race, k = clamp(p.s / G.st.len, 0, 1), left = Math.max(0, G.st.len - p.s), far = left > 999 ? (left / 1000).toFixed(1) + ' km' : Math.round(left / 10) * 10 + ' m'; let n = '', u = '', bar = k, txt = far, goal = '';
+    if (r === 'trial') { const T = trialGoals(G.st), i = [2, 1, 0].find(j => G.t <= T[j]); n = clockOf(G.t); goal = i === undefined ? 'Past the last star time' : `${i + 1} ${i ? 'stars' : 'star'} until ${clockOf(T[i], 0)}`; if (this.ghost && G.t > .5) { const g = this.gap(p); goal += `. ${Math.abs(g).toFixed(1)}s ${g >= 0 ? 'ahead of' : 'behind'} your best`; } }
+    else if (r === 'cops') { n = Math.round(this.heat * 100); u = '% caught'; goal = this.near < 900 ? `Police ${Math.round(this.near)} m away. ${this.wrecked} wrecked` : ''; }
+    else if (r === 'stunt') { n = Math.max(0, Math.ceil(this.left)); u = 's'; bar = clamp(this.left / STUNT.time, 0, 1); txt = fmt(p.stat.score); const i = [0, 1, 2].find(j => p.stat.score < this.goal(j)); goal = i === undefined ? 'All three stars' : `Next star at ${fmt(this.goal(i))}`; }
+    else { n = Math.max(0, Math.ceil(this.left)); u = 's'; txt = `Gate ${Math.min(GATE.n, this.passed)} of ${GATE.n}`; const g = this.gates.find(q => !q.state); goal = g ? `Next gate ${Math.max(0, Math.round((g.s - p.s) / 10) * 10)} m` : ''; }
+    set(m.placeN, String(n)); set(m.placeS, u); m.barFill.style.width = bar * 100 + '%'; set(m.barTxt, txt); set(m.goal, goal); const hot = r === 'cops' ? this.heat > .55 : r !== 'trial' && this.left < 6; m.placeN.parentNode.classList.toggle('hot', hot);
+  },
+  koHud(p, m) { const s = Math.max(0, Math.ceil(this.left)), n = this.alive().length; m.barFill.style.width = clamp(this.left / KO.every, 0, 1) * 100 + '%'; UI.set(m.barTxt, `Last rider out in ${s}s`); UI.set(m.goal, `${n} riders left`); m.dots.hidden = true; m.placeN.parentNode.classList.toggle('hot', s <= 6 && G.rank(p) === n); },
+
+  /* ---------- result ---------- */
+  results() {
+    const r = G.race, i = G.stage, p = G.players[0], s = p.stat, rows = [], at = this.slot(r, i), names = this.stars(r, i, G.cfg.level); let got = 0, title = this.win ? 'Well ridden' : 'So close';
+    if (r === 'ko') { const n = this.place || 1; got = (n <= 3 ? 1 : 0) | (n === 1 ? 2 : 0) | (n === 1 && !s.crashes ? 4 : 0); title = n === 1 ? 'Last one riding' : `Out in ${n}${ordinal(n)}`; }
+    else if (r === 'trial') { const t = this.time, T = trialGoals(G.st), old = save.times[i]; T.forEach((v, k) => { if (t <= v) got |= 1 << k; }); const rec = !old || Math.round(t * 1000) < old; if (rec) { save.times[i] = Math.round(t * 1000); try { const g = this.ghosts(); g[i] = { t, d: this.rec, bk: p.look.bike, pt: p.look.paint }; localStorage.setItem(GHOST_KEY, JSON.stringify(g)); } catch (e) { /* no room: keep the time without its ghost */ } } title = rec ? old ? 'New best time' : 'First time set' : 'Time trial done'; rows.push(['Your time', clockOf(t)], ['Best time', clockOf(save.times[i] / 1000)]); }
+    else if (r === 'cops') { const ok = this.win; got = ok ? 1 | (this.wrecked >= 2 ? 2 : 0) | (s.crashes ? 0 : 4) : 0; title = ok ? 'You got away' : 'Busted'; rows.push(['Police cars wrecked', this.wrecked], ['Distance', (p.s / 1000).toFixed(1) + ' km'], ['Crashes', s.crashes]); }
+    else if (r === 'stunt') { const sc = Math.floor(s.score), rec = sc > save.shows[i]; [0, 1, 2].forEach(k => { if (sc >= this.goal(k)) got |= 1 << k; }); if (rec) save.shows[i] = sc; title = rec ? 'New best show' : 'Show over'; rows.push(['Score', fmt(sc)], ['Best here', fmt(save.shows[i])], ['Flips landed', s.flip], ['Close passes', s.near]); }
+    else { GATE.goals.forEach((n, k) => { if (this.passed >= n) got |= 1 << k; }); save.gates[i] = Math.max(save.gates[i], this.passed); title = this.passed >= GATE.n ? 'Every gate' : this.left > 0 ? 'Run finished' : 'Out of time'; rows.push(['Gates passed', `${this.passed} of ${GATE.n}`], ['Best here', save.gates[i]], ['Distance', (p.s / 1000).toFixed(1) + ' km']); }
+    const neu = got & ~save.modeStars[at], n = [1, 2, 4].filter(b => got & b).length, bonus = [1, 2, 4].filter(b => neu & b).length * 100, prize = Math.round([40, 130, 230, 340][n] * (1 + i * .16)), mult = G.level.pay * (1 + G.cond.pay), earn = Math.round((prize + s.coin + s.score / 60) * mult) + bonus; save.modeStars[at] |= got; save.coins += earn; save.tokens += s.token; store();
+    rows.push(['Prize', prize], ['Coins collected', s.coin]); if (bonus) rows.push(['New stars', bonus]); if (s.token) rows.push(['Tokens earned', '+' + s.token]); rows.push(['Coins earned', '+' + fmt(earn)]);
+    $('rStars').innerHTML = names.map((t, k) => `<div>${STAR(got & 1 << k)}${t}</div>`).join(''); $('rTitle').textContent = title; $('rRows').innerHTML = rows.map(q => `<tr><td>${q[0]}</td><td>${q[1]}</td></tr>`).join('');
+    const ol = $('rBoard'); ol.textContent = ''; ol.hidden = r !== 'ko'; if (r === 'ko') { const place = q => q === p ? this.place || 1 : q.out || 0, list = [...G.players, ...G.rivals], free = list.filter(q => !place(q)).sort((a, b) => b.s - a.s); list.sort((a, b) => (place(a) || 1 + free.indexOf(a)) - (place(b) || 1 + free.indexOf(b))).forEach((q, k) => { const li = document.createElement('li'); li.className = q === p ? 'me' : ''; for (const [e, t] of [['i', k + 1], ['b', q === p ? 'You' : q.name], ['span', k ? place(q) ? 'Out' : 'Riding' : 'Winner']]) { const x = document.createElement(e); x.textContent = t; li.append(x); } ol.append(li); }); if (this.place > 1) ol.querySelector('span').textContent = 'Riding'; }
+    const can = got & 1 && i < STAGES.length - 1 && UI.unlocked(i + 1); UI.next = { ...UI.last, stage: can ? i + 1 : i }; $('rNext').textContent = can ? 'Next stage' : 'Ride again'; $('rRetry').hidden = !can; $('rRetry').textContent = 'Ride again'; $('rGarage').textContent = 'Garage'; UI.show('result'); $('rNext').focus({ preventScroll: true });
+  },
+
+  /* ---------- drawing ---------- */
+  draw(p, s, cam, night) {
+    const T = G.track, M = Mat, blink = (G.time * 5 | 0) % 2, lamps = (q, x, y, k = 1) => { for (const e of [-1, 1]) if ((blink ? 1 : -1) === e) Gfx.sprite(...T.pos(q, x + e * .42, y), .75 * k + Math.min(1.4, Math.abs(q - s) * .004), e < 0 ? [1.5, .06, .08] : [.08, .25, 1.6]); };
+    if (this.ghost && G.race === 'trial' && Math.abs(this.ghost.s - s) < 300 && !(p.view === 2 && Math.abs(this.ghost.s - p.s) < 2)) { G.drawRider(this.ghost, false); Gfx.sprite(...T.pos(this.ghost.s, this.ghost.x, .9 + this.ghost.y), 1.1, [.03, .12, .2]); }
+    for (const c of this.cops) { const d = c.s - s; if (d > 420 || d < -60) continue; const at = T.pos(c.s, c.x); if (Math.hypot(at[0] - cam[0], at[2] - cam[2]) < 4.4 && cam[1] - at[1] < 6) continue; const m = M.mul(T.place(cam, c.s, c.x, 0, -(c.yaw || 0) + c.spin * 3), c.down > 0 ? M.RZ(Math.min(.12, c.spin)) : M.T(0, 0, 0)); Gfx.draw(Models.cars[0], m, WHITE, WHITE); Gfx.draw(Models.police, m, null, null, Math.abs(d) < 60); if (c.down <= 0) { lamps(c.s, c.x, 1.62); const o = T.pos(c.s + 2.2, c.x, .7); if (Math.hypot(o[0] - cam[0], o[2] - cam[2]) > 6) for (const k of [-1, 1]) Gfx.sprite(...T.pos(c.s + 2.2, c.x + k * .65, .7), .5, [1, .9, .7]); } }
+    for (const b of this.blocks) { const d = b.s - s; if (d > 480 || d < -30) continue; for (const l of b.lanes) { const m = T.place(cam, b.s, LANES[l], 0, Math.PI / 2 + (l % 2 ? .22 : -.18)); Gfx.draw(Models.cars[0], m, WHITE, WHITE); Gfx.draw(Models.police, m, null, null, d < 60); lamps(b.s, LANES[l], 1.62, 1.1); } for (let i = 0; i < 9; i++) { const k = (i / 9 + G.time * .3) % 1; Gfx.sprite(...T.pos(b.s, LANES[b.gap], .4 + k * 7), .5 + (1 - k) * .4, [.08, .9, .35].map(v => v * (1 - k) * .7)); } }
+    for (const g of this.gates) { const d = g.s - s; if (d > 460 || d < -20) continue; const c = g.state === 1 ? [.1, 1, .35] : g.state === 2 ? [.35, .3, .3] : [1.1, .55, .05]; Gfx.draw(Models.gate, T.place(cam, g.s, g.x, 0, 0), c, WHITE, d < 60); if (!g.state) for (const k of [-1, 1]) for (let i = 0; i < 4; i++) Gfx.sprite(...T.pos(g.s, g.x + k * 2.9, .6 + i * 1.1), .5 + d * .0015, [.5, .25, .02]); }
+  },
+};
+
+{
+  const base = Models.build;
+  Models.build = function () {
+    base.call(this); const m = f => { const b = new Builder(); f(b); return Gfx.mesh(b); }, blue = hex('#12357e');
+    this.police = m(b => { b.box(0, 1.45, .3, 1.15, .06, .3, INK); b.box(-.32, 1.5, .3, .46, .13, .26, hex('#ff2a2a'), .8); b.box(.32, 1.5, .3, .46, .13, .26, hex('#2a5cff'), .8); for (const s of [-1, 1]) { b.box(s * .925, .5, .1, .02, .24, 2.9, blue, 5); b.box(s * .93, .55, .1, .02, .12, .9, WHITE, .2); } b.box(0, .36, -2.2, 1.3, .3, .06, STEEL, 5); });
+    this.gate = m(b => { for (const s of [-1, 1]) { b.box(s * 2.9, 0, 0, .28, 4.6, .28, TINT, .7); b.box(s * 2.9, 0, 0, .8, .3, .8, DARK); } b.box(0, 4.5, 0, 6.1, .75, .3, TINT, .7); for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) if ((i + j) % 2) b.box(-2.75 + i * .5, 4.58 + j * .3, 0, .48, .28, .34, WHITE, .4); });
+  };
+}
 
 </script>
 <script>
@@ -1715,14 +2024,14 @@ const Cloud = {
     o.gear = {}; o.wear = {}; for (const k in GEAR) { const have = r.gear && Array.isArray(r.gear[k]) ? r.gear[k] : []; o.gear[k] = GEAR[k].items.map(i => i[0]).filter((id, i) => !i || have.includes(id)); const w = r.wear && r.wear[k]; o.wear[k] = o.gear[k].includes(w) ? w : PLAIN[k]; }
     for (const [k, list] of [['bike', 'owned'], ['bus', 'busOwned'], ['train', 'trainOwned']]) if (!o[list][o[k]]) o[k] = 0;
     for (const k of ['paint', 'busPaint', 'trainPaint']) o[k] = o[k].map((v, i) => v < PAINT.length ? v : f[k][i]);
-    for (const [k, n] of [['level', LEVELS.length], ['busRoute', BUS_MODES.length], ['busLevel', BUS_LEVELS.length], ['trainRoute', TRAIN_MODES.length], ['trainLevel', TRAIN_LEVELS.length], ['view', BIKE_VIEWS.length], ['busView', BUS_VIEWS.length], ['trainView', TRAIN_VIEWS.length], ['busHorn', BUS_HORNS.length]]) if (o[k] >= n) o[k] = f[k];
+    for (const [k, n] of [['level', LEVELS.length], ['busRoute', BUS_MODES.length], ['busLevel', BUS_LEVELS.length], ['trainRoute', TRAIN_MODES.length], ['trainLevel', TRAIN_LEVELS.length], ['view', BIKE_VIEWS.length], ['busView', BUS_VIEWS.length], ['trainView', TRAIN_VIEWS.length], ['busHorn', BUS_HORNS.length], ['race', RACE_MODES.length], ['busShift', BUS_SHIFTS.length]]) if (o[k] >= n) o[k] = f[k];
     o.cond = condById(o.cond).id; o.tune = save.tune; o.name = cleanName(o.name) === 'Rider' ? '' : cleanName(o.name); return o;
   },
-  played: s => s.coins > 0 || s.tokens > 0 || s.best > 0 || [s.stars, s.busStars, s.trainStars].some(a => a.some(Boolean)) || [s.owned, s.busOwned, s.trainOwned].some(a => a.filter(Boolean).length > 1),
+  played: s => s.coins > 0 || s.tokens > 0 || s.best > 0 || [s.stars, s.busStars, s.trainStars, s.modeStars, s.busDone].some(a => a.some(Boolean)) || [s.owned, s.busOwned, s.trainOwned].some(a => a.filter(Boolean).length > 1),
   merge(mine, far, base) { // base = the purse both sides agreed on last time
     if (!this.played(mine) && !base) return { ...far, music: mine.music, sfx: mine.sfx };
     const o = { ...mine }, top = (a, b) => a.map((v, i) => Array.isArray(v) ? top(v, b[i]) : Math.max(v, b[i])), either = (a, b) => a.map((v, i) => v | b[i]);
-    for (const k of ['owned', 'ups', 'wins', 'busOwned', 'trainOwned']) o[k] = top(mine[k], far[k]); for (const k of ['stars', 'busStars', 'trainStars']) o[k] = either(mine[k], far[k]);
+    for (const k of ['owned', 'ups', 'wins', 'busOwned', 'trainOwned', 'shows', 'gates']) o[k] = top(mine[k], far[k]); o.times = mine.times.map((v, i) => v && far.times[i] ? Math.min(v, far.times[i]) : v || far.times[i]); for (const k of ['stars', 'busStars', 'trainStars', 'modeStars', 'busDone']) o[k] = either(mine[k], far[k]);
     for (const [k, list] of [['paint', 'owned'], ['busPaint', 'busOwned'], ['trainPaint', 'trainOwned']]) o[k] = mine[k].map((v, i) => far[list][i] && !mine[list][i] ? far[k][i] : v);
     o.gear = {}; for (const k in GEAR) o.gear[k] = GEAR[k].items.map(i => i[0]).filter(id => mine.gear[k].includes(id) || far.gear[k].includes(id));
     for (const k of ['coins', 'tokens']) o[k] = Math.max(0, far[k] + mine[k] - (base ? base[k] : 0)); o.best = Math.max(mine.best, far.best); o.taught2 = mine.taught2 || far.taught2; o.name = mine.name || far.name; return o;
@@ -1905,7 +2214,7 @@ const G = {
   // cfg: {mode: 'stage' | 'endless' | 'split' | 'net', stage, level, cond, seed, roster, bots, id}
   begin(cfg) {
     this.bus = this.train = false; this.menuBus = this.menuTrain = null; this.gust = 0;
-    const endless = cfg.mode === 'endless', st = endless ? { w: 0, len: 0, v: 0, traf: .7, onc: 1 } : STAGES[cfg.stage], seed = cfg.seed || (endless ? Date.now() % 9973 + 3 : 500 + cfg.stage);
+    const race = cfg.mode === 'stage' && cfg.race || '', solo = race && race !== 'ko'; if (race === 'trial') cfg = { ...cfg, level: 1, cond: 'stage' }; this.race = race; this.marks = []; Modes.blocks = []; const endless = cfg.mode === 'endless', st = endless ? { w: 0, len: 0, v: 0, traf: .7, onc: 1 } : race ? Modes.stage(cfg) : STAGES[cfg.stage], seed = cfg.seed || (endless ? Date.now() % 9973 + 3 : 500 + cfg.stage);
     if (this.track) this.track.dispose();
     Object.assign(this, { cfg, st, endless, stage: cfg.stage, level: LEVELS[cfg.level], cond: condById(cfg.cond), net: cfg.mode === 'net' });
     this.track = endless ? new Track(seed, 1, s => Math.floor(Math.max(0, s) / 2400) % 4, 0, cfg.cond) : new Track(100 + cfg.stage * 37, .75 + cfg.stage * .035, () => st.w, st.len, cfg.cond);
@@ -1916,12 +2225,12 @@ const G = {
     const n = cfg.mode === 'split' ? 2 : 1, roster = this.net ? cfg.roster : [], people = this.net ? roster.length : n, slot = i => ({ s: 24 + i * 5.5, x: [1.75, -1.75, 5.25, -5.25][i % 4] }), mine = this.net ? Math.max(0, roster.findIndex(r => r.id === cfg.me)) : 0;
     this.players = []; for (let k = 0; k < n; k++) this.players.push(this.newPlayer(k, slot(this.net ? mine : k)));
     this.rivals = roster.filter((r, i) => i !== mine).map(r => this.newRival({ kind: 'net', id: r.id, name: r.name, look: r.look }, slot(roster.indexOf(r))));
-    const r2 = makeRng(seed + 5), names = [...RIDER_NAMES].sort(() => r2() - .5), bots = endless ? 0 : this.net && !cfg.bots ? 0 : GRID - people, rich = cfg.stage / 11;
+    const r2 = makeRng(seed + 5), names = [...RIDER_NAMES].sort(() => r2() - .5), bots = endless || solo ? 0 : this.net && !cfg.bots ? 0 : GRID - people, rich = cfg.stage / 11;
     for (let i = 0; i < bots; i++) {
       const paint = r2() * PAINT.length | 0, tier = clamp(Math.round(rich * 6 + r2() * 4 - .5), 0, 9), wear = {}; for (const k in GEAR) wear[k] = r2() < .42 ? r2.pick(GEAR[k].items)[0] : PLAIN[k];
       this.rivals.push(this.newRival({ kind: this.net && !cfg.host ? 'netbot' : 'ai', id: 'b' + i, name: names[i], look: { bike: SHOP_ORDER[tier], c: hex(PAINT[paint]), c2: hex(SUITS[(paint + (r2() * 3 | 0)) % SUITS.length]), paint, wear } }, slot(people + i), { skill: .94 + i / Math.max(1, bots - 1) * .085, bold: r2(), trick: r2() }));
     }
-    this.state = 'count'; Portal.gameplayStart(); Sound.root = WORLDS[st.w].root; Sound.intensity = .3; this.spawn();
+    this.state = 'count'; Portal.gameplayStart(); Sound.root = WORLDS[st.w].root; Sound.intensity = .3; if (race) Modes.begin(cfg); this.spawn();
   },
   newPlayer(k, at) {
     const look = k ? { ...lookOf(save.bike), c: hex(PAINT[(save.paint[save.bike] + 2) % PAINT.length]), c2: hex(SUITS[(save.paint[save.bike] + 3) % SUITS.length]), paint: (save.paint[save.bike] + 2) % PAINT.length } : lookOf(save.bike);
@@ -1946,15 +2255,15 @@ const G = {
     const iend = this.endless ? lead + 700 : this.st.len - 120;
     while (this.nextItem < iend) {
       const s = this.nextItem, n = this.itemN++, x = q.pick(LANES);
-      if (n % 5 === 2) { this.ramps.push({ s, x }); for (let i = 0; i < 7; i++) this.items.push({ t: 'coin', s: s + 9 + i * 6, x, y: 2.2 + Math.sin((i + .6) / 7 * Math.PI) * 1.9 }); this.nextItem += 170; }
+      if (this.race === 'stunt' ? n % 2 === 1 : n % 5 === 2) { this.ramps.push({ s, x }); for (let i = 0; i < 7; i++) this.items.push({ t: 'coin', s: s + 9 + i * 6, x, y: 2.2 + Math.sin((i + .6) / 7 * Math.PI) * 1.9 }); this.nextItem += 170; }
       else if (n % 5 === 4) { this.items.push({ t: n % 15 === 9 ? 'magnet' : n % 15 === 14 ? 'shield' : 'can', s, x, y: 1 }); this.nextItem += q.range(70, 100); }
       else { const x2 = q() < .5 ? x : clamp(x + q.pick([-3.5, 3.5]), -5.25, 5.25); for (let i = 0; i < 8; i++) this.items.push({ t: 'coin', s: s + i * 5, x: lerp(x, x2, smooth(0, 1, i / 7)), y: .75 }); this.nextItem += q.range(95, 130); }
     }
     if (this.endless) while (this.tokens < lead + 700) { this.addToken(this.tokens); this.tokens += 850; }
-    for (const c of this.traffic) c.s = c.s0 + c.v * (this.t - c.s0 / 60);
-    const lo = Math.min(back, ...this.rivals.map(o => o.s)) - 40, cut = back - 60;
+    for (const c of this.traffic) { c.s = c.s0 + c.v * (this.t - c.s0 / 60); if (Modes.blocks.length) Modes.bend(c); }
+    const here = this.rivals.filter(o => !o.gone).map(o => o.s), lo = Math.min(back, ...here) - 40, cut = back - 60;
     this.traffic = this.traffic.filter(c => c.s > lo || (c.v > 0 && c.s > lo - 200)); this.items = this.items.filter(i => !i.got && i.s > cut); this.ramps = this.ramps.filter(i => i.s > lo);
-    const hi = Math.max(lead, ...this.rivals.map(o => o.s)) + 560; this.near = this.traffic.filter(c => c.s < hi && c.s > lo);
+    const hi = Math.max(lead, ...here) + 560; this.near = this.traffic.filter(c => c.s < hi && c.s > lo);
   },
 
   award(p, text, pts, nitro) { p.stat.score += pts; p.nitro = clamp(p.nitro + nitro, 0, 1); if (text) UI.pop(p, text, pts ? '+' + Math.round(pts) : ''); },
@@ -1969,7 +2278,7 @@ const G = {
     if (p.crash > 0 || p.safe > 0) return;
     if (p.shield) { p.shield = false; p.safe = 1.6; p.v *= .75; p.shake = .8; Sound.play('shield'); UI.pop(p, 'Shield saved you'); for (let i = 0; i < 16; i++) this.spark(p.s + .8, p.x, .8 + p.y, 8, [.3, 1.5, .8]); return; }
     p.stat.crashes++; p.combo = 0; UI.combo(p); p.shake = 1; Sound.play('crash'); UI.flash(.55);
-    p.wreck = this.wreck(p, p.v); p.crash = 1.9; p.v = 0; p.wh = 0; p.air = false; p.flip = 0; p.boosting = false; p.magnet = 0; for (let i = 0; i < 26; i++) this.spark(p.s + .8, p.x, .6 + p.y, 9);
+    p.wreck = this.wreck(p, p.v); p.crash = 1.9; p.v = 0; p.wh = 0; p.air = false; p.trickAir = false; p.supT = 0; p.flip = 0; p.boosting = false; p.magnet = 0; for (let i = 0; i < 26; i++) this.spark(p.s + .8, p.x, .6 + p.y, 9);
     if (this.endless && --p.lives <= 0) { p.state = 'finish'; p.endT = 0; Sound.play('lose'); }
   },
   spark(s, x, y, k = 5, c = [1.6, .8, .25]) { this.parts.push({ p: this.track.pos(s, x, y), v: [(Math.random() - .5) * k, Math.random() * k * .8, (Math.random() - .5) * k - 3], t: .5 + Math.random() * .4, l: .9, c, z: .06, g: 12, a: 0 }); },
@@ -1987,7 +2296,7 @@ const G = {
     // speed
     const was = p.boosting; p.boosting = !auto && !!inp.nitro && (p.nitro > (was ? 0 : .06)) && !(inp.down && !p.air);
     if (p.boosting) { p.nitro = Math.max(0, p.nitro - dt * .27 / st.nitro); if (!was) { Sound.play('nitro'); p.shake = Math.max(p.shake, .3); } }
-    let vmax = st.top + (p.boosting ? 16 : 0) + p.slip * 5; const acc = 15 + (p.boosting ? 17 : 0), gas = auto || inp.up || p.boosting || (inp.wheel && p.v > 12); if (auto) vmax = 34; // the throttle is yours: let go and the bike slows down
+    let vmax = st.top + (p.boosting ? 16 : 0) + p.slip * 5; const acc = 15 + (p.boosting ? 17 : 0), gas = auto && !p.halt || inp.up || p.boosting || (inp.wheel && p.v > 12); if (auto) vmax = p.halt ? 0 : 34; // the throttle is yours: let go and the bike slows down
     if (inp.down && !p.air && !auto) p.v = Math.max(0, p.v - 34 * (.35 + .65 * wetGrip) * dt); else if (!gas && !p.air) p.v = Math.max(0, p.v - (2.5 + p.v * p.v * .0016) * dt); else if (p.air) { /* no drive in the air */ } else if (p.v < vmax) p.v += acc * (1 - Math.pow(p.v / vmax, 2.4)) * dt; else p.v = damp(p.v, vmax, .9, dt);
     p.v = Math.max(0, p.v - T.slope(p.s) * 7 * dt); p.stat.top = Math.max(p.stat.top, p.v);
     // steering: low grip answers late and keeps sliding
@@ -2005,12 +2314,12 @@ const G = {
       else { p.ground = 0; p.y = damp(p.y, 0, 14, dt); }
     } else {
       p.airT += dt; p.vy -= 19.5 * dt; p.y += p.vy * dt;
-      const f = inp.wheel - inp.down; if (f && !auto) p.flip += f * 7.8 * dt; else p.flip = damp(p.flip, Math.round(p.flip / TAU) * TAU, 7, dt);
+      p.trickAir = !auto && !!inp.nitro && p.airT > .15 && (p.vy > 0 || p.y > 1.7) && Math.abs(p.flip) < .6; if (p.trickAir) p.supT = (p.supT || 0) + dt; const f = p.trickAir ? 0 : inp.wheel - inp.down; if (f && !auto) p.flip += f * 7.8 * dt; else p.flip = damp(p.flip, Math.round(p.flip / TAU) * TAU, 7, dt);
       if (p.y <= rh) {
         const turns = Math.round(p.flip / TAU), off = Math.abs(p.flip - turns * TAU), n = Math.abs(turns); p.air = false; p.y = rh; p.landT = this.time; p.flip = 0;
         if (off > 1.15) { UI.pop(p, 'Bad landing'); this.crash(p); return; }
         p.shake = Math.max(p.shake, .4); Sound.play('land'); for (let i = 0; i < 8; i++) this.puff(p.s, p.x + (Math.random() - .5), .1, [.45, .42, .4], .35, .3);
-        if (n) { p.stat.flip += n; this.bumpCombo(p); this.award(p, (n > 1 ? 'Double ' : '') + (turns > 0 ? 'Backflip' : 'Front flip'), 400 * n * Math.max(1, p.combo), .3 * n); Sound.play('trick'); } else if (p.airT > .7) this.award(p, 'Big air', 100, .08);
+        if (n) { p.stat.flip += n; this.bumpCombo(p); this.award(p, (n > 1 ? 'Double ' : '') + (turns > 0 ? 'Backflip' : 'Front flip'), 400 * n * Math.max(1, p.combo), .3 * n); Sound.play('trick'); } else if (p.supT > .3) { this.bumpCombo(p); this.award(p, 'Superman', 250 * Math.max(1, p.combo), .15); Sound.play('trick'); } else if (p.airT > .7) this.award(p, 'Big air', 100, .08); p.supT = 0; p.trickAir = false;
       }
     }
     // wheelie
@@ -2117,20 +2426,20 @@ const G = {
     if (this.bus || this.train) { /* handled in bus.js and train.js */ } else if (this.state === 'count') {
       this.count -= dt; const n = Math.ceil(this.count); if (n !== this.lastBeep && n <= 3 && n >= 1) { this.lastBeep = n; UI.big(n); Sound.play('beep', 0); }
       if (this.count <= 0) { this.state = 'race'; UI.big('Go'); Sound.play('beep', 1); Sound.play('cheer'); Sound.intensity = 1; setTimeout(() => UI.big(''), 700); }
-      if (this.net) this.netStep(dt);
+      for (const o of [...this.players, ...this.rivals]) Rider.step(o, dt); if (this.net) this.netStep(dt);
     } else {
       this.t += dt; if (this.net) this.netStep(dt);
-      this.rivals.forEach((r, i) => { if (r.kind === 'ai') this.aiStep(r, dt, i); else this.remoteStep(r, dt); });
+      this.rivals.forEach((r, i) => { if (r.gone && this.race) return; if (r.kind === 'ai') this.aiStep(r, dt, i); else this.remoteStep(r, dt); Rider.step(r, dt); });
       for (const p of this.players) {
         p.slipNow = false; this.playerStep(p, dt); for (const r of this.rivals) this.contact(p, r); this.trafficHits(p); this.itemStep(p, dt);
         p.slip = damp(p.slip, p.slipNow ? 1 : 0, 3, dt); if (p.slipNow) p.nitro = Math.min(1, p.nitro + dt * .05); if (p.comboT > 0 && (p.comboT -= dt) <= 0) { p.combo = 0; UI.combo(p); } p.shake = Math.max(0, p.shake - dt * 1.9);
-        if (this.endless && p.state === 'race') p.stat.score += p.v * dt * .5;
-        if (!this.endless && p.state === 'race' && p.s >= this.st.len) { p.fin = this.t; p.state = 'finish'; p.endT = 0; const n = this.rank(p); UI.big(n + ordinal(n), p); Sound.play(n <= 3 ? 'win' : 'lose'); Sound.play('cheer'); UI.flash(.4); if (this.players.every(q => q.fin)) Sound.intensity = .25; this.confetti = n <= 3 ? 2.4 : 0; this.confP = p; }
+        Rider.step(p, dt); if (this.endless && p.state === 'race') p.stat.score += p.v * dt * .5;
+        if (!this.endless && p.state === 'race' && p.s >= this.st.len) if (this.race) Modes.arrive(p); else { p.fin = this.t; p.state = 'finish'; p.endT = 0; const n = this.rank(p); UI.big(n + ordinal(n), p); Sound.play(n <= 3 ? 'win' : 'lose'); Sound.play('cheer'); UI.flash(.4); if (this.players.every(q => q.fin)) Sound.intensity = .25; this.confetti = n <= 3 ? 2.4 : 0; this.confP = p; }
         if (p.state === 'finish') p.endT += dt;
       }
       if (two) { const [a, b] = this.players, ds = b.s - a.s, d = b.x - a.x; if (Math.abs(ds) < 1.7 && Math.abs(d) < .85 && Math.abs(a.y - b.y) < 1 && a.crash <= 0 && b.crash <= 0) { const k = d >= 0 ? 1 : -1; a.x -= k * .14; b.x += k * .14; if (!(this.time - this.duoHit < .5)) { this.duoHit = this.time; Sound.play('bump'); a.shake = b.shake = .3; } } for (const [p, d2] of [[a, ds], [b, -ds]]) if (d2 > 3 && d2 < 20 && Math.abs(d) < 1.1) p.slip = Math.min(1, p.slip + dt * 3); }
       if (this.confetti > 0) { this.confetti -= dt; const p = this.confP; for (let i = 0; i < 3; i++) { const c = hex(PAINT[Math.random() * 6 | 0]); this.parts.push({ p: this.track.pos(p.s + Math.random() * 10 - 3, p.x + (Math.random() - .5) * 9, 4 + Math.random() * 3), v: [(Math.random() - .5) * 3, -1, (Math.random() - .5) * 3], t: 1.6, l: 1.6, c, z: .09, g: .8, a: .9 }); } }
-      const done = this.players.every(p => p.state === 'finish' && p.endT > (this.endless ? 2 : 2.8)) || (two && this.players.some(p => p.endT > 40));
+      if (this.race) Modes.step(dt); const done = this.players.every(p => p.state === 'finish' && p.endT > (this.endless ? 2 : 2.8)) || (two && this.players.some(p => p.endT > 40));
       if (this.state === 'race' && done) { this.state = 'done'; UI.big(''); Portal.gameplayStop(); UI.results(); }
     }
     for (const q of this.parts) { q.t -= dt; q.v[1] -= q.g * dt; for (let i = 0; i < 3; i++) q.p[i] += q.v[i] * dt; if (q.grow) q.z = Math.max(.01, q.z + q.grow * dt); } this.parts = this.parts.filter(q => q.t > 0); if (this.parts.length > 300) this.parts.splice(0, this.parts.length - 300);
@@ -2165,9 +2474,10 @@ const G = {
   },
 
   /* ---------- drawing ---------- */
-  bikeAt(m, look, spin, rider = m) {
-    const M = Mat, B = BIKES[look.bike], st = B.style, sp = SPORT_STYLES.includes(st) ? 1 : 0, k = B.wheel || 1, w = look.wear, D = (mesh, q) => mesh && Gfx.draw(mesh, q, look.c, look.c2);
-    D(Models.bikes[st], m); for (const z of [.7, -.72]) D(Models.wheels[st], M.chain(m, M.T(0, .33 * k, z), M.RX(-spin), M.S(k))); if (w.bag !== 'none') D(Models.gear[w.bag][sp], m);
+  bikeAt(m, look, spin, rider = m, o = null, fall = 0) {
+    const M = Mat, B = BIKES[look.bike], st = B.style, sp = SPORT_STYLES.includes(st) ? 1 : 0, k = B.wheel || 1, w = look.wear, D = (mesh, q) => mesh && Gfx.draw(mesh, q, look.c, look.c2, !(o && o.ghost), o && o.ghost ? .55 : 0), body = fall ? m : Rider.body(m, o), g = o && o.rig;
+    D(Models.bikes[st], body); for (const z of [.7, -.72]) D(Models.wheels[st], M.chain(m, M.T(0, .33 * k, z), M.RY(z < 0 && g && !fall ? -g.turn * .8 : 0), M.RX(-spin), M.S(k))); if (w.bag !== 'none') D(Models.gear[w.bag][sp], body);
+    if (o && o.rig && rider !== undefined && (rider || o === this.fp) && !(Math.abs(o.s - this.eye) > 75)) { Rider.draw(fall ? rider : body, look, o, fall, rider ? '' : 'arms'); return; }
     if (!rider) return; D(Models.riders[sp], rider); if (w.helmet !== 'plain') D(Models.gear[w.helmet][sp], rider); if (w.back !== 'none') D(Models.gear[w.back][sp], rider);
   },
   hue: t => [0, 2.1, 4.2].map(o => .55 + .55 * Math.sin(t + o)),
@@ -2175,9 +2485,9 @@ const G = {
   drawTraffic(s, cam, dim, back = -25) { const T = this.track; for (const c of this.near) { const d = c.s - s; if (d > 520 || d < back) continue; Gfx.draw(Models.cars[c.k], T.place(cam, c.s, c.x, 0, c.onc ? Math.PI : 0), c.c, WHITE, Math.abs(d) < 110); if (dim || d > 0 && c.onc) { const w = c.d.w / 2 - .25, l = c.d.l / 2, str = dim ? 1 : .35, f = d < 0 && !c.onc; for (const k of [-1, 1]) Gfx.sprite(...T.pos(f ? c.s + l + .05 : c.s - l - .05, c.x + k * w, .75), c.onc || f ? .5 + Math.abs(d) * .0015 : .32, (c.onc || f ? [1.1, .95, .7] : [.95, .07, .04]).map(v => v * str)); } } },
   drawRider(o, night, yaw = 0) { // players, computer riders and online riders all go through here
     const T = this.track, cam = this.cam.pos, M = Mat, w = o.look.wear;
-    if (o.crash > 0 && o.wreck) { const q = o.wreck, bm = M.chain(T.place(cam, q.bs, q.x, q.bikeY + .28, 0), M.RY(q.rot), M.RZ(1.45 * q.side * Math.min(1, q.t * 4)), M.T(0, -.3, 0)); this.bikeAt(bm, o.look, q.t * 14, M.chain(T.place(cam, q.rs, q.x + q.side * Math.min(1, q.t) * .8, q.ry + .1, 0), M.RX(-Math.min(q.t * 7, 7.85)), M.T(0, -1.05, 0))); return; }
+    if (o.crash > 0 && o.wreck) { const q = o.wreck, bm = M.chain(T.place(cam, q.bs, q.x, q.bikeY + .28, 0), M.RY(q.rot), M.RZ(1.45 * q.side * Math.min(1, q.t * 4)), M.T(0, -.3, 0)); this.bikeAt(bm, o.look, q.t * 14, M.chain(T.place(cam, q.rs, q.x + q.side * Math.min(1, q.t) * .8, q.ry + .1, 0), M.RX(-Math.min(q.t * 7, 7.85)), M.T(0, -1.05, 0)), o, Math.max(.01, Math.min(q.t, 1.25))); return; }
     if (o.safe > 0 && (this.time * 12 | 0) % 2) return;
-    const own = this.fp === o, m = this.riderMat(o, cam, yaw, own ? .5 : 1); this.bikeAt(m, o.look, o.spin, own ? null : m); if (own) return;
+    const own = this.fp === o, m = this.riderMat(o, cam, yaw, own ? .5 : 1); this.bikeAt(m, o.look, o.spin, own ? null : m, o); if (own) return; const lit = o.rig && (o.rig.brake || !o.inp && o.rig.acc < -7); if (lit) Gfx.sprite(...T.pos(o.s - .95, o.x, .98 + o.y), .42, [1.5, .1, .05]);
     if (w.glow !== 'none') { const g = (w.glow === 'rainbow' ? this.hue(this.time * 3) : GLOWS[w.glow]).map(v => v * (night ? .8 : .5)); for (const z of [-.6, .1, .7]) Gfx.sprite(...T.pos(o.s - z, o.x, .42 + o.y), .62, g); }
     if (o.boosting && o.y < .3 && this.state !== 'done') { const c = w.flame === 'rainbow' ? this.hue(this.time * 14) : FLAMES[w.flame]; for (let i = 0; i < 6; i++) { const z = .75 + Math.random() * .4; Gfx.sprite(...T.pos(o.s - .92 - i * .17, o.x + .2, .56 + o.y), (.2 - i * .024) * z, i < 2 ? c.map(v => v * .5 + .6) : c); } }
     if (o.shield) for (let i = 0; i < 10; i++) { const a = this.time * 4 + i * .628; Gfx.sprite(...T.pos(o.s + Math.cos(a) * 1.15, o.x + Math.sin(a) * .8, .75 + o.y), .13, [.1, .75, .4]); }
@@ -2194,9 +2504,9 @@ const G = {
     const p = this.players[0], top = p.stats.top, gear = p.v / (top + 6) * 5.4, rpm = p.v < 1 ? .1 + (this.state === 'count' && this.count < 2.8 ? .3 + .3 * Math.abs(Math.sin(this.time * 5)) : 0) : gear < .5 ? .3 + gear : .42 + (gear % 1) * .5 + p.v / top * .15; Sound.engine(rpm, p.boosting ? 1 : p.inp.down ? 0 : .5, p.v, this.state !== 'done' && p.crash <= 0, !!BIKES[save.bike].electric);
   },
   view(p, vp, T, s, px, keep) {
-    const cam = this.cam.pos, menu = !p; Gfx.begin(this.cam); const cond = menu ? this.menuCond : this.cfg.cond;
+    const cam = this.cam.pos, menu = !p; this.eye = s; Gfx.begin(this.cam); const cond = menu ? this.menuCond : this.cfg.cond;
     let e; if (!menu && this.endless) { const q = ((s % 2400) + 2400) % 2400, a = T.worldAt(s); e = mixEnv(WORLDS[a].env, WORLDS[(a + 1) % 4].env, smooth(2050, 2400, q)); } else e = { ...WORLDS[menu ? this.menuWorld : this.st.w].env };
-    condEnv(e, cond); e.time = this.time; const wid = WORLDS[T.worldAt(s)].id, night = e.night > .3, dim = night || wid === 'coast' || cond === 'fog' || cond === 'rain' || cond === 'cyclone';
+    if (!menu && this.bus && Bus.dark) condEnv(e, 'night'); condEnv(e, cond); e.time = this.time; const wid = WORLDS[T.worldAt(s)].id, night = e.night > .3, dim = night || wid === 'coast' || cond === 'fog' || cond === 'rain' || cond === 'cyclone';
     if (this.bolt > .55 && !menu) { e.sunCol = e.sunCol.map(v => v * 3.2); e.hor = e.hor.map(v => v * 3 + .1); }
     if (this.train) Train.gloom(e);
     for (const c of T.render(s, cam, menu || this.state === 'count', keep)) for (const l of c.lights) Gfx.sprite(...l[0], l[2], l[1].map(v => v * .55));
@@ -2205,10 +2515,12 @@ const G = {
     else if (this.train) Train.draw(p, s, cam, night, dim);
     else if (menu && this.menuBus !== null) Bus.drawBus({ s: 74, x: 1.75, yaw: 0, c: hex(PAINT[save.busPaint[this.menuBus]]) }, this.menuBus, night);
     else if (this.bus) Bus.draw(p, s, cam, night, dim);
-    else if (menu) this.drawRider({ s: 74, x: 1.75, y: 0, lean: 0, wh: 0, flip: 0, spin: 0, crash: 0, safe: 0, look: lookOf(this.menuBike, UI.tryOn || save.wear) }, night);
+    else if (menu) this.drawRider({ s: 74, x: 1.75, y: 0, lean: 0, wh: 0, flip: 0, spin: 0, crash: 0, safe: 0, v: 0, rig: { ...Rider.fresh(), foot: 1, look: Math.sin(this.time * .45) * .55 * Math.max(0, Math.sin(this.time * .19)) }, look: lookOf(this.menuBike, UI.tryOn || save.wear) }, night);
     else {
       for (const q of this.players) if (Math.abs(q.s - s) < 420) this.drawRider(q, night, q.steer * .09); for (const r of this.rivals) if (!r.gone && Math.abs(r.s - s) < 420) this.drawRider(r, dim);
-      this.drawTraffic(s, cam, dim);
+      this.drawTraffic(s, cam, dim); if (this.race) Modes.draw(p, s, cam, night);
+      for (const q of this.marks) if (q.s - s > -9 && q.s - s < 90) Gfx.draw(Models.mark, T.place(cam, q.s, q.x, .035, 0), this.cond.id === 'snow' ? [.3, .33, .4] : [.018, .018, .022], null, false);
+      if (s < 90 && (this.state === 'count' || this.t < 6)) { const go = this.state === 'race', m = T.place(cam, 41, -7.6, .05, Math.PI + .5, false), P = go ? People.flag(this.time) : { ...People.still, ar: [2.6, .1, .1], yaw: 0 }, h = People.layout(P).filter(q => q[0] === 'fore')[1][1]; People.draw(m, 3, P); Gfx.draw(Models.flag, Mat.chain(m, Mat.S(LOOKS[3][4]), h, Mat.T(0, -.28, 0), Mat.RX(Math.PI)), null, null); }
       for (const i of this.ramps) if (i.s - s < 380 && i.s - s > -12) Gfx.draw(Models.ramp, T.place(cam, i.s, i.x, 0, 0));
       for (const i of this.items) {
         const d = i.s - s; if (d > 260 || d < -6 || i.got) continue; if (i.t === 'coin') { Gfx.draw(Models.coin, Mat.mul(T.place(cam, i.s, i.x, i.y, 0, false), Mat.RY(Math.PI / 2 + this.time * 3 + i.s * .1)), null, null, d < 60); continue; }
@@ -2242,20 +2554,23 @@ const BUS_WALL = 8.6, BAY_X = 5.9;
 const Bus = {
   /* ---------- start of a trip ---------- */
   begin(cfg) { // cfg: {mode: 'bus', route, level, bus}
-    const M = BUS_MODES[cfg.route], L = BUS_LEVELS[cfg.level], B = BUSES[cfg.bus], seed = 900 + cfg.route * 53 + cfg.level * 7, r = makeRng(seed);
+    const H = BUS_SHIFTS[cfg.shift | 0] || BUS_SHIFTS[0], M = { ...BUS_MODES[cfg.route] }, L = { ...BUS_LEVELS[cfg.level] }; this.H = H; this.dark = H.id === 'night';
+    if (H.id) { M.lim += H.lim; M.gap *= H.gap; M.fare *= H.fare; L.pace *= H.pace; if (H.stops) L.stops = H.stops[cfg.level]; if (H.cars) L.cars = Math.round(L.cars * H.cars); if (H.id === 'tour') L.stops = Math.min(4, L.stops); if (H.id === 'free') L.stops = 0; if (this.dark) M.cond = { clear: 'night', rain: 'storm' }[M.cond] || M.cond; }
+    const kids = H.id === 'school', free = H.id === 'free', B = BUSES[cfg.bus], seed = 900 + cfg.route * 53 + cfg.level * 7, r = makeRng(seed);
     const n = L.stops, stops = []; let s = 170;
-    for (let i = 0; i < n; i++) { stops.push({ i, s: Math.round(s), name: i === n - 1 ? M.stops[M.stops.length - 1] : M.stops[i], wait: [], done: false }); s += M.gap * r.range(.88, 1.15); }
-    const len = stops[n - 1].s, lights = M.lights ? stops.slice(1).filter((q, i) => i % 2 === 0 || cfg.level > 1).map((q, i) => ({ s: Math.round((q.s + stops[q.i - 1].s) / 2), off: i * 9 + 4, walk: 0 })) : [];
+    for (let i = 0; i < n; i++) { stops.push({ i, s: Math.round(s), name: i === n - 1 ? (kids ? 'School' : M.stops[M.stops.length - 1]) : M.stops[H.id === 'express' ? i * 2 : i], wait: [], done: false }); s += M.gap * r.range(.88, 1.15); }
+    const len = free ? 9000 : stops[n - 1].s, lights = M.lights && free ? [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ s: 300 + i * 900, off: i * 9, walk: 0 })) : M.lights ? stops.slice(1).filter((q, i) => i % 2 === 0 || cfg.level > 1).map((q, i) => ({ s: Math.round((q.s + stops[q.i - 1].s) / 2), off: i * 9 + 4, walk: 0 })) : [];
     if (G.track) G.track.dispose();
     cfg = { ...cfg, cond: M.cond }; Object.assign(G, { cfg, bus: true, train: false, menuTrain: null, st: { w: M.w, len, onc: 1, v: 15, traf: 1, ch: ['clean', 0] }, endless: false, net: false, stage: 0, level: L, cond: condById(M.cond), rivals: [], items: [], ramps: [], parts: [], traffic: [], near: [], t: 0, bolt: 0, nextBolt: 5, confetti: 0, menuBus: null });
     G.track = new Track(seed, M.twist, () => M.w, len, M.cond, { hill: M.hill, bends: M.id === 'hills', stops: stops.map(q => q.s), lights: lights.map(q => q.s) });
     // timetable
     let due = 14; stops.forEach((q, i) => { due += (q.s - (i ? stops[i - 1].s : 30)) / (M.lim / 3.6 * L.pace) + (i ? 13 : 0) + lights.filter(l => i && l.s > stops[i - 1].s && l.s < q.s).length * 5; q.due = due; });
     // people waiting
-    stops.forEach((q, i) => { if (i < n - 1) for (let k = 0, c = 3 + Math.floor(r() * 4) + (B.cap > 40 ? 2 : 0); k < c; k++) q.wait.push({ s: q.s + r.range(-4.5, 5.5), x: r.range(9.2, 10.8), m: Math.floor(r() * 10), yaw: Math.PI / 2 + r.range(-.7, .7) }); });
+    stops.forEach((q, i) => { if (i < n - 1) for (let k = 0, c = Math.max(2, 3 + Math.floor(r() * 4) + (B.cap > 40 ? 2 : 0) - (this.dark ? 2 : 0)); k < c; k++) q.wait.push(kids && k % 2 ? { s: q.s + B.l / 2 + 2.3 + r.range(-.8, .8), x: -r.range(8.9, 9.9), m: Math.floor(r() * 10), kid: true, yaw: -Math.PI / 2, cross: true } : { kid: kids, s: q.s + r.range(-4.5, 5.5), x: r.range(9.2, 10.8), m: Math.floor(r() * 10), yaw: Math.PI / 2 + r.range(-.7, .7) }); });
+    this.sights = H.id === 'tour' ? stops.slice(1).map((q, i) => ({ s: Math.round((q.s + stops[i].s) / 2) + (lights.some(l => Math.abs(l.s - (q.s + stops[i].s) / 2) < 30) ? 70 : 0), t: 0, done: 0 })) : []; this.photos = 0;
     this.stops = stops; this.lights = lights; this.M = M; this.L = L; this.B = B; this.rng = r; this.walkers = [];
-    this.blocks = []; for (let i = 0, tries = 0; i < L.blocks && tries < 60; tries++) { const q = r.range(260, len - 70), l = r() < .55 ? 3 : 2; if ([...stops, ...lights].some(o => Math.abs(o.s - q) < 62) || this.blocks.some(o => Math.abs(o.s - q) < 95)) continue; this.blocks.push({ s: q, x: LANES[l], l: M.block === 'works' ? 7.4 : 4.4, w: 2.5, v: 0, block: true, yaw: M.block === 'works' ? 0 : r.range(-.4, .4) }); i++; }
-    this.p = { k: 0, name: 'You', s: 30, x: 5.25, y: 0, v: 0, yaw: 0, steer: 0, gas: 0, brake: 0, acc: 0, lat: 0, spin: 0, revT: 0, open: 0, doors: false, next: 0, aboard: 0, comfort: 100, health: 100, carried: 0, late: 0, served: 0, missed: 0, perfect: 0, reds: 0, crashes: 0, over: 0, overT: 0, top: 0, crash: 0, boosting: false, shake: 0, seats: [], state: 'race', inp: { steer: 0, up: 0, down: 0, nitro: 0 }, camInit: true, view: clamp(save.busView | 0, 0, BUS_VIEWS.length - 1), said: {}, endT: 0, blink: 0, blinkT: 0, sigR: -99, signals: 0, away: false, offs: [], talkT: 20, upsetT: -99 };
+    this.blocks = []; for (let i = 0, tries = 0; i < (free ? 8 : L.blocks) && tries < 60; tries++) { const q = r.range(260, len - 70), l = r() < .55 ? 3 : 2; if ([...stops, ...lights].some(o => Math.abs(o.s - q) < 62) || this.blocks.some(o => Math.abs(o.s - q) < 95)) continue; this.blocks.push({ s: q, x: LANES[l], l: M.block === 'works' ? 7.4 : 4.4, w: 2.5, v: 0, block: true, yaw: M.block === 'works' ? 0 : r.range(-.4, .4) }); i++; }
+    this.p = { k: 0, name: 'You', s: 30, x: 5.25, y: 0, v: 0, yaw: 0, steer: 0, gas: 0, brake: 0, acc: 0, lat: 0, spin: 0, revT: 0, open: 0, doors: false, next: 0, aboard: 0, comfort: 100, health: 100, carried: 0, late: 0, served: 0, missed: 0, perfect: 0, reds: 0, crashes: 0, over: 0, overT: 0, top: 0, crash: 0, boosting: false, shake: 0, seats: [], state: 'race', inp: { steer: 0, up: 0, down: 0, nitro: 0 }, camInit: true, view: clamp(save.busView | 0, 0, BUS_VIEWS.length - 1), said: {}, bob: 0, bobV: 0, endT: 0, blink: 0, blinkT: 0, sigR: -99, signals: 0, away: false, offs: [], talkT: 20, upsetT: -99 };
     G.players = [this.p]; this.fill(true); G.state = 'race'; Portal.gameplayStart(); Sound.root = WORLDS[M.w].root; Sound.intensity = .3;
   },
 
@@ -2279,6 +2594,7 @@ const Bus = {
       c.back = !c.onc && !!lead && best < 6.5 && (lead.bus ? p.v < -.05 : !!lead.back); if (c.back) { c.v = 0; vt = 0; c.s += p.v * 1.1 * dt; } // give the bus room to reverse
       for (const l of this.lights) if (this.signal(l) !== 'green') { const g = (l.s - 5.5 * dir - c.s) * dir - c.l / 2; if (g > -1 && g < 70 && (this.signal(l) === 'red' || g > c.v * 1.2)) vt = Math.min(vt, Math.sqrt(5 * Math.max(0, g - .5))); }
       if (!c.onc && p.blink < 0 && p.x > 4.3 && p.v < 7 && !p.doors && c.s < p.s && p.s - c.s < 48) vt = Math.min(vt, Math.max(1.5, p.v)); // let a signalling bus pull out
+      if (this.halt()) { const g = (p.s - c.s) * dir - (c.l + this.B.l) / 2; if (g > -1 && g < 62) vt = Math.min(vt, Math.sqrt(9 * Math.max(0, g - 7.5))); }
       if (c.stun > 0) { c.stun -= dt; vt = 0; }
       c.v += clamp(vt - c.v, -8.5 * dt, 2.6 * dt); if (c.v < .05 && vt === 0) c.v = 0; c.s += c.v * dir * dt;
       // go around whatever is in the way
@@ -2292,11 +2608,13 @@ const Bus = {
     G.traffic = C.filter(c => c.s - p.s < 470 && c.s - p.s > -170 && c.s > -20); G.near = G.traffic; this.fill(false);
   },
 
+  halt() { return this.H.id === 'school' && this.p.state === 'race' && (this.p.doors || this.p.open > .3); },
+
   /* ---------- driving ---------- */
   mood(n, why, text) { // passengers dislike this
-    const p = this.p; p.comfort = clamp(p.comfort - n, 0, 100); if (n > 1) p.upsetT = G.t; if (why && !(G.t - p.said[why] < 3.5)) { p.said[why] = G.t; UI.pop(p, text, '-comfort'); Sound.tone(300, 190, .22, 'triangle', .1); }
+    const p = this.p; if (this.H.id === 'free') { if (why === 'wall' || why === 'skid') p.shake = Math.max(p.shake, .1); return; } p.comfort = clamp(p.comfort - n, 0, 100); if (n > 1) p.upsetT = G.t; if (why && !(G.t - p.said[why] < 3.5)) { p.said[why] = G.t; UI.pop(p, text, '-comfort'); Sound.tone(300, 190, .22, 'triangle', .1); }
   },
-  hurt(n) { const p = this.p; p.health = Math.max(0, p.health - n * this.L.hurt); if (p.health <= 0 && p.state === 'race') { p.state = 'finish'; p.endT = 0; p.dead = true; UI.big('Broken down'); Sound.play('lose'); } },
+  hurt(n) { const p = this.p; if (this.H.id === 'free') return; p.health = Math.max(0, p.health - n * this.L.hurt); if (p.health <= 0 && p.state === 'race') { p.state = 'finish'; p.endT = 0; p.dead = true; UI.big('Broken down'); Sound.play('lose'); } },
   drive(dt) {
     const p = this.p, B = this.B, T = G.track, inp = p.inp, auto = p.state !== 'race', mu = Math.pow(G.cond.grip, 2.5), k = T.curve(p.s), v0 = p.v, locked = p.doors || p.open > .05;
     p.gas = damp(p.gas, inp.up && !locked && !auto ? 1 : 0, 4, dt); const pressing = auto || inp.down || locked; p.brake = clamp(p.brake + (pressing ? 1.05 : -5) * dt, 0, locked || auto ? .62 : 1);
@@ -2348,21 +2666,21 @@ const Bus = {
   door() {
     const p = this.p, q = this.target(); if (G.state !== 'race' || p.state !== 'race' || p.doors) return;
     if (Math.abs(p.v) > .5) { UI.pop(p, 'Stop the bus first'); return; } if (!this.inBay(q)) { UI.pop(p, q && Math.abs(p.s - q.s) < 30 ? (Math.abs(p.s - q.s) < this.L.bay ? 'Closer to the kerb' : p.s < q.s ? 'A little further forward' : 'Too far. Hold brake to reverse') : 'No stop here'); return; }
-    p.v = 0; p.doors = true; p.served++; Sound.burst(.5, 2400, 900, .22, 1.2); const off = Math.abs(p.s - q.s), late = G.t - q.due, last = q.i === this.stops.length - 1; p.offs.push(off); if (off >= 1.6) UI.pop(p, `${off.toFixed(1)} m from the mark`);
+    p.v = 0; p.doors = true; p.served++; Sound.burst(.5, 2400, 900, .22, 1.2); const off = Math.abs(p.s - q.s), tour = this.H.id === 'tour', late = tour ? -1 : G.t - q.due, last = q.i === this.stops.length - 1; p.offs.push(off); if (off >= 1.6) UI.pop(p, `${off.toFixed(1)} m from the mark`);
     if (G.t - p.sigR < 9) { p.signals++; p.comfort = Math.min(100, p.comfort + 2); UI.pop(p, 'Signalled the stop', '+tip'); } p.blink = 0; p.away = false;
     if (off < 1.6) { p.perfect++; p.comfort = Math.min(100, p.comfort + 6); UI.pop(p, 'Perfect stop', '+comfort'); } else p.comfort = Math.min(100, p.comfort + 2);
-    if (late > 0) { p.late++; this.mood(Math.min(10, 2 + late * .25)); UI.pop(p, `${Math.ceil(late)}s late`); } else UI.pop(p, 'On time');
+    if (late > 0) { p.late++; this.mood(Math.min(10, 2 + late * .25)); UI.pop(p, `${Math.ceil(late)}s late`); } else if (!tour) UI.pop(p, 'On time');
     // who gets off, then who gets on
     const leave = last ? p.aboard : q.i ? Math.min(p.aboard, Math.round(p.aboard * (.25 + this.rng() * .3))) : 0, step = last ? Math.min(.45, 7 / Math.max(1, leave)) : .5; this.walkers = [];
-    for (let i = 0; i < leave; i++) this.walkers.push({ out: true, t: -.7 - i * step, m: p.seats.length ? p.seats.splice(this.rng() * p.seats.length | 0, 1)[0] : i % 10, a: [0, 0], b: [this.rng.range(-5, 5), this.rng.range(9.6, 11.4)] });
-    const room = B => Math.max(0, B.cap - (p.aboard - leave)), on = q.wait.splice(0, room(this.B)); on.forEach((w, i) => this.walkers.push({ out: false, t: -.7 - leave * step - i * .5, m: w.m, a: [w.s - q.s, w.x], b: [0, 0] }));
+    for (let i = 0; i < leave; i++) this.walkers.push({ out: true, t: -.7 - i * step, m: p.seats.length ? p.seats.splice(this.rng() * p.seats.length | 0, 1)[0] : i % 10, kid: this.H.id === 'school', a: [0, 0], b: [this.rng.range(-5, 5), this.rng.range(9.6, 11.4)] });
+    const room = B => Math.max(0, B.cap - (p.aboard - leave)), on = q.wait.splice(0, room(this.B)); on.forEach((w, i) => this.walkers.push({ out: false, kid: w.kid, cross: w.cross, d: w.cross ? 4.6 : 1.5, t: -.7 - leave * step - i * .5, m: w.m, a: [w.s - q.s, w.x], b: [0, 0] }));
   },
   stopStep(dt) {
     const p = this.p, q = this.target(); p.open = clamp(p.open + (p.doors ? 1.8 : -1.8) * dt, 0, 1); if (!q || p.state !== 'race') return;
     if (p.doors) {
-      let busy = false; for (const w of this.walkers) { const was = w.t; w.t += dt; if (w.t < 1.5) busy = true; if (w.out && was < 0 && w.t >= 0) { p.aboard--; p.carried++; Sound.tone(700, 700, .06, 'sine', .07); } if (!w.out && was < 1.5 && w.t >= 1.5) { p.aboard++; p.seats.push(w.m); Sound.tone(980, 980, .07, 'sine', .08); } }
+      let busy = false; for (const w of this.walkers) { const was = w.t, D = w.d || 1.5; if (!(w.cross && w.t > -.1 && w.t < .1 && G.traffic.some(c => c.x < p.x - 1.5 && c.v > .8 && Math.abs(c.s - p.s - this.B.l / 2) < 24))) w.t += dt; if (w.t < D) busy = true; if (w.out && was < 0 && w.t >= 0) { p.aboard--; p.carried++; Sound.tone(700, 700, .06, 'sine', .07); } if (!w.out && was < D && w.t >= D) { p.aboard++; p.seats.push(w.m); Sound.tone(980, 980, .07, 'sine', .08); } }
       if (!busy && p.open >= 1) {
-        p.doors = false; q.done = true; q.left = this.walkers.filter(w => w.out).map(w => ({ s: q.s + w.b[0], x: w.b[1], m: w.m, yaw: w.m })); this.walkers = []; Sound.burst(.45, 900, 2400, .2, 1.2); p.next++; p.away = true;
+        p.doors = false; q.done = true; q.left = this.walkers.filter(w => w.out).map(w => ({ s: q.s + w.b[0], x: w.b[1], m: w.m, yaw: w.m, kid: w.kid })); this.walkers = []; Sound.burst(.45, 900, 2400, .2, 1.2); p.next++; p.away = true;
         if (p.next >= this.stops.length) { p.state = 'finish'; p.endT = 0; p.finished = true; UI.big('Trip done'); Sound.play('win'); Sound.play('cheer'); G.confetti = 2; } else UI.pop(p, 'Next: ' + this.target().name);
       }
     } else if (p.s > q.s + 34) {
@@ -2375,12 +2693,24 @@ const Bus = {
       const near = Math.abs(l.s - p.s) < this.B.l / 2 + 2.5 || (l.s > p.s && l.s - p.s < 40 && p.v > 5); if (red && (l.walk > 0 || !near)) l.walk = Math.min(1, l.walk + dt / 6.4); else if (l.walk > 0) l.walk = l.walk + dt / 3 >= 1 ? 0 : l.walk + dt / 3; if (!red && l.walk >= 1) l.walk = 0;
     }
   },
+  sightStep(dt) { // tour guests photograph each statue if you pass slowly
+    const p = this.p; for (const q of this.sights) {
+      const d = p.s - q.s; if (q.done || Math.abs(d) > 46 && !(d > 46)) continue; if (d > 46) { q.done = q.t > 3 ? 1 : 2; if (q.done === 1) { this.photos++; p.comfort = Math.min(100, p.comfort + 5); UI.pop(p, 'Great photos', '+tip'); Sound.play('trick'); } else { this.mood(8); UI.pop(p, 'Too fast for photos', '-comfort'); Sound.play('lose'); } continue; }
+      if (p.v * 3.6 < 31 && Math.abs(d) < 38) { q.t += dt; if (Math.random() < dt * 5) { q.flash = G.time; q.at = (Math.random() - .5) * this.B.l * .7; Sound.burst(.04, 5200, 3000, .1, 3); } }
+    }
+  },
+  // how the body rides on its springs, what comes out of the exhaust, and the spray in the rain
+  ride(dt) {
+    const p = this.p, B = this.B, av = Math.abs(p.v), idle = B.electric || calm ? 0 : Math.sin(G.time * 47) * .0016 * (1 - clamp(av / 8, 0, 1)); if (!calm && av > 1) p.bobV += (Math.random() - .5) * Math.min(av, 22) * .02; if (p.shake > .2) p.bobV += (Math.random() - .5) * p.shake * .5; p.bobV += (-p.bob * 95 - p.bobV * 6) * dt; p.bob = clamp(p.bob + p.bobV * dt, -.06, .06); p.buzz = idle;
+    if (!B.electric && p.gas > .4 && p.v < 13 && Math.random() < dt * 16) G.puff(p.s - B.l / 2 - .2, p.x - B.w * .3, .4, [.2, .2, .21], .22, .35);
+    const wet = fallsAs(WORLDS[this.M.w].id, G.cond.id); if (wet && av > 7 && Math.random() < dt * av * 2.4) for (const k of [-1, 1]) G.puff(p.s - B.l * .32, p.x + k * B.w * .52, .12, wet === 'snow' ? [.85, .9, 1] : [.5, .55, .62], .2, .28); else if (this.M.id === 'hills' && av > 9 && Math.random() < dt * 9) G.puff(p.s - B.l * .4, p.x + (Math.random() - .5) * B.w, .12, [.55, .48, .38], .3, .22);
+  },
   // indicators: signal right before a stop and left before you pull away. Traffic then lets you out
   signalTo(d) { const p = this.p; if (G.state !== 'race' || p.state !== 'race') return; p.blink = p.blink === d ? 0 : d; p.blinkT = 0; },
   blinkStep(dt) {
     const p = this.p; if (p.away && p.v > 1.5) { p.away = false; if (p.blink < 0) { p.signals++; UI.pop(p, 'Signalled out', '+tip'); } }
     if (p.blink) { const was = p.blinkT; p.blinkT += dt; if (p.blink > 0) p.sigR = G.t; if (Math.floor(was * 3) !== Math.floor(p.blinkT * 3)) Sound.burst(.03, Math.floor(p.blinkT * 3) % 2 ? 2600 : 1900, 1500, .09, 4); if (p.blinkT > 14 && p.v > 4) p.blink = 0; }
-    if (p.aboard > 0 && !p.doors && (p.talkT -= dt) < 0) { p.talkT = this.rng.range(24, 38); const q = this.target(), kind = G.t - p.upsetT < 9 || p.comfort < 55 ? 'bad' : q && G.t > q.due ? 'late' : 'good'; UI.pop(p, '\u201c' + this.rng.pick(BUS_TALK[kind]) + '\u201d'); }
+    if (p.aboard > 0 && !p.doors && (p.talkT -= dt) < 0) { p.talkT = this.rng.range(24, 38); const q = this.target(), tour = this.H.id === 'tour', kind = G.t - p.upsetT < 9 || p.comfort < 55 ? 'bad' : q && G.t > q.due && !tour ? 'late' : 'good', own = kind === 'good' && (tour ? TOUR_TALK : this.H.id === 'school' ? KID_TALK : 0); UI.pop(p, '\u201c' + this.rng.pick(own || BUS_TALK[kind]) + '\u201d'); }
   },
   sounder(k) { // the horn you chose
     if (k > 1) { const N = k === 2 ? [[523, .14], [659, .14], [784, .14], [1047, .3]] : [[784, .1], [784, .1], [988, .1], [880, .1], [784, .1], [659, .1], [784, .26]]; let t = 0; for (const [f, d] of N) { Sound.tone(f, f, d * 1.1, 'sawtooth', .075, t); Sound.tone(f * .5, f * .5, d * 1.1, 'square', .04, t); t += d; } return; }
@@ -2393,13 +2723,13 @@ const Bus = {
     const B = n => pad.buttons[n] && pad.buttons[n].pressed; p.inp.up = keys.ArrowUp || keys.KeyW || keys['t-up'] || B(7) || B(12) ? 1 : 0; if (B(4) && !this.pl) this.signalTo(-1); this.pl = B(4); if (B(5) && !this.pr) this.signalTo(1); this.pr = B(5); if (B(0) && !this.pa) this.door(); this.pa = B(0); if (B(2) && !this.px) this.horn(); this.px = B(2);
   },
   step(dt) {
-    const p = this.p; this.input(); G.t += dt; this.drive(dt); this.trafficStep(dt); this.hits(); this.stopStep(dt); this.lightStep(dt); this.blinkStep(dt); p.shake = Math.max(0, p.shake - dt * 1.8);
+    const p = this.p; this.input(); G.t += dt; this.drive(dt); this.trafficStep(dt); this.hits(); this.stopStep(dt); this.lightStep(dt); this.blinkStep(dt); this.sightStep(dt); this.ride(dt); if (this.H.id === 'free' && p.state === 'race' && p.s >= G.st.len) { p.state = 'finish'; p.endT = 0; p.finished = true; UI.big('End of the road'); Sound.play('win'); } p.shake = Math.max(0, p.shake - dt * 1.8);
     if (p.health < 35 && Math.random() < dt * 14) G.puff(p.s - this.B.l / 2, p.x + .6, .9, [.16, .16, .17], .5, .55);
     if (p.state === 'finish') { p.endT += dt; if (G.confetti > 0) { G.confetti -= dt; for (let i = 0; i < 3; i++) G.parts.push({ p: G.track.pos(p.s + Math.random() * 14 - 3, p.x + (Math.random() - .5) * 11, 5 + Math.random() * 3), v: [(Math.random() - .5) * 3, -1, (Math.random() - .5) * 3], t: 1.6, l: 1.6, c: hex(PAINT[Math.random() * 6 | 0]), z: .1, g: .8, a: .9 }); } if (p.endT > 2.8 && G.state === 'race') { G.state = 'done'; UI.big(''); Portal.gameplayStop(); BusUI.results(); } }
   },
 
   /* ---------- cameras ---------- */
-  mat(rel, o, B) { const m = G.track.place(rel, o.s, o.x, 0, -o.yaw); return Mat.chain(m, Mat.T(0, .5 - (o.open || 0) * .05, 0), Mat.RZ(clamp((o.lat || 0) * .016, -.075, .075) - (o.open || 0) * .035), Mat.RX(clamp((o.acc || 0) * .007, -.045, .035)), Mat.T(0, -.5, 0)); },
+  mat(rel, o, B) { const m = G.track.place(rel, o.s, o.x, 0, -o.yaw); return Mat.chain(m, Mat.T(0, .5 - (o.open || 0) * .05 + (o.bob || 0) + (o.buzz || 0), 0), Mat.RZ(clamp((o.lat || 0) * .016, -.075, .075) - (o.open || 0) * .035), Mat.RX(clamp((o.acc || 0) * .007, -.045, .035)), Mat.T(0, -.5, 0)); },
   camera(p, dt, asp) {
     const T = G.track, B = this.B, tall = clamp(1.15 - asp, 0, .7), sh = calm ? 0 : p.shake * p.shake * .5, j = () => (Math.random() - .5) * sh, name = BUS_VIEWS[p.view]; if (p.camInit) { p.cx = p.x; p.cw = 0; p.camInit = false; }
     p.cx = damp(p.cx, p.x, 4, dt); p.cw = damp(p.cw, p.yaw, 3, dt); let from, to, fov = 1;
@@ -2424,36 +2754,48 @@ const Bus = {
 
   /* ---------- drawing ---------- */
   drawBus(o, i, night) {
-    const B = BUSES[i], M = Mat, cam = G.cam.pos, m = this.mat(cam, o, B), c = o.c, L = B.l / 2, W = B.w / 2, T = G.track; Gfx.draw(Models.busBody[i], m, c, WHITE);
+    const B = BUSES[i], M = Mat, cam = G.cam.pos, m = this.mat(cam, o, B), c = o.c, L = B.l / 2, W = B.w / 2, T = G.track, road = T.place(cam, o.s, o.x, 0, -o.yaw); Gfx.draw(Models.busBody[i], m, c, WHITE); this.crew(o, i, m, night);
     const op = smooth(0, 1, o.open || 0); Gfx.draw(Models.busDoor, M.mul(m, M.T(W + .045 + Math.min(1, op * 4) * .07, 0, -L + .85 + op * .95)), c, WHITE);
-    for (const [z, f] of [[-L + (B.style === 'coach' ? 2.4 : 1.95), 1], [L - 2, 0]]) for (const s of [-1, 1]) Gfx.draw(Models.busWheel, M.chain(m, M.T(s * (W - .12), .48, z), M.RY(f ? -(o.steer || 0) * .4 : 0), M.RX(-(o.spin || 0))));
+    for (const [z, f] of [[-L + (B.style === 'coach' ? 2.4 : 1.95), 1], [L - 2, 0]]) for (const s of [-1, 1]) Gfx.draw(Models.busWheel, M.chain(road, M.T(s * (W - .12), .48, z), M.RY(f ? -(o.steer || 0) * .4 : 0), M.RX(-(o.spin || 0))));
     const at = (x, y, z) => { const q = M.mul(m, M.T(x, y, z)); return [q[12] + cam[0], q[13] + cam[1], q[14] + cam[2]]; };
     if (o.blink && (o.blinkT * 3 | 0) % 2 === 0) for (const z of [-L - .1, L + .1]) Gfx.sprite(...at(o.blink * (W - .1), 1.15, z), .5, [1.5, .7, .05]);
     for (const s of [-1, 1]) { if (night) Gfx.sprite(...at(s * (W - .34), .8, -L - .12), .5, [.8, .7, .5]); const br = (o.brake || 0) > .05; if (br || night) Gfx.sprite(...at(s * (W - .2), 1.02, L + .1), br ? .5 : .28, br ? [1.2, .08, .04] : [.6, .04, .03]); if (o.doors && (G.time * 2.4 | 0) % 2) Gfx.sprite(...at(s * (W - .1), 1.3, L + .1), .35, [1.1, .55, .05]); }
   },
+  // everyone you can see through the glass, the wipers, and the school bus's stop arm
+  crew(o, i, m, night) {
+    const B = BUSES[i], M = Mat, L = B.l / 2, W = B.w / 2, deck = B.style === 'deck', coach = B.style === 'coach', me = o === this.p && G.state !== 'menu', slant = coach ? .5 : .16, zf = y => -L - .03 + clamp((y - 1.2) / (B.h - 1.42), 0, 1) * slant, sway = clamp((o.lat || 0) * .03, -.12, .12), nod = clamp((o.acc || 0) * .03, -.14, .14), t = G.time;
+    Gfx.draw(Models.busts[10], M.chain(m, M.T(-W * .48, coach ? 1.34 : 1.38, zf(1.65) - .045), M.RZ(-(o.steer || 0) * .1 - sway), M.RX(slant * .2), M.S(1.05, 1, .05)), null, null, false);
+    if (me) {
+      const n = Math.floor((B.l - 3.4) / 1.1), rows = deck ? [1.46, 2.96] : [coach ? 1.76 : 1.51], cap = n * 2 * rows.length; for (let k = 0; k < Math.min(o.seats.length, cap); k++) { const q = k * 7 % cap === 0 && k ? k : (k * 7) % cap, s = q % 2 ? 1 : -1, r = Math.floor(q / 2), z = -L + 2.35 + (r % n) * 1.1, y = rows[Math.floor(r / n)], id = o.seats[k]; Gfx.draw(Models.busts[id], M.chain(m, M.T(s * (W + .031), y, z), M.RX(nod + Math.sin(t * 1.1 + k) * .025), M.S(.05, 1, 1)), null, null, false, night ? .035 : 0); if (night && k % 2 === 0) { const g = M.mul(m, M.T(s * (W + .06), y + .3, z)), cam = G.cam.pos; Gfx.sprite(g[12] + cam[0], g[13] + cam[1], g[14] + cam[2], .75, [.2, .14, .06]); } }
+      const f = fallsAs(WORLDS[this.M.w].id, G.cond.id); if (f) { const a = Math.sin(t * (G.cond.id === 'cyclone' || G.cond.id === 'storm' ? 7 : 4.6)) * .8; for (const x of [-W * .55, W * .2]) Gfx.draw(Models.wiper, M.chain(m, M.T(x, 1.32, zf(1.32) - .06), M.RX(Math.atan(slant / (B.h - 1.42))), M.RZ(-a), M.S(1.25)), null, null, false); }
+      if (this.H.id === 'school') { const k = smooth(0, 1, o.open), a = M.chain(m, M.T(-W - .05, 1.35, -L + 1.75), M.RY(Math.PI - (1 - k) * 1.5)); Gfx.draw(Models.stopArm, a); if (k > .3 && (t * 3 | 0) % 2) { const g = M.mul(a, M.T(.62, .1, 0)), cam = G.cam.pos; for (const y of [-.25, .4]) Gfx.sprite(g[12] + cam[0], g[13] + cam[1] + y, g[14] + cam[2], .4, [1.6, .08, .05]); } }
+    }
+  },
   drawCab(p, night) {
     const B = this.B, i = this.i(), M = Mat, m = this.mat(G.cam.pos, p, B), L = B.l / 2; Gfx.draw(Models.busCabin[i], m, p.c, WHITE, false);
     Gfx.draw(Models.steering, M.chain(m, M.T(-.6, 1.47, -L + .88), M.RX(-.8), M.RZ(-p.steer * 2.2)), null, null, false);
-    if (this.inCab === 1 || G.cond.grip < .9) { const wet = G.cond.id !== 'clear' && G.cond.id !== 'stage', a = wet ? Math.sin(G.time * (G.cond.id === 'cyclone' ? 7 : 4.6)) * .75 : 1.35; for (const x of [-.75, .2]) Gfx.draw(Models.wiper, M.chain(m, M.T(x, 1.42, -L + .1), M.RX(.12), M.RZ(-a)), null, null, false); }
-    if (this.inCab === 2) { let n = 0; for (let z = -L + 2.7; z < L - .4; z += .95) for (const x of [-.95, .95, -.62, .62]) if (n < p.seats.length) Gfx.draw(Models.people[p.seats[n++]], M.chain(m, M.T(x, .32, z - .02), M.RY(Math.PI)), null, null, false); }
+    if (this.inCab === 1) { const rim = M.chain(M.T(-.6, 1.47, -L + .88), M.RX(-.8)), c = People.tone[10]; for (const s of [-1, 1]) { const a = (s > 0 ? .25 : Math.PI - .25) - clamp(p.steer, -1, 1) * .95, h = xf(rim, [Math.cos(a) * .25, Math.sin(a) * .25, .02]), e = [-.6 + s * .34, 1.22, -L + 1.3]; Gfx.draw(People.limbs.arm, M.mul(m, bone(e, [2 * e[0] - h[0], 2 * e[1] - h[1], 2 * e[2] - h[2]], .3)), c.shirt, null, false); Gfx.draw(Models.fist, M.chain(m, M.T(...h), M.RX(.6)), c.skin, null, false); } }
+    if (this.inCab === 1 || G.cond.grip < .9) { const wet = !!fallsAs(WORLDS[this.M.w].id, G.cond.id), a = wet ? Math.sin(G.time * (G.cond.id === 'cyclone' || G.cond.id === 'storm' ? 7 : 4.6)) * .75 : 1.35; for (const x of [-.75, .2]) Gfx.draw(Models.wiper, M.chain(m, M.T(x, 1.42, -L + .1), M.RX(.12), M.RZ(-a)), null, null, false); }
+    if (this.inCab === 2) { let n = 0; for (let z = -L + 2.7; z < L - .4; z += .95) for (const x of [-.95, .95, -.62, .62]) if (n < p.seats.length) { const k = n++; Gfx.draw(Models.peopleSit[p.seats[k]], M.chain(m, M.T(x, 1.37, z + .02), M.RZ(clamp(p.lat * .035, -.14, .14) + Math.sin(G.time * 1.2 + k) * .015), M.RX(clamp(p.acc * .035, -.16, .16)), M.S(this.H.id === 'school' ? .8 : 1)), null, null, false); } }
   },
   i() { return G.cfg.bus; },
   inside(x, y, z) { const q = this.p, o = this.box; if (!o || y > o[1] + this.B.h) return false; const dx = x - o[0], dz = z - o[2], c = Math.cos(o[3]), s = Math.sin(o[3]); return Math.abs(dx * c + dz * s) < this.B.w / 2 + .15 && Math.abs(-dx * s + dz * c) < this.B.l / 2 + .25; },
   draw(p, s, cam, night, dim) {
-    const T = G.track; p.c = hex(PAINT[save.busPaint[this.i()]]); this.box = [...T.pos(p.s, p.x), T.heading(p.s) + p.yaw];
+    const T = G.track; p.c = this.H.id === 'school' ? hex('#ffb81c') : hex(PAINT[save.busPaint[this.i()]]); this.box = [...T.pos(p.s, p.x), T.heading(p.s) + p.yaw];
     if (!this.mirror) { if (this.inCab) this.drawCab(p, night); else this.drawBus(p, this.i(), night); }
     G.drawTraffic(p.s, cam, dim, -165);
     for (const b of this.blocks) if (b.s - p.s < 400 && b.s - p.s > -120) { Gfx.draw(Models.blocks[this.M.block], T.place(cam, b.s, b.x, 0, b.yaw)); const f = (G.time * 2 | 0) % 2; if (f) for (const z of [-2, 2]) if (this.M.block === 'works') Gfx.sprite(...T.pos(b.s + z, b.x, 1.1), .6, [1, .5, .05]); }
-    const one = (m, ps, px, yaw, y = 0) => Gfx.draw(Models.people[m], T.place(cam, ps, px, y, yaw, false), null, null, Math.abs(ps - p.s) < 60);
+    const one = (m, ps, px, yaw, y, pose, size = 1) => { const q = T.place(cam, ps, px, y, yaw, false), d = Math.abs(ps - p.s); if (d < 58 && pose) People.draw(q, m, pose, size, d < 40); else Gfx.draw(Models.people[m], Mat.mul(q, Mat.S(size)), null, null, d < 60); };
+    for (const q of this.sights) { const d = q.s - p.s; if (d > 380 || d < -70) continue; const y = GROUND[WORLDS[this.M.w].id].h(-1, 5, q.s); Gfx.draw(Models.statue, T.place(cam, q.s, -13.2, y, Math.PI / 2, false)); if (!q.done) for (let i = 0; i < 10; i++) { const k = (i / 10 + G.time * .25) % 1; Gfx.sprite(...T.pos(q.s, -13.2, y + 2 + k * 11), .7 + (1 - k) * .6, [.75, .5, .06].map(v => v * (1 - k) * .6)); } if (G.time - q.flash < .09) Gfx.sprite(...T.pos(p.s + q.at, p.x - this.B.w / 2 - .1, 1.9), .9, [1.6, 1.6, 1.8]); }
     for (const q of this.stops) {
-      const d = q.s - p.s; if (d > 330 || d < -120) continue; for (const w of q.wait) one(w.m, w.s, w.x, w.yaw, .16 + (d < 90 ? Math.abs(Math.sin(G.time * 2 + w.m)) * .015 : 0)); for (const w of q.left || []) one(w.m, w.s, w.x, w.yaw, .16);
+      const d = q.s - p.s; if (d > 330 || d < -120) continue; const due = q === this.target() && d > 4 && d < 62 && p.v > 2; q.wait.forEach((w, i) => one(w.m, w.s, w.x, w.yaw, w.x < 0 ? .05 : .16, due && i % 3 === 0 ? People.hail(G.time, w.m) : w.kid && (G.time * .3 + w.m * .37) % 1 < .25 ? People.cheer(G.time, w.m) : People.idle(G.time, w.m), w.kid ? .76 : 1)); for (const w of q.left || []) one(w.m, w.s, w.x, w.yaw, .16, People.idle(G.time, w.m), w.kid ? .76 : 1);
       if (q === this.target() && !p.doors) for (let i = 0; i < 9; i++) { const k = (i / 9 + G.time * .25) % 1; Gfx.sprite(...T.pos(q.s, BAY_X, 1 + k * 8), .55 + (1 - k) * .5, [.75, .5, .06].map(v => v * (1 - k) * .75)); }
     }
-    const q = this.target(); if (p.doors && q) { const dz = this.B.l / 2 - .85, ds = p.s + dz * Math.cos(p.yaw), dx = p.x + this.B.w / 2; for (const w of this.walkers) if (w.t > 0 || !w.out) { const k = clamp(w.t / 1.5, 0, 1), a = w.out ? [ds, dx] : [q.s + w.a[0], w.a[1]], b = w.out ? [q.s + w.b[0], w.b[1]] : [ds, dx]; if (!w.out && k >= 1) continue; const s1 = lerp(a[0], b[0], smooth(0, .75, k)), x1 = lerp(a[1], b[1], k); one(w.m, s1, x1, w.out ? -Math.PI / 2 : Math.PI / 2, (x1 < 8.3 ? .3 : .16) + (k > 0 && k < 1 ? Math.abs(Math.sin(w.t * 9)) * .07 : 0)); } }
+    const q = this.target(); if (p.doors && q) { const dz = this.B.l / 2 - .85, ds = p.s + dz * Math.cos(p.yaw), dx = p.x + this.B.w / 2; for (const w of this.walkers) if (w.t > 0 || !w.out) { const k = clamp(w.t / (w.d || 1.5), 0, 1), size = w.kid ? .76 : 1; if (w.cross) { const nose = p.s + this.B.l / 2 + 2.2, L = [[q.s + w.a[0], w.a[1]], [nose, w.a[1]], [nose, dx + .75], [ds, dx + .75], [ds, dx]], cut = [0, .06, .76, .95, 1]; if (k >= 1) continue; let j = 0; while (cut[j + 1] <= k) j++; const u = (k - cut[j]) / (cut[j + 1] - cut[j]), A = L[j], C = L[j + 1]; one(w.m, lerp(A[0], C[0], u), lerp(A[1], C[1], u), Math.atan2(A[1] - C[1], C[0] - A[0]), .05, k > 0 ? People.walk(w.t * 12 + w.m, 1.25) : People.idle(G.time, w.m), size); continue; } const a = w.out ? [ds, dx] : [q.s + w.a[0], w.a[1]], b = w.out ? [q.s + w.b[0], w.b[1]] : [ds, dx]; if (!w.out && k >= 1) continue; const s1 = lerp(a[0], b[0], smooth(0, .75, k)), x1 = lerp(a[1], b[1], k); one(w.m, s1, x1, w.out ? -Math.PI / 2 : Math.PI / 2, x1 < 8.3 ? .3 : .16, k > 0 && k < 1 ? People.walk(w.t * 9 + w.m) : People.idle(G.time, w.m), size); } }
     for (const l of this.lights) {
       const d = l.s - p.s; if (d > 360 || d < -60) continue; const st = this.signal(l), col = { red: [1.5, .08, .04], amber: [1.4, .75, .05], green: [.08, 1.3, .35] }[st], y = { red: .92, amber: .56, green: .2 }[st];
       for (const k of [-1, 1]) for (const [x, y0] of [[k * 3.6, 5.5], [k * 8.75, 2.4]]) Gfx.sprite(...T.pos(l.s + k * 4.6 - k * .22, x, y0 + y), .42 + Math.min(.7, Math.abs(d) * .0025), col);
-      if (l.walk > 0 && l.walk < 1) for (let i = 0; i < 5; i++) { const dir = i % 2 ? 1 : -1, x = dir * lerp(-9.4, 9.4, clamp(l.walk * 1.15 - i * .03, 0, 1)); one((i * 3 + l.off) % 10, l.s - 1.4 + i * .7, x, -dir * Math.PI / 2, Math.abs(Math.sin(G.time * 8 + i)) * .06); }
+      if (l.walk > 0 && l.walk < 1) for (let i = 0; i < 5; i++) { const dir = i % 2 ? 1 : -1, x = dir * lerp(-9.4, 9.4, clamp(l.walk * 1.15 - i * .03, 0, 1)); one((i * 3 + l.off) % 10, l.s - 1.4 + i * .7, x, -dir * Math.PI / 2, .02, People.walk(G.time * 7.5 + i * 1.7)); }
     }
   },
 };
@@ -2474,9 +2816,10 @@ const BusUI = {
   open() {
     const M = BUS_MODES[save.busRoute], i = this.pick === undefined ? save.bus : this.pick, B = BUSES[i], own = save.busOwned[i]; this.pick = i; G.menuBus = i;
     if (G.menuTrain !== null || G.menuWorld !== M.w || G.menuCond !== M.cond || !G.track || G.track.length) G.menuTrack(M.w, M.cond); G.menuBus = i;
-    $('buRoutes').innerHTML = BUS_MODES.map((m, k) => `<button data-route="${k}" aria-pressed="${k === save.busRoute}">${m.name}<span class="stars">${[1, 2, 4].map(b => STAR(save.busStars[k * 3 + save.busLevel] & b)).join('')}</span></button>`).join('');
+    $('buRoutes').innerHTML = BUS_MODES.map((m, k) => `<button data-route="${k}" aria-pressed="${k === save.busRoute}">${m.name}<span class="stars">${save.busShift === 5 ? '' : [1, 2, 4].map(b => STAR((save.busShift ? save.busDone[(save.busShift - 1) * 5 + k] : save.busStars[k * 3 + save.busLevel]) & b)).join('')}</span></button>`).join('');
     UI.seg('buLevel', BUS_LEVELS.map(l => l.name), save.busLevel, k => { save.busLevel = k; store(); this.open(); });
-    $('buNote').textContent = `${M.text}. ${BUS_LEVELS[save.busLevel].text}.`;
+    UI.seg('buShift', BUS_SHIFTS.map(h => h.name), save.busShift, k => { save.busShift = k; store(); this.open(); }); const H = BUS_SHIFTS[save.busShift];
+    $('buNote').textContent = `${H.id ? H.text : M.text}. ${BUS_LEVELS[save.busLevel].text}.`;
     UI.seg('buBuses', BUSES.map(b => b.name), i, k => { this.pick = k; if (save.busOwned[k]) { save.bus = k; store(); } this.open(); });
     $('buDesc').innerHTML = `${B.desc} <b>${B.cap} seats, ${Math.round(B.top * 3.6)} km/h.</b>`;
     $('buPaint').innerHTML = PAINT.map((c, k) => `<button data-paint="${k}" style="background:${c}" aria-label="Paint ${k + 1}" aria-pressed="${save.busPaint[i] === k}"></button>`).join('');
@@ -2485,13 +2828,13 @@ const BusUI = {
   },
   go() {
     const i = this.pick, B = BUSES[i]; if (!save.busOwned[i]) { if (save.coins < B.price) return; save.coins -= B.price; save.busOwned[i] = 1; save.bus = i; store(); Sound.play('buy'); this.open(); return; }
-    UI.play({ mode: 'bus', route: save.busRoute, level: save.busLevel, bus: save.bus });
+    UI.play({ mode: 'bus', shift: save.busShift, route: save.busRoute, level: save.busLevel, bus: save.bus });
   },
   play(cfg) { // called from UI.play once sound is running
     Bus.begin(cfg); const box = $('huds'); box.className = ''; box.innerHTML = `<div class="hud">${BUS_HUD}${Guide.html('bus')}</div>`; const m = {}; box.querySelectorAll('[data-h]').forEach(e => { m[e.dataset.h] = e; }); m.root = box.firstChild; m.combo = document.createElement('i'); UI.hudEls = [m]; UI.riders = [];
     box.querySelector('.pauseBtn').onclick = () => { Sound.play('click'); UI.pause(); }; box.querySelector('.viewBtn').onclick = () => { G.nextView(0); document.activeElement.blur(); }; box.querySelector('.hornBtn').onclick = () => { Bus.horn(); document.activeElement.blur(); };
     box.querySelectorAll('.blink button').forEach(b => { b.onclick = () => { Bus.signalTo(+b.dataset.b); document.activeElement.blur(); }; });
-    m.dots.innerHTML = Bus.stops.map(q => `<i class="stop" style="left:${q.s / G.st.len * 100}%"></i>`).join('') + '<i class="me"></i>'; m.lim.textContent = Bus.M.lim; m.line.textContent = `${Bus.M.name}, ${Bus.L.name.toLowerCase()}`; m.wind.hidden = Bus.M.cond !== 'cyclone'; $('touch').hidden = false; this.touch(true); UI.big(''); UI.show(null); if (document.activeElement) document.activeElement.blur();
+    m.dots.innerHTML = Bus.stops.map(q => `<i class="stop" style="left:${q.s / G.st.len * 100}%"></i>`).join('') + '<i class="me"></i>'; m.lim.textContent = Bus.M.lim; m.line.textContent = `${Bus.H.id ? Bus.H.name + ', ' + Bus.M.name.toLowerCase() : Bus.M.name}, ${Bus.L.name.toLowerCase()}`; const free = Bus.H.id === 'free'; m.pax.parentNode.hidden = free; m.mood.parentNode.parentNode.hidden = m.hp.parentNode.parentNode.hidden = free; m.wind.hidden = Bus.M.cond !== 'cyclone'; $('touch').hidden = false; this.touch(true); UI.big(''); UI.show(null); if (document.activeElement) document.activeElement.blur();
   },
   touch(on) { document.body.classList.remove('rail'); document.body.classList.toggle('drive', on); const b = k => document.querySelector(`#touch [data-k=${k}]`); b('up').textContent = on ? 'Go' : 'Gas'; b('nitro').textContent = on ? 'Doors' : 'Nitro'; },
   hud(p) {
@@ -2501,20 +2844,25 @@ const BusUI = {
     set(m.pax, String(p.aboard)); set(m.cap, `/ ${Bus.B.cap} aboard`); m.barFill.style.width = clamp(p.s / G.st.len, 0, 1) * 100 + '%'; [...m.dots.children].forEach((d, i, a) => { if (i === a.length - 1) d.style.left = clamp(p.s / G.st.len, 0, 1) * 100 + '%'; else d.className = 'stop' + (Bus.stops[i].done ? ' done' : i < p.next ? ' miss' : ''); });
     const box = Bus.mirrorBox(innerWidth / innerHeight); m.mirror.hidden = Bus.inCab !== 1; Object.assign(m.mirror.style, { left: box[0] * 100 + '%', top: (1 - box[1] - box[3]) * 100 + '%', width: box[2] * 100 + '%', height: box[3] * 100 + '%' });
     if (!m.wind.hidden) { const g = clamp(G.gust, -1, 1); m.gust.style.left = g < 0 ? 50 + g * 50 + '%' : '50%'; m.gust.style.width = Math.abs(g) * 50 + '%'; }
-    let hint = ''; if (q) {
-      const d = q.s - p.s, left = q.due - G.t; set(m.stop, q.name); set(m.dist, d > 12 ? Math.round(d / 5) * 5 + ' m' : Math.abs(d) < Bus.L.bay ? 'At the stop' : d > 0 ? Math.round(d) + ' m' : Math.round(-d) + ' m past'); set(m.due, left >= 0 ? 'due in ' + clock(left) : clock(-left) + ' late'); m.due.className = left < 0 ? 'bad' : '';
+    let hint = ''; if (Bus.H.id === 'free') { set(m.stop, 'Free drive'); set(m.dist, (p.s / 1000).toFixed(1) + ' km'); set(m.due, clock(G.t)); if (G.t < 8) hint = 'No stops today. Press Pause to finish whenever you like'; }
+    if (q) {
+      const d = q.s - p.s, left = q.due - G.t; set(m.stop, q.name); set(m.dist, d > 12 ? Math.round(d / 5) * 5 + ' m' : Math.abs(d) < Bus.L.bay ? 'At the stop' : d > 0 ? Math.round(d) + ' m' : Math.round(-d) + ' m past'); if (Bus.H.id === 'tour') { set(m.due, `Photos ${Bus.photos} of ${Bus.sights.length}`); m.due.className = ''; } else set(m.due, left >= 0 ? 'due in ' + clock(left) : clock(-left) + ' late'); if (Bus.H.id !== 'tour') m.due.className = left < 0 ? 'bad' : ''; const see = Bus.sights.find(o => !o.done && o.s - p.s < 130 && p.s - o.s < 46);
       const l = Bus.lights.find(o => o.s > p.s && o.s - p.s < 75 && Bus.signal(o) !== 'green');
       if (p.state === 'race') {
-        if (p.doors) hint = Bus.walkers.some(w => w.out && w.t < 1) ? 'Passengers getting off' : 'Passengers getting on'; else if (Bus.inBay(q) && Math.abs(p.v) < .5) hint = T ? 'Tap Doors' : 'Press Space to open the doors'; else if (d < 0 && d > -34) hint = Math.abs(d) < Bus.L.bay ? 'Stop here' : 'Too far. Stop, then hold brake to reverse';
-        else if (p.away && !p.blink) hint = T ? 'Tap the left arrow at the top, then pull away' : 'Press Q to signal, then pull away'; else if (l) hint = 'Red light ahead. Stop at the line'; else if (d < 85) hint = d > 30 && G.t - p.sigR > 9 ? (T ? 'Tap the right arrow at the top to signal your stop' : 'Press E to signal your stop') : p.x < 4.3 ? 'Move to the right lane for the stop' : 'Brake gently and stop in the yellow bay'; else if (p.next === 0) hint = T ? 'Hold Go to drive, and steer through the bends with the arrows' : 'Hold ↑ to drive, ↓ to brake, and steer through the bends with ← →';
+        if (p.doors) hint = Bus.walkers.some(w => w.cross && w.t < w.d) ? 'Your stop arm is out. Children are crossing' : Bus.walkers.some(w => w.out && w.t < 1) ? 'Passengers getting off' : 'Passengers getting on'; else if (Bus.inBay(q) && Math.abs(p.v) < .5) hint = T ? 'Tap Doors' : 'Press Space to open the doors'; else if (d < 0 && d > -34) hint = Math.abs(d) < Bus.L.bay ? 'Stop here' : 'Too far. Stop, then hold brake to reverse';
+        else if (p.away && !p.blink) hint = T ? 'Tap the left arrow at the top, then pull away' : 'Press Q to signal, then pull away'; else if (l) hint = 'Red light ahead. Stop at the line'; else if (see) hint = p.v * 3.6 < 31 ? 'Hold it below 30. The guests are taking photos' : 'Statue on the left. Slow down to 30 for photos'; else if (d < 85) hint = d > 30 && G.t - p.sigR > 9 ? (T ? 'Tap the right arrow at the top to signal your stop' : 'Press E to signal your stop') : p.x < 4.3 ? 'Move to the right lane for the stop' : 'Brake gently and stop in the yellow bay'; else if (p.next === 0) hint = T ? 'Hold Go to drive, and steer through the bends with the arrows' : 'Hold ↑ to drive, ↓ to brake, and steer through the bends with ← →';
       }
     } set(m.hint, hint);
   },
+  freeResults() {
+    const p = Bus.p, km = p.s / 1000, earn = Math.round(km * 12); save.coins += earn; store(); $('rStars').innerHTML = ''; $('rTitle').textContent = p.finished ? 'End of the road' : 'Drive finished'; $('rRows').innerHTML = [['Distance', km.toFixed(1) + ' km'], ['Top speed', Math.round(p.top * 3.6) + ' km/h'], ['Bumps', p.crashes], ['Coins earned', '+' + earn]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+    $('rBoard').innerHTML = ''; $('rBoard').hidden = true; UI.next = { ...G.cfg }; $('rNext').textContent = 'Drive again'; $('rRetry').hidden = true; $('rGarage').textContent = 'Routes'; UI.show('result'); $('rNext').focus({ preventScroll: true });
+  },
   results() {
-    const p = Bus.p, L = Bus.L, k = G.cfg.route * 3 + G.cfg.level, n = Bus.stops.length, all = !!p.finished && !p.missed, tests = [['Every stop served', all, 1], ['Never late', all && !p.late, 2], ['Comfort above 80%', all && p.comfort >= 80, 4]], got = tests.reduce((a, t) => a | (t[1] ? t[2] : 0), 0), neu = [1, 2, 4].filter(b => got & ~save.busStars[k] & b).length * 80;
-    const fares = p.carried * Bus.M.fare, tips = Math.round(fares * .5 * p.comfort / 100), time = (p.served - p.late) * 12, perfect = p.perfect * 10 + p.signals * 4, repair = Math.min(Math.round((100 - p.health) * .8), Math.round((fares + tips) * .4)), earn = Math.max(0, Math.round((fares + tips + time + perfect - repair) * L.pay)) + neu; save.busStars[k] |= got; save.coins += earn; store();
+    const H = Bus.H; if (H.id === 'free') { this.freeResults(); return; } const p = Bus.p, L = Bus.L, k = G.cfg.route * 3 + G.cfg.level, n = Bus.stops.length, all = !!p.finished && !p.missed, T = BUS_STARS[H.id] || ['Every stop served', 'Never late', 'Comfort above 80%'], tour = H.id === 'tour', tests = [[T[0], all, 1], [T[1], all && (tour ? Bus.photos === Bus.sights.length : !p.late), 2], [T[2], all && p.comfort >= +T[2].match(/\d+/)[0], 4]], at = (G.cfg.shift - 1) * 5 + G.cfg.route, had = H.id ? save.busDone[at] : save.busStars[k], got = tests.reduce((a, t) => a | (t[1] ? t[2] : 0), 0), neu = [1, 2, 4].filter(b => got & ~had & b).length * 80;
+    const fares = Math.round(p.carried * Bus.M.fare), tips = Math.round(fares * .5 * p.comfort / 100), time = tour ? Bus.photos * 25 : (p.served - p.late) * 12, perfect = p.perfect * 10 + p.signals * 4, repair = Math.min(Math.round((100 - p.health) * .8), Math.round((fares + tips) * .4)), earn = Math.max(0, Math.round((fares + tips + time + perfect - repair) * L.pay)) + neu; if (H.id) save.busDone[at] |= got; else save.busStars[k] |= got; save.coins += earn; store();
     $('rStars').innerHTML = tests.map(t => `<div>${STAR(t[1])}${t[0]}</div>`).join(''); $('rTitle').textContent = p.dead ? 'Bus broke down' : all ? 'Trip complete' : p.finished ? 'Trip finished' : 'Route ended';
-    const rows = [['Passengers carried', p.carried], ['Fares', fares], ['Tips for comfort', tips], ['On-time bonus', time], ['Perfect stops', `${p.perfect} of ${n}`], ['Signals used', `${p.signals} of ${n * 2 - 1}`]]; if (p.offs.length) rows.push(['Average stop', (p.offs.reduce((a, b) => a + b, 0) / p.offs.length).toFixed(1) + ' m from the mark']); if (p.missed) rows.push(['Missed stops', p.missed]); if (p.reds) rows.push(['Red lights run', p.reds]); if (repair) rows.push(['Repairs', '-' + repair]); rows.push(['Difficulty', 'x' + L.pay]); if (neu) rows.push(['New stars', neu]); rows.push(['Coins earned', '+' + fmt(earn)]);
+    const rows = [['Passengers carried', p.carried], ['Fares', fares], ['Tips for comfort', tips], [tour ? 'Photo tips' : 'On-time bonus', time], ['Perfect stops', `${p.perfect} of ${n}`], ['Signals used', `${p.signals} of ${n * 2 - 1}`]]; if (p.offs.length) rows.push(['Average stop', (p.offs.reduce((a, b) => a + b, 0) / p.offs.length).toFixed(1) + ' m from the mark']); if (p.missed) rows.push(['Missed stops', p.missed]); if (p.reds) rows.push(['Red lights run', p.reds]); if (repair) rows.push(['Repairs', '-' + repair]); rows.push(['Difficulty', 'x' + L.pay]); if (neu) rows.push(['New stars', neu]); rows.push(['Coins earned', '+' + fmt(earn)]);
     $('rRows').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join(''); $('rBoard').innerHTML = ''; $('rBoard').hidden = true; const last = G.cfg.route === BUS_MODES.length - 1; UI.next = all && !last ? { ...G.cfg, route: G.cfg.route + 1 } : { ...G.cfg }; $('rNext').textContent = all && !last ? 'Next route: ' + BUS_MODES[G.cfg.route + 1].name : 'Drive again'; $('rRetry').hidden = !(all && !last); $('rRetry').textContent = 'Drive again'; $('rGarage').textContent = 'Routes'; UI.show('result'); $('rNext').focus({ preventScroll: true });
   },
   wire(on, tap) {
@@ -2727,7 +3075,7 @@ const Train = {
     dial(-.72, Math.abs(p.v) / (B.top * 1.05)); dial(-.36, p.air); Gfx.draw(Models.lever, M.chain(m, M.T(-1.02, 2.32, F + .85), M.RX(-p.lever * .7)), null, null, false);
     if (G.cond.grip < .9 && this.dark < .5) for (const x of [-.7, .55]) Gfx.draw(Models.wiper, M.chain(m, M.T(x, 2.48, F + .1), M.RX(.15), M.RZ(-Math.sin(G.time * 4.4) * .8)), null, null, false);
   },
-  drawInside(m) { const p = this.p, L = this.B.cl / 2; Gfx.draw(Models.coachIn[this.i()], m, null, null, false); let n = 0; for (let z = -L + 1.6; z < L - .8; z += 1.05) for (const x of [.72, -1.14, 1.14]) if ((Math.abs(z - 1.2) > 1.2 || x > 0) && hash2(z * 9 | 0, x * 9 | 0) > .35 && n < p.seats.length) Gfx.draw(Models.people[p.seats[n++]], Mat.chain(m, Mat.T(x, .72, z - .02), Mat.RY(Math.PI)), null, null, false); },
+  drawInside(m) { const p = this.p, L = this.B.cl / 2; Gfx.draw(Models.coachIn[this.i()], m, null, null, false); let n = 0; for (let z = -L + 1.6; z < L - .8; z += 1.05) for (const x of [.72, -1.14, 1.14]) if ((Math.abs(z - 1.2) > 1.2 || x > 0) && hash2(z * 9 | 0, x * 9 | 0) > .35 && n < p.seats.length) { const i = n++; Gfx.draw(Models.peopleSit[p.seats[i]], Mat.chain(m, Mat.T(x, 1.62, z - .02), Mat.RZ(Math.sin(G.time * 1.3 + i) * .02), Mat.RX(clamp((p.acc || 0) * .03, -.1, .1))), null, null, false); } },
   i() { return G.cfg.train; },
   // rain and leaves must not fall inside a coach
   inside(x, y, z) { if (!this.inCab) return false; const p = this.p, B = this.B, c = this.inCab === 2 ? 1 : 0, s = p.s - carAt(B, c), o = G.track.pos(s, TX), h = G.track.heading(s), dx = x - o[0], dz = z - o[2]; return y < o[1] + B.h + .2 && Math.abs(dx * Math.cos(h) + dz * Math.sin(h)) < B.w / 2 + .15 && Math.abs(-dx * Math.sin(h) + dz * Math.cos(h)) < (c ? B.cl : B.l) / 2 + .1; },
@@ -2738,7 +3086,7 @@ const Train = {
       const d = q.s - p.s; if (d > 380 || d < -150) continue; for (const w of q.wait) one(w.m, w.s, w.x, w.yaw, PLAT_Y); for (const w of q.left) one(w.m, w.s, w.x, w.yaw, PLAT_Y);
       if (q === this.target() && !p.doors && q.i) for (let i = 0; i < 9; i++) { const k = (i / 9 + G.time * .25) % 1; Gfx.sprite(...T.pos(q.s, 5, 1.4 + k * 8), .55 + (1 - k) * .5, [.75, .5, .06].map(v => v * (1 - k) * .75)); }
     }
-    for (const w of this.walkers) if (w.t > 0 || !w.out) { const k = clamp(w.t / 2, 0, 1); if (!w.out && k >= 1) continue; const s1 = lerp(w.a[0], w.b[0], w.out ? smooth(.2, 1, k) : smooth(0, .8, k)), x1 = lerp(w.a[1], w.b[1], k); one(w.m, s1, x1, w.out ? -Math.PI / 2 : Math.PI / 2, PLAT_Y + (k > 0 && k < 1 ? Math.abs(Math.sin(w.t * 9)) * .07 : 0)); }
+    for (const w of this.walkers) if (w.t > 0 || !w.out) { const k = clamp(w.t / 2, 0, 1); if (!w.out && k >= 1) continue; const s1 = lerp(w.a[0], w.b[0], w.out ? smooth(.2, 1, k) : smooth(0, .8, k)), x1 = lerp(w.a[1], w.b[1], k); People.draw(T.place(cam, s1, x1, PLAT_Y, w.out ? -Math.PI / 2 : Math.PI / 2, false), w.m, k > 0 && k < 1 ? People.walk(w.t * 8 + w.m) : People.idle(G.time, w.m), 1, true); }
     for (const q of this.signals) { const d = q.s - p.s; if (d > 520 || d < -90) continue; const st = this.signal(q), c = { red: [1.6, .08, .04], amber: [1.5, .8, .05], green: [.08, 1.4, .4] }[st]; Gfx.sprite(...T.pos(q.s - .18, 5, 3.85 + { red: 0, amber: .52, green: 1.04 }[st]), .34 + Math.min(1.5, Math.abs(d) * .0042), c); }
     const ground = GROUND[WORLDS[this.M.w].id]; for (const c of this.crossings) {
       const d = c.s - p.s; if (d > 420 || d < -120) continue; const a = (1 - smooth(0, 1, c.arm)) * 1.35;
@@ -2859,12 +3207,14 @@ const UI = {
   stages(keep) {
     if (!keep) { let n = 0; while (n < STAGES.length - 1 && save.stars[n] & 1) n++; this.sel = n; this.world = STAGES[n].w; }
     if (G.menuWorld !== this.world || G.menuCond !== save.cond) G.menuTrack(this.world, save.cond); $('stWorld').textContent = WORLDS[this.world].name;
+    const R = RACE_MODES[save.race] || RACE_MODES[0], bits = i => R.id ? save.modeStars[Modes.slot(R.id, i)] : save.stars[i]; this.seg('stModes', RACE_MODES.map(r => r.name), save.race, i => { save.race = i; store(); this.stages(true); });
     this.seg('stTabs', WORLDS.slice(0, 4).map(w => w.name.split(' ')[0]), this.world, i => { this.world = i; const f = STAGES.findIndex((s, k) => s.w === i && this.unlocked(k)); if (f >= 0) this.sel = f; this.stages(true); });
-    $('stList').innerHTML = STAGES.map((s, i) => s.w !== this.world ? '' : `<button data-s="${i}" aria-pressed="${i === this.sel}" ${this.unlocked(i) ? '' : 'disabled'}>${s.name}${this.unlocked(i) ? `<span class="stars">${[1, 2, 4].map(b => STAR(save.stars[i] & b)).join('')}</span>${save.wins[i] ? `<small>Won on ${LEVELS[save.wins[i] - 1].name}</small>` : ''}` : '<small>Locked</small>'}</button>`).join('');
-    const s = STAGES[this.sel], here = s.w === this.world, m = save.stars[this.sel];
-    $('stInfo').innerHTML = !here ? 'Finish the earlier stages in the top 3 to open this world.' : [['Finish in the top 3', 1], ['Win the race', 2], [CHALLENGE[s.ch[0]](s.ch[1]), 4]].map(([t, b]) => `<div>${STAR(m & b)}${t}</div>`).join('');
+    $('stList').innerHTML = STAGES.map((s, i) => s.w !== this.world ? '' : `<button data-s="${i}" aria-pressed="${i === this.sel}" ${this.unlocked(i) ? '' : 'disabled'}>${s.name}${this.unlocked(i) ? `<span class="stars">${[1, 2, 4].map(b => STAR(bits(i) & b)).join('')}</span>${R.id === 'trial' && save.times[i] ? `<small>Best ${clockOf(save.times[i] / 1000)}</small>` : R.id === 'stunt' && save.shows[i] ? `<small>Best ${fmt(save.shows[i])}</small>` : R.id === 'gates' && save.gates[i] ? `<small>Best ${save.gates[i]} gates</small>` : !R.id && save.wins[i] ? `<small>Won on ${LEVELS[save.wins[i] - 1].name}</small>` : ''}` : '<small>Locked</small>'}</button>`).join('');
+    const s = STAGES[this.sel], here = s.w === this.world, m = bits(this.sel);
+    $('stInfo').innerHTML = !here ? 'Finish the earlier stages in the top 3 to open this world.' : (R.id ? Modes.stars(R.id, this.sel).map((t, k) => [t, 1 << k]) : [['Finish in the top 3', 1], ['Win the race', 2], [CHALLENGE[s.ch[0]](s.ch[1]), 4]]).map(([t, b]) => `<div>${STAR(m & b)}${t}</div>`).join('');
     this.seg('stLevel', LEVELS.map(l => l.name), save.level, i => { save.level = i; store(); this.stages(true); }); this.seg('stCond', CONDITIONS.map(c => c.name), CONDITIONS.findIndex(c => c.id === save.cond), i => { save.cond = CONDITIONS[i].id; store(); this.stages(true); });
-    $('stNote').textContent = LEVELS[save.level].text + '. ' + condById(save.cond).text + '.'; $('bGo').disabled = !here || !this.unlocked(this.sel); this.show('stages');
+    const fixed = R.id === 'trial'; $('stLevel').hidden = $('stCond').hidden = fixed; $('bGo').textContent = R.go || 'Start race';
+    $('stNote').textContent = (R.id ? R.text + '. ' : LEVELS[save.level].text + '. ') + (fixed ? 'Always the same traffic and weather, so times are fair.' : condById(save.cond).text + '.'); $('bGo').disabled = !here || !this.unlocked(this.sel); this.show('stages');
   },
 
   /* ---------- garage ---------- */
@@ -2934,11 +3284,12 @@ const UI = {
     box.querySelectorAll('.pauseBtn').forEach((b, i) => { b.hidden = i > 0; b.onclick = () => { Sound.play('click'); this.pause(); }; });
     box.querySelectorAll('.viewBtn').forEach((b, i) => { b.onclick = () => { G.nextView(i); b.blur(); }; });
     const riders = [...G.rivals, ...G.players]; for (const m of this.hudEls) {
-      m.dots.innerHTML = G.endless ? '' : riders.map(r => `<i style="background:${rgb(r.look.c)}"></i>`).join(''); m.board.innerHTML = G.endless ? '' : riders.map(() => '<li><i></i><b></b><span></span></li>').join(''); m.tags.innerHTML = riders.map(() => '<div><i></i><b></b></div>').join('');
+      const bare = G.endless || G.race && G.race !== 'ko'; m.dots.innerHTML = bare ? '' : riders.map(r => `<i style="background:${rgb(r.look.c)}"></i>`).join(''); m.board.innerHTML = bare ? '' : riders.map(() => '<li><i></i><b></b><span></span></li>').join(''); m.tags.innerHTML = riders.map(() => '<div><i></i><b></b></div>').join('');
       riders.forEach((r, i) => { const t = m.tags.children[i]; t.children[0].style.background = rgb(r.look.c); t.children[1].textContent = r.name; if (r.kind === 'net') t.className = 'pal'; });
     } this.riders = riders; this.boardT = 0; $('touch').hidden = n > 1; this.big(''); this.show(null); document.activeElement && document.activeElement.blur();
   },
-  pause() { if (this.paused || !['race', 'count'].includes(G.state)) return; this.paused = true; $('pTitle').textContent = G.net ? 'Race still running' : 'Paused'; $('pRetry').hidden = G.net; if (!G.net) { Sound.hush(true); Portal.gameplayStop(); } this.audioLabels(); Tunes.draw(); this.show('pause'); $('pResume').focus({ preventScroll: true }); },
+  pause() { if (this.paused || !['race', 'count'].includes(G.state)) return; this.paused = true; $('pTitle').textContent = G.net ? 'Race still running' : 'Paused'; $('pRetry').hidden = G.net; $('pQuit').textContent = this.freeRide() ? 'Finish drive' : 'Quit to menu'; if (!G.net) { Sound.hush(true); Portal.gameplayStop(); } this.audioLabels(); Tunes.draw(); this.show('pause'); $('pResume').focus({ preventScroll: true }); },
+  freeRide: () => !!G.bus && Bus.H.id === 'free' && !Bus.p.finished && Bus.p.s > 100 && ['race', 'done'].includes(G.state),
   resume() { if (!this.paused) return; this.paused = false; Sound.hush(false); if (!G.net) Portal.gameplayStart(); this.show(null); document.activeElement && document.activeElement.blur(); },
   audioLabels() { for (const [ids, t, v] of [[['bMusic', 'pMusic'], 'Music ', save.music], [['bSfx', 'pSfx'], 'Sound ', save.sfx]]) for (const id of ids) { $(id).textContent = t + (v ? 'on' : 'off'); $(id).setAttribute('aria-pressed', v); } },
   pop(p, t, pts = '') { const m = this.hudEls[p.k]; if (!m) return; const d = document.createElement('div'); d.textContent = t; if (pts) { const s = document.createElement('small'); s.textContent = pts; d.append(s); } m.pops.prepend(d); while (m.pops.children.length > 3) m.pops.lastChild.remove(); setTimeout(() => d.remove(), 1250); },
@@ -2949,14 +3300,14 @@ const UI = {
 
   hud(p, asp) {
     const m = this.hudEls[p.k]; if (!m) return; const st = G.st, set = this.set; set(m.spd, String(Math.round(p.v * 3.6))); m.nitro.style.width = p.nitro * 100 + '%'; set(m.nitroTxt, p.shield ? (p.magnet > 0 ? 'Shield, magnet' : 'Shield ready') : p.magnet > 0 ? 'Magnet ' + Math.ceil(p.magnet) : p.slip > .4 ? 'Slipstream' : 'Nitro'); set(m.coins, String(p.stat.coin)); set(m.tokens, String(p.stat.token));
-    if (G.endless) { set(m.placeN, String(Math.max(0, p.lives))); set(m.placeS, p.lives === 1 ? 'life' : 'lives'); m.barFill.style.width = (p.s % 2400) / 24 + '%'; set(m.barTxt, fmt(p.stat.score)); }
+    if (G.race && G.race !== 'ko') Modes.hud(p, m); else if (G.endless) { set(m.placeN, String(Math.max(0, p.lives))); set(m.placeS, p.lives === 1 ? 'life' : 'lives'); m.barFill.style.width = (p.s % 2400) / 24 + '%'; set(m.barTxt, fmt(p.stat.score)); }
     else {
       const ord = G.order(), r = 1 + ord.indexOf(p); set(m.placeN, String(r)); set(m.placeS, ordinal(r)); m.barFill.style.width = clamp(p.s / st.len, 0, 1) * 100 + '%'; const left = Math.max(0, st.len - p.s); set(m.barTxt, left > 999 ? (left / 1000).toFixed(1) + ' km' : Math.round(left / 10) * 10 + ' m');
       this.riders.forEach((q, i) => { const d = m.dots.children[i]; d.style.left = clamp(q.s / st.len, 0, 1) * 100 + '%'; d.className = q === p ? 'me' : ''; d.hidden = !!q.gone; });
-      if (G.cfg.mode === 'stage') { const [c, n] = st.ch, v = c === 'clean' ? (p.stat.crashes ? 'missed' : 'so far, so good') : `${Math.min(n, Math.floor(p.stat[c]))} / ${n}`; set(m.goal, `${CHALLENGE[c](n)}: ${v}`); }
+      if (G.race) Modes.koHud(p, m); else if (G.cfg.mode === 'stage') { const [c, n] = st.ch, v = c === 'clean' ? (p.stat.crashes ? 'missed' : 'so far, so good') : `${Math.min(n, Math.floor(p.stat[c]))} / ${n}`; set(m.goal, `${CHALLENGE[c](n)}: ${v}`); }
       if (!p.boardT || G.time - p.boardT > .25) { // live standings with time gaps
         p.boardT = G.time; const small = innerWidth < 700 || innerHeight < 560 || G.players.length > 1, from = small ? clamp(r - 2, 0, Math.max(0, ord.length - 3)) : 0;
-        ord.forEach((q, i) => { const li = m.board.children[i], me = q === p, gap = (q.s - p.s) / Math.max(p.v, 18); li.hidden = small && (i < from || i >= from + 3); li.className = me ? 'me' : q.kind === 'net' ? 'pal' : ''; set(li.children[0], String(i + 1)); set(li.children[1], me && !G.net && G.players.length < 2 ? 'You' : q.name); set(li.children[2], q.gone ? 'Left' : q.crash > 0 ? 'Crash' : q.fin ? 'Done' : me ? '' : (gap > 0 ? '+' : '-') + Math.min(99, Math.abs(gap)).toFixed(1)); });
+        ord.forEach((q, i) => { const li = m.board.children[i], me = q === p, gap = (q.s - p.s) / Math.max(p.v, 18); li.hidden = small && (i < from || i >= from + 3); li.className = me ? 'me' : q.kind === 'net' ? 'pal' : ''; set(li.children[0], String(i + 1)); set(li.children[1], me && !G.net && G.players.length < 2 ? 'You' : q.name); set(li.children[2], q.gone ? G.race ? 'Out' : 'Left' : q.crash > 0 ? 'Crash' : q.fin ? 'Done' : me ? '' : (gap > 0 ? '+' : '-') + Math.min(99, Math.abs(gap)).toFixed(1)); });
       }
     }
     // name tags above riders
@@ -2967,7 +3318,7 @@ const UI = {
     let hint = '';
     if (p.hints) {
       const T = document.body.classList.contains('touch'), H = [[0, T ? 'Hold Gas to ride. Let go and you slow down' : 'Tap the up arrow once to ride. Press the down arrow to brake'], [215, T ? 'Bends throw you outwards. Steer into them with the arrows' : 'Bends throw you outwards. Steer into them with ← →'], [430, 'Pass close to vehicles to earn nitro'], [650, T ? 'Hold Nitro for a burst of speed' : 'Tap Shift for nitro, and tap again to stop'], [960, T ? 'On a straight, hold Wheelie, and let go before you tip over' : 'On a straight, hold X for a wheelie, and let go before you tip over'], [1330, T ? 'In the air, hold Wheelie to backflip and let go to level out' : 'In the air, hold X to backflip and let go to level out'], [1650, 'Violet tokens buy the rarest gear. Each race has three'], [1900, 'Ride behind a rival to catch their slipstream'], [2150, T ? 'Tap View to change the camera' : 'Press C to change the camera view']];
-      for (const [s, x] of H) if (p.s > s && p.s < s + 210) hint = x; if (p.s > 2380) { p.hints = false; save.taught2 = true; store(); }
+      for (const [s, x] of H) if (p.s > s && p.s < s + 210) hint = G.race ? '' : x; if (p.s > 2380 && !G.race) { p.hints = false; save.taught2 = true; store(); }
     } else if (G.players.length > 1 && G.state === 'count') hint = p.k ? '↑ gas, ↓ brake, ← → steer, Enter nitro, . wheelie, / view' : 'W gas, S brake, A and D steer, Shift nitro, Q wheelie, C view';
     set(m.hint, hint);
   },
@@ -2978,7 +3329,7 @@ const UI = {
     ord.forEach((q, i) => { const li = document.createElement('li'), a = document.createElement('i'), b = document.createElement('b'), c = document.createElement('span'); a.textContent = i + 1; b.textContent = G.cfg.mode === 'stage' && q === G.players[0] ? 'You' : q.name; if (G.players.includes(q)) li.className = 'me'; const T = q.fin || G.t + Math.max(.1, (G.st.len - q.s) / G.st.v), m = Math.floor(T / 60); c.textContent = q.gone && !q.fin ? 'Left' : !q.fin && G.net ? 'Riding' : i ? '+' + (T - first).toFixed(1) + 's' : `${m}:${(T % 60).toFixed(1).padStart(4, '0')}`; li.append(a, b, c); ol.append(li); });
   },
   results() {
-    $('rRetry').textContent = 'Race again'; $('rGarage').textContent = 'Garage';
+    if (G.race) { Modes.results(); return; } $('rRetry').textContent = 'Race again'; $('rGarage').textContent = 'Garage';
     const p = G.players[0], s = p.stat, rows = [], mode = G.cfg.mode, mult = G.level.pay * (1 + G.cond.pay), style = Math.round(s.score / 60); let earn, title, tok = s.token; $('rStars').innerHTML = '';
     if (G.endless) { const sc = Math.floor(s.score), rec = sc > save.best; earn = Math.round((s.coin + style) * mult); title = rec ? 'New best' : 'Ride over'; if (rec) save.best = sc; rows.push(['Score', fmt(sc)], ['Best', fmt(save.best)], ['Distance', (p.s / 1000).toFixed(2) + ' km'], ['Close passes', s.near], ['Top speed', Math.round(s.top * 3.6) + ' km/h']); $('rNext').textContent = 'Ride again'; this.next = this.last; }
     else if (mode === 'stage') {
@@ -3000,7 +3351,7 @@ const UI = {
   else {
     Models.build(); let n = 0; while (n < STAGES.length - 1 && save.stars[n] & 1) n++; UI.world = STAGES[n].w; UI.home(); Net.onChange = () => UI.onNet(); Net.init(); Cloud.init();
     const on = (id, f) => $(id).addEventListener('click', e => { Sound.start(); Sound.setMusic(save.music); Sound.setSfx(save.sfx); Sound.play('click'); f(e); }), tap = (id, attr, f) => $(id).addEventListener('click', e => { const b = e.target.closest(`[data-${attr}]`); if (b && !b.disabled) f(b.dataset[attr], b); });
-    on('bPlay', () => UI.stages()); on('bEndless', () => UI.play({ mode: 'endless', stage: 0, level: save.level, cond: 'stage' })); on('bGarage', () => UI.garage()); on('bFriends', () => UI.friends()); on('bGo', () => UI.play({ mode: 'stage', stage: UI.sel, level: save.level, cond: save.cond }));
+    on('bPlay', () => UI.stages()); on('bEndless', () => UI.play({ mode: 'endless', stage: 0, level: save.level, cond: 'stage' })); on('bGarage', () => UI.garage()); on('bFriends', () => UI.friends()); on('bGo', () => UI.play({ mode: 'stage', race: RACE_MODES[save.race].id, stage: UI.sel, level: save.level, cond: save.cond }));
     document.querySelectorAll('.back:not(#kBack)').forEach(b => b.addEventListener('click', () => { Sound.play('click'); if (UI.screen === 'friends') Net.leave(); UI.home(); }));
     const mus = () => { save.music = !save.music; Sound.setMusic(save.music); store(); UI.audioLabels(); }, sfx = () => { save.sfx = !save.sfx; Sound.setSfx(save.sfx); store(); UI.audioLabels(); }; Tunes.wire(on); on('bGuide', () => Guide.flip()); on('pGuide', () => Guide.flip()); Guide.draw(); Keys.wire(on); on('bMusic', mus); on('pMusic', mus); on('bSfx', sfx); on('pSfx', sfx);
     on('bFull', () => { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => { $('bFull').textContent = 'Not available here'; }); }); if (!document.documentElement.requestFullscreen) $('bFull').hidden = true;
@@ -3010,7 +3361,7 @@ const UI = {
     // friends
     $('fName').addEventListener('input', e => { save.name = e.target.value.trim().slice(0, 12); store(); if (Net.ch) Net.set({ n: cleanName(save.name || 'Rider') }); }); on('fCreate', () => UI.joinRoom(Net.newCode(), true)); on('fEnter', () => UI.joinRoom($('fCodeIn').value, false)); $('fCodeIn').addEventListener('keydown', e => { if (e.key === 'Enter') UI.joinRoom($('fCodeIn').value, false); }); on('fLeave', () => { Net.leave(); UI.friends(); }); on('fGo', () => UI.startFriends());
     for (const [id, k, f] of [['fStage', 'stage', Number], ['fLevel', 'level', Number], ['fCond', 'cond', String]]) $(id).addEventListener('change', e => { UI.setup[k] = f(e.target.value); UI.pushSetup(); }); $('fBots').addEventListener('change', e => { UI.setup.bots = e.target.checked; UI.pushSetup(); }); $('fFair').addEventListener('change', e => { UI.setup.fair = e.target.checked; UI.pushSetup(); });
-    on('pResume', () => UI.resume()); on('pRetry', () => UI.play(UI.last)); on('pQuit', () => { Net.leave(); UI.toMenu(); });
+    on('pResume', () => UI.resume()); on('pRetry', () => UI.play(UI.last)); on('pQuit', () => { if (UI.freeRide()) { UI.resume(); G.state = 'done'; Portal.gameplayStop(); BusUI.results(); return; } Net.leave(); UI.toMenu(); });
     const after = f => () => Portal.adBreak(f); on('rNext', after(() => UI.next ? UI.play(UI.next) : UI.toMenu(() => { UI.way = 'net'; UI.friends(); }))); on('rRetry', after(() => UI.play(UI.last))); on('rGarage', () => { const { bus, train } = G; UI.toMenu(() => train ? TrainUI.open() : bus ? BusUI.open() : UI.garage()); }); BusUI.wire(on, tap); TrainUI.wire(on, tap); Cloud.wire(on); on('rMenu', () => { Net.leave(); UI.toMenu(); });
 
     const playing = () => ['race', 'count'].includes(G.state) && !UI.paused, typing = e => /^(INPUT|SELECT)$/.test(e.target.tagName);
