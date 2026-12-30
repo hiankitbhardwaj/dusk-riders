@@ -216,6 +216,37 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
 #garage .arrow{top:calc(var(--pt) + 78px)}#gPrev{left:auto;right:calc(var(--pr) + 66px)}
 @media(max-width:560px){#gStats{grid-template-columns:1fr 1fr}.stat{grid-template-columns:1fr auto;gap:4px 6px;padding:5px 5px 6px 9px}.stat .t{grid-column:1/-1;grid-row:2;height:6px}.stat button{min-width:72px;min-height:40px;padding:4px 6px;font-size:16px}}
 
+/* ---------- version 12: cricket ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr}#bCricket{background:#ff9a5c}#bCricket:hover{background:#ffb485}
+#ckVs{font-size:34px}.ckPick{display:grid;grid-template-columns:44px 1fr;gap:6px 8px;align-items:center;font-weight:600}.ckPick>div{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.ckPick button{padding:5px 0;min-height:48px;font-size:15px;display:grid;justify-items:center;gap:3px}.ckPick i{width:22px;height:18px;border-radius:4px;border:1px solid #21122540}.ckPick button[aria-pressed=true]{background:var(--hot);color:#fff}
+#ckLevel button[aria-pressed=true]{background:var(--sun)}#ckInfo{display:flex;gap:4px 14px;flex-wrap:wrap;background:#211225d9;border-radius:6px;padding:9px 12px;font-size:15px}#ckInfo div{display:flex;gap:6px;align-items:center}#ckInfo svg{width:16px;height:16px;fill:#ffffff45}#ckInfo .on{fill:var(--sun)}#ckGo{position:sticky;bottom:0;z-index:1}#cricket .slim button{padding:8px 4px}#ckBack{background:#7be0a4;min-height:66px}
+.ck .chips button{padding:0 12px;font-size:18px;background:#211225d9;color:var(--paper);white-space:nowrap}.ck .chips button:disabled{opacity:.45}.ck .chips .pauseBtn{padding:0}
+.ckTop{position:absolute;left:var(--pl);right:var(--pr);top:var(--pt);display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;gap:12px;align-items:start}.ckTop .chips{justify-self:end}.ckTags{display:flex;flex-wrap:wrap;gap:6px}.ckTags span{background:#211225d9;border-radius:5px;padding:6px 11px;font-weight:700;font-size:18px;line-height:1.1;text-shadow:none}.ckTags .hot{background:var(--hot)}
+.ckSay{margin:0;max-width:520px;background:#211225d9;border-radius:6px;padding:9px 16px;font:600 17px/1.3 Barlow,sans-serif;text-align:center;text-shadow:none;opacity:0;transition:opacity .2s}.ckSay.on{opacity:1}
+.ckBot{position:absolute;left:var(--pl);right:var(--pr);bottom:var(--pb);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"mid" "strip";gap:10px;justify-items:center;align-items:end}.ckMid{grid-area:mid;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;justify-items:center;width:100%}.ck .hint{position:static;transform:none;font-size:16px;padding:9px 16px;max-width:min(560px,100%)}
+.ckPicks{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}.ckPicks[hidden]{display:none}.ckPicks button{min-height:42px;padding:6px 13px;font-size:18px;background:#211225d9;color:var(--paper)}.ckPicks button[aria-pressed=true]{background:var(--sun);color:var(--ink)}.ckPicks .fld{background:#1557c0}
+.ckMeter{position:relative;width:min(360px,80%);height:24px;border-radius:5px;background:#211225d9;text-shadow:none}.ckMeter i{position:absolute;top:0;bottom:0;background:#25d18a;border-radius:3px}.ckMeter u{position:absolute;top:-5px;bottom:-5px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px var(--ink)}.ckMeter b{position:absolute;left:10px;top:3px;font-size:15px}
+.ckStrip{grid-area:strip;display:grid;grid-template-columns:auto 1fr 1fr;gap:0 18px;align-items:center;width:min(860px,100%);background:#1a0f1eee;border-radius:8px;overflow:hidden;text-shadow:none;font-weight:700;font-size:19px;line-height:1.25}.ckTeam{grid-row:1/3;display:grid;grid-template-columns:auto auto;gap:0 14px;align-items:center;align-self:stretch;padding:8px 16px;background:var(--team);border-right:6px solid var(--team2)}.ckTeam.pale{color:var(--ink)}.ckTeam b{font-size:26px;font-weight:800}.ckTeam strong{grid-row:1/3;grid-column:2;font-weight:900;font-style:italic;font-size:48px;line-height:.9}.ckTeam span{font-size:17px;white-space:nowrap}
+.ckMen{display:grid;padding-top:6px}.ckMen span,.ckBowl>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ckMen span:first-child{color:var(--sun)}.ckBowl{padding:6px 14px 0 0}.ckBowl>span{display:block}.ckBowl div{display:flex;gap:4px;min-height:24px}.ckBowl i{font-style:normal;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:#ffffff26;text-align:center;font-size:15px;line-height:22px}.ckBowl .w{background:var(--hot)}.ckBowl .f{background:#1557c0}.ckBowl .s{background:#8a35c9}.ckBowl .x{background:#ffffff4d}
+.ckStrip p{grid-column:2/4;margin:0;padding:1px 14px 7px 0;font:600 15px/1.3 Barlow,sans-serif;opacity:.9}
+.ckPad,.ckActs{display:none;pointer-events:auto;touch-action:none}.touch .ckPad{display:grid;place-items:center;grid-area:pad;width:128px;height:128px;border-radius:50%;background:#21122580;border:2px solid #fff6ea59}.ckPad i{width:52px;height:52px;border-radius:50%;background:#fff6eab3;pointer-events:none}.touch .ckActs{display:grid;grid-template-columns:82px 96px;gap:8px;grid-area:acts}.ckActs button{touch-action:none;color:var(--paper);background:#21122599;border:2px solid #fff6ea59;padding:0;height:58px;font-size:20px}.ckActs .hot{grid-column:2;grid-row:1/3;height:auto;background:#1d8f5ccc;font-size:27px}.ckActs button.dn{background:var(--hot)}
+.touch .ckBot{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pad mid acts" "pad strip acts";column-gap:14px}
+.ckFade{position:absolute;inset:0;background:#0b0710;opacity:0;pointer-events:none}.ckTape{position:absolute;left:var(--pl);top:calc(var(--pt) + 48px);background:var(--hot);border-radius:5px;padding:5px 14px;font-weight:800;font-size:24px;text-shadow:none}
+.ck .bigp{top:24%;font-size:min(150px,26vw);color:var(--sun);animation-fill-mode:both}.ck .bigp.go{animation:ckBig 1.7s both}@keyframes ckBig{0%{transform:scale(2.4);opacity:0}18%{transform:none;opacity:1}75%{opacity:1}100%{opacity:0;transform:scale(1.06)}}.ck .pops{top:15%}.ck .tap{display:none!important}.ck .board2{bottom:calc(var(--pb) + 128px)}
+.ck[data-ph=panel] .bigp,.ck[data-ph=panel] .ckBot,.ck[data-ph=panel] .board2,.ck[data-ph=panel] .ckSay,.ck[data-ph=over] .board2,.ck[data-ph=live] .board2,.ck[data-ph=dead] .board2,.ck[data-ph=replay] .board2{visibility:hidden}.ck[data-ph=panel] .ckActs button,.ck[data-ph=panel] .ckPad{visibility:hidden!important}
+.ckPanel{pointer-events:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;touch-action:pan-y;background:var(--paper);color:var(--ink);border-radius:10px;padding:20px;display:grid;gap:13px;text-shadow:none;font:500 17px/1.4 Barlow,sans-serif}.ckPanel[hidden]{display:none}.ckPanel h2{color:var(--ink);text-shadow:none;text-align:center;font-size:36px}.ckPanel p{margin:0;text-align:center}.ckPanel table{width:100%;border-collapse:collapse;font-size:16px}.ckPanel td{padding:4px 0;border-bottom:1px solid #21122520}.ckPanel td+td{text-align:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}.ckPanel td small{display:block;font-size:13px;opacity:.7;line-height:1.2}.ckPanel h3{font-size:27px;text-shadow:none}.ckPanel h3 small{font-size:18px;font-weight:600}
+.ckPanel .main{font-size:27px;min-height:54px}.ckPanel button{background:#ecdccb}.ckPanel button.main{background:var(--sun)}.ckList{display:grid;grid-template-columns:1fr 1fr;gap:7px}.ckPanel .ckList button{font-size:20px;min-height:58px;padding:7px 8px;font-style:normal;font-weight:700}.ckPanel button:disabled{background:#d6cbc6;opacity:.6}.ckCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}.ckCards>div{display:grid;gap:9px;align-content:start}.ckPanel:has(.ckCards){width:min(900px,calc(100% - 28px))}.ckPanel>button:last-child{position:sticky;bottom:0}
+@media(max-width:600px){
+  .ckTop{grid-template-columns:1fr auto;gap:8px}.ckSay{grid-column:1/3;grid-row:2;justify-self:center;font-size:15px;padding:7px 12px}.ckTags span{font-size:15px;padding:5px 8px}.ck .chips button{font-size:16px;padding:0 9px}.ckTape{top:calc(var(--pt) + 100px)}
+  .touch .ckBot{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"mid mid" "pad acts" "strip strip";justify-items:stretch}.touch .ckPad{justify-self:start}.ckMid{justify-items:center}.ckStrip{font-size:16px;gap:0 10px;grid-template-columns:auto 1fr}.ckTeam{grid-row:1/4;grid-template-columns:auto;padding:7px 11px;gap:0}.ckTeam strong{grid-row:auto;grid-column:auto;font-size:36px}.ckTeam b{font-size:19px;line-height:1}.ckTeam span{font-size:15px}.ckMen{padding-top:5px}.ckBowl{padding:0 8px 0 0;grid-column:2}.ckStrip p{grid-column:2;font-size:13px;padding:1px 8px 5px 0}.ckBowl i{height:19px;min-width:19px;line-height:19px;font-size:13px;padding:0 3px}.ckPicks button{padding:5px 10px;font-size:16px;min-height:38px}
+  #ckVs{font-size:28px}.ckPick>div{grid-template-columns:repeat(5,1fr)}.ckPick button{min-height:42px}#ckOvers button{font-size:16px;padding:6px 3px;white-space:normal;line-height:1}.ckPanel h2{font-size:29px}.ckPanel{padding:15px}.ck .pops{top:22%}.ck .hint{font-size:15px}
+}
+@media(max-height:560px){
+  #cricket .foot{width:min(480px,60%)}#ckVs{font-size:25px}.ckPick button{min-height:38px;font-size:13px}.ckPick i{height:13px}.duo #bPlay{flex:none}.ckSay{font-size:14px;padding:6px 12px;max-width:320px}.ckTags span{font-size:14px;padding:5px 8px}.ck .chips button{font-size:15px;padding:0 9px;min-height:40px}
+  .touch .ckStrip{font-size:14px;gap:0 10px}.touch .ckTeam{padding:5px 9px;gap:0 8px}.touch .ckTeam strong{font-size:31px}.touch .ckTeam b{font-size:18px}.touch .ckTeam span{font-size:13px}.touch .ckStrip p{font-size:12px;padding-bottom:4px}.touch .ckBowl i{height:17px;min-width:17px;line-height:17px;font-size:12px;padding:0 3px}.touch .ckBowl div{min-height:18px}.touch .ckPicks button{padding:4px 8px;font-size:15px;min-height:34px}.touch .ckPad{width:112px;height:112px}.touch .ckActs{grid-template-columns:64px 78px}.touch .ckActs button{height:52px;font-size:17px}.touch .ckActs .hot{height:auto;font-size:22px}.ck .hint{font-size:13px;padding:6px 11px}.ckMid{gap:6px}.touch .ckBot{row-gap:6px}.ckPanel{padding:12px 16px;gap:8px}.ckPanel h2{font-size:26px}.ckPanel .main{min-height:44px;font-size:22px}.ckPanel .ckList{grid-template-columns:1fr 1fr 1fr}.ckPanel .ckList button{min-height:48px;font-size:17px;padding:4px}.ck .pops{top:17%}
+}
+@media(prefers-reduced-motion:reduce){.ck .bigp.go{animation:hold 1.6s both!important}}
+
 </style>
 </head>
 <body>
@@ -233,7 +264,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
 <section id="home" class="screen">
   <header><h1>Dusk<br>Riders</h1><div class="purse"><span class="coins"><i class="coin"></i><b data-coins>0</b></span><span class="coins"><i class="token"></i><b data-tokens>0</b></span></div></header>
   <div class="foot">
-    <div class="row duo"><button id="bPlay" class="main">Race bikes</button><button id="bBus" class="main">Drive a bus</button><button id="bTrain" class="main">Drive a train</button></div>
+    <div class="row duo"><button id="bPlay" class="main">Race bikes</button><button id="bBus" class="main">Drive a bus</button><button id="bTrain" class="main">Drive a train</button><button id="bCricket" class="main">Play cricket</button></div>
     <div class="trio"><button id="bFriends">Friends<small>Split screen or online</small></button><button id="bEndless">Endless<small id="bestTxt"></small></button><button id="bGarage">Garage<small id="bikeTxt"></small></button></div>
     <div class="row slim"><button id="bTunes">Music</button><button id="bSfx" aria-pressed="true">Sound on</button><button id="bFull">Full screen</button><button id="bKeys">Controls</button><button id="bCloud" hidden>Google sync</button></div>
     <p id="keys">The control guide shows the keys while you play. Press G to hide it or bring it back, and P to pause. Choose your own keys in Controls.</p>
@@ -253,6 +284,11 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
 <section id="train" class="screen" hidden>
   <header><button class="back">Back</button><h2>Train routes</h2><div class="purse"><span class="coins"><i class="coin"></i><b data-coins>0</b></span></div></header>
   <div class="foot"><div id="trRoutes" role="group" aria-label="Route"></div><div id="trLevel" class="seg" role="group" aria-label="Difficulty"></div><div id="trShift" class="seg" role="group" aria-label="Kind of trip"></div><div id="trLen" class="seg" role="group" aria-label="Length of the trip"></div><p id="trNote"></p><div id="trTrains" class="seg" role="group" aria-label="Train"></div><p id="trDesc"></p><div id="trPaint" role="group" aria-label="Paint colour"></div><button id="trGo" class="main">Start driving</button></div>
+</section>
+
+<section id="cricket" class="screen" hidden>
+  <header><button class="back">Back</button><h2>T20 cricket</h2><div class="purse"><span class="coins"><i class="coin"></i><b data-coins>0</b></span></div></header>
+  <div class="foot"><button id="ckBack" hidden></button><h3 id="ckVs"></h3><div class="ckPick"><span>You</span><div id="ckMe" role="group" aria-label="Your team"></div><span>Rival</span><div id="ckThem" role="group" aria-label="Rival team"></div></div><div id="ckOvers" class="seg" role="group" aria-label="Overs"></div><div id="ckLevel" class="seg" role="group" aria-label="Difficulty"></div><div id="ckTime" class="seg" role="group" aria-label="Day or night"></div><div id="ckInfo"></div><p id="ckNote"></p><div class="row slim"><button id="ckRun"></button><button id="ckReplay"></button><button id="ckVoice"></button></div><button id="ckGo" class="main">Start match</button></div>
 </section>
 
 <section id="garage" class="screen" hidden>
@@ -298,7 +334,7 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-of
     <p>Tap gas or nitro once and it stays on. Tap it again, or brake, to stop. Holding works too, and so does a mouse click for nitro.</p>
     <div id="kTest"><b>Test your keyboard</b><p id="kHeld"></p><div><span id="kLeft"></span><span id="kRight"></span></div><p>If one never works, your keyboard cannot send those keys together. Tap instead of holding, or give nitro another key below.</p></div>
     <div id="kList"></div><p id="kNote" role="status"></p>
-    <div class="row slim"><button id="bGuide" aria-pressed="true">Guide on</button><button id="kReset">Usual keys</button></div><p>Version 11</p>
+    <div class="row slim"><button id="bGuide" aria-pressed="true">Guide on</button><button id="kReset">Usual keys</button></div><p>Version 12</p>
   </div>
 </section>
 
@@ -882,6 +918,7 @@ const fresh = () => ({
   train: 0, trainOwned: [1, 0, 0, 0, 0, 0, 0, 0], trainPaint: [0, 3, 2, 1, 1, 5, 4, 2], trainStars: Array(30).fill(0), trainRoute: 0, trainLevel: 0, trainView: 0, guide: true,
   race: 0, modeStars: Array(252).fill(0), kills: STAGES.map(() => 0), lasted: STAGES.map(() => 0), times: STAGES.map(() => 0), shows: STAGES.map(() => 0), gates: STAGES.map(() => 0), busShift: 0, busDone: Array(50).fill(0), sights: 0,
   busLen: 1, busFar: Array(10).fill(0), trainShift: 0, trainLen: 1, trainFar: Array(10).fill(0), trainDone: Array(80).fill(0), goals: 0,
+  ckTeam: 0, ckOpp: 1, ckOvers: 0, ckLevel: 0, ckNight: 0, ckRun: 1, ckReplay: 1, ckVoice: 1, ckStars: Array(12).fill(0), ckPlayed: 0, ckWins: 0, ckBest: 0,
 });
 let save = fresh();
 try {
@@ -2397,17 +2434,17 @@ const Cloud = {
     o.gear = {}; o.wear = {}; for (const k in GEAR) { const have = r.gear && Array.isArray(r.gear[k]) ? r.gear[k] : []; o.gear[k] = GEAR[k].items.map(i => i[0]).filter((id, i) => !i || have.includes(id)); const w = r.wear && r.wear[k]; o.wear[k] = o.gear[k].includes(w) ? w : PLAIN[k]; }
     for (const [k, list] of [['bike', 'owned'], ['bus', 'busOwned'], ['train', 'trainOwned']]) if (!o[list][o[k]]) o[k] = 0;
     for (const k of ['paint', 'busPaint', 'trainPaint']) o[k] = o[k].map((v, i) => v < PAINT.length ? v : f[k][i]);
-    for (const [k, n] of [['level', LEVELS.length], ['busRoute', BUS_MODES.length], ['busLevel', BUS_LEVELS.length], ['trainRoute', TRAIN_MODES.length], ['trainLevel', TRAIN_LEVELS.length], ['view', BIKE_VIEWS.length], ['busView', BUS_VIEWS.length], ['trainView', TRAIN_VIEWS.length], ['busHorn', BUS_HORNS.length], ['race', RACE_MODES.length], ['busShift', BUS_SHIFTS.length], ['busLen', TRIP_LEN.length], ['trainShift', TRAIN_SHIFTS.length], ['trainLen', TRIP_LEN.length]]) if (o[k] >= n) o[k] = f[k];
+    for (const [k, n] of [['level', LEVELS.length], ['busRoute', BUS_MODES.length], ['busLevel', BUS_LEVELS.length], ['trainRoute', TRAIN_MODES.length], ['trainLevel', TRAIN_LEVELS.length], ['view', BIKE_VIEWS.length], ['busView', BUS_VIEWS.length], ['trainView', TRAIN_VIEWS.length], ['busHorn', BUS_HORNS.length], ['race', RACE_MODES.length], ['busShift', BUS_SHIFTS.length], ['busLen', TRIP_LEN.length], ['trainShift', TRAIN_SHIFTS.length], ['trainLen', TRIP_LEN.length], ['ckTeam', CK_TEAMS.length], ['ckOpp', CK_TEAMS.length], ['ckOvers', CK_OVERS.length], ['ckLevel', CK_LEVELS.length], ['ckNight', 2], ['ckRun', 2], ['ckReplay', 2], ['ckVoice', 2]]) if (o[k] >= n) o[k] = f[k];
     o.cond = condById(o.cond).id; o.tune = save.tune; o.name = cleanName(o.name) === 'Rider' ? '' : cleanName(o.name); return o;
   },
-  played: s => s.coins > 0 || s.tokens > 0 || s.best > 0 || [s.stars, s.busStars, s.trainStars, s.modeStars, s.busDone, s.trainDone, s.busFar, s.trainFar].some(a => a.some(Boolean)) || [s.owned, s.busOwned, s.trainOwned].some(a => a.filter(Boolean).length > 1),
+  played: s => s.coins > 0 || s.tokens > 0 || s.best > 0 || s.ckPlayed > 0 || [s.stars, s.busStars, s.trainStars, s.modeStars, s.busDone, s.trainDone, s.busFar, s.trainFar].some(a => a.some(Boolean)) || [s.owned, s.busOwned, s.trainOwned].some(a => a.filter(Boolean).length > 1),
   merge(mine, far, base) { // base = the purse both sides agreed on last time
     if (!this.played(mine) && !base) return { ...far, music: mine.music, sfx: mine.sfx };
     const o = { ...mine }, top = (a, b) => a.map((v, i) => Array.isArray(v) ? top(v, b[i]) : Math.max(v, b[i])), either = (a, b) => a.map((v, i) => v | b[i]);
-    for (const k of ['owned', 'ups', 'wins', 'busOwned', 'trainOwned', 'shows', 'gates', 'kills', 'lasted', 'busFar', 'trainFar']) o[k] = top(mine[k], far[k]); o.times = mine.times.map((v, i) => v && far.times[i] ? Math.min(v, far.times[i]) : v || far.times[i]); for (const k of ['stars', 'busStars', 'trainStars', 'modeStars', 'busDone', 'trainDone']) o[k] = either(mine[k], far[k]);
+    for (const k of ['owned', 'ups', 'wins', 'busOwned', 'trainOwned', 'shows', 'gates', 'kills', 'lasted', 'busFar', 'trainFar']) o[k] = top(mine[k], far[k]); o.times = mine.times.map((v, i) => v && far.times[i] ? Math.min(v, far.times[i]) : v || far.times[i]); for (const k of ['stars', 'busStars', 'trainStars', 'modeStars', 'busDone', 'trainDone', 'ckStars']) o[k] = either(mine[k], far[k]);
     for (const [k, list] of [['paint', 'owned'], ['busPaint', 'busOwned'], ['trainPaint', 'trainOwned']]) o[k] = mine[k].map((v, i) => far[list][i] && !mine[list][i] ? far[k][i] : v);
     o.gear = {}; for (const k in GEAR) o.gear[k] = GEAR[k].items.map(i => i[0]).filter(id => mine.gear[k].includes(id) || far.gear[k].includes(id));
-    for (const k of ['coins', 'tokens']) o[k] = Math.max(0, far[k] + mine[k] - (base ? base[k] : 0)); o.best = Math.max(mine.best, far.best); o.goals = Math.max(mine.goals, far.goals); o.taught2 = mine.taught2 || far.taught2; o.name = mine.name || far.name; return o;
+    for (const k of ['coins', 'tokens']) o[k] = Math.max(0, far[k] + mine[k] - (base ? base[k] : 0)); o.best = Math.max(mine.best, far.best); for (const k of ['goals', 'ckPlayed', 'ckWins', 'ckBest']) o[k] = Math.max(mine[k], far[k]); o.taught2 = mine.taught2 || far.taught2; o.name = mine.name || far.name; return o;
   },
 
   /* ---------- what this device remembers about the last sync ---------- */
@@ -2488,7 +2525,7 @@ const Guide = {
 
 const Keys = {
   // [action, what it does, the key the game understands, where it applies]
-  ACTS: [['left', 'Steer left', 'ArrowLeft', 'bike bus train'], ['right', 'Steer right', 'ArrowRight', 'bike bus train'], ['up', 'Gas, power', 'ArrowUp', 'bike bus train'], ['down', 'Brake', 'ArrowDown', 'bike bus train'], ['nitro', 'Nitro', 'ShiftLeft', 'bike'], ['wheel', 'Wheelie, flip', 'KeyX', 'bike'], ['doors', 'Bus and train doors', 'Space', 'bus train'], ['sigl', 'Signal left, answer warning', 'KeyQ', 'bus train'], ['sigr', 'Signal right', 'KeyE', 'bus'], ['horn', 'Horn', 'KeyH', 'bus train'], ['view', 'Camera', 'KeyC', 'bike bus train']],
+  ACTS: [['left', 'Steer or aim left', 'ArrowLeft', 'bike bus train cricket'], ['right', 'Steer or aim right', 'ArrowRight', 'bike bus train cricket'], ['up', 'Gas, power, aim up', 'ArrowUp', 'bike bus train cricket'], ['down', 'Brake, aim down', 'ArrowDown', 'bike bus train cricket'], ['nitro', 'Nitro', 'ShiftLeft', 'bike'], ['wheel', 'Wheelie, flip', 'KeyX', 'bike'], ['doors', 'Bus and train doors', 'Space', 'bus train'], ['sigl', 'Signal left, answer warning', 'KeyQ', 'bus train'], ['sigr', 'Signal right', 'KeyE', 'bus'], ['horn', 'Horn', 'KeyH', 'bus train'], ['view', 'Camera', 'KeyC', 'bike bus train'], ['hit', 'Cricket: hit, bowl', 'Space', 'cricket'], ['loft', 'Cricket: big hit', 'ShiftLeft', 'cricket'], ['block', 'Cricket: block', 'KeyX', 'cricket']],
   FIXED: { Escape: 'pauses the game', KeyP: 'pauses the game', KeyG: 'hides the guide', KeyN: 'skips a song', KeyR: 'restarts from the pause screen' },
   mine: {}, held: {}, phys: new Set(), wait: null, seen: new Set(), upAt: 0, blocks: 0,
   load() { try { const o = JSON.parse(localStorage.getItem('dusk-riders-keys') || '{}'); for (const [a] of this.ACTS) if (typeof o[a] === 'string' && /^\w{1,24}$/.test(o[a])) this.mine[a] = o[a]; } catch (e) { /* use the usual keys */ } },
@@ -4105,6 +4142,714 @@ const Wild = {
 
 </script>
 <script>
+// Cricket: teams, deliveries, shots, field settings, difficulty and commentary. Player names are made up.
+'use strict';
+
+// name, short name, shirt, trousers, second colour, batting order
+const CK_TEAMS = [
+  ['India', 'IND', '#1f6fe0', '#1a56b5', '#ff8a1f', 'A Mehra,R Solanki,V Sarin,K Tandon,P Ranade,H Dhillon,J Barot,Y Vashisht,S Thakkar,M Qazi,B Rathi'],
+  ['Australia', 'AUS', '#f4c521', '#1f7a45', '#1f7a45', 'T Harlow,D Whitby,M Carden,J Brannigan,A Loxley,C Pryor,B Tolland,N Zeller,P Strand,M Hurley,J Coburn'],
+  ['England', 'ENG', '#c8202f', '#17315f', '#7fb4ff', 'J Aldous,P Sutter,D Marlow,H Kesgrave,B Fenwick,L Thornby,M Oakes,A Rashleigh,C Wragg,J Holroyd,M Pickard'],
+  ['Pakistan', 'PAK', '#1f8f55', '#156b3f', '#e9f27a', 'F Zahoor,I Qadeer,B Saqlani,S Mirza,R Hamdani,I Waseel,S Nawab,U Kardar,N Shehzad,H Rafiq,S Durrani'],
+  ['South Africa', 'SA', '#1c7a55', '#d9b323', '#ffd23a', 'Q Vermaak,R Hanekom,A Mokwena,D Miltz,H Kruger,M Janse,W Mulholland,K Mahlaba,A Norval,K Radebe,L Ngema'],
+  ['New Zealand', 'NZ', '#26272e', '#1b1c22', '#5fd0e8', 'F Ashcroft,D Conroy,K Willard,G Philpott,T Lathbury,D Mitford,M Santry,I Sodhani,T Southwell,M Hennessy,L Fergus'],
+  ['West Indies', 'WI', '#7d1533', '#6b112b', '#ffc22e', 'B Kingsley,E Lewin,N Poyser,S Hetherly,R Powers,J Holdern,A Russel-Grant,A Hosannah,A Josephs,O McCready,S Cottle'],
+  ['Sri Lanka', 'SL', '#2142a8', '#1a358a', '#ffd23a', 'P Nissara,K Mendara,C Asalan,B Rajapura,D Shanika,W Hasara,D Karuna,M Theeran,D Chamira,M Pathira,N Thusan'],
+  ['Bangladesh', 'BAN', '#0f6b45', '#0c5637', '#ef3b3b', 'L Kaysar,T Hassani,N Shanto-Ali,T Hridoy,M Rahimi,S Al Hadi,M Mirazul,R Hossen,T Ahsan,M Rahmat,S Islam-Uddin'],
+  ['Afghanistan', 'AFG', '#2468d8', '#c22436', '#e23a4a', 'R Gurzai,I Zadrani,G Naibi,A Omarzada,N Zadra,M Nabeel,R Jannat,R Khanzai,M Ur-Rehmani,N Haqqani,F Farooqi'],
+].map(([name, short, c1, c2, acc, list], i) => ({ i, name, short, c1, c2, acc, names: list.split(',') }));
+
+// the same shape for every side: openers first, wicketkeeper fifth, bowlers last
+const CK_BAT = [.86, .84, .9, .83, .8, .74, .66, .46, .38, .3, .24];
+const CK_BOWL = { 3: ['spin', .5], 5: ['pace', .66], 6: ['spin', .7], 7: ['spin', .84], 8: ['pace', .8], 9: ['pace', .85], 10: ['pace', .88] };
+const CK_LEFT = (t, i) => hash2(t * 7 + 3, i * 13 + 1) < .3, CK_LEG = (t, i) => (t + i) % 2 === 0; // left-handers; leg spinners
+const CK_SKIN = ['#e6b48c', '#c68a62', '#a8744e', '#8a5a3c', '#5f3d2a'], CK_TONES = [[1, 2, 3], [0, 0, 1], [0, 0, 2], [0, 1, 2], [0, 3, 4], [0, 0, 2], [3, 4, 4], [2, 3, 3], [2, 2, 3], [0, 1, 1]];
+const ckLast = n => n.split(' ').slice(1).join(' ');
+
+/* swing: sideways in the air, turn: sideways off the pitch (+ is away from a right-hander), v: pace, up: bounce */
+const CK_BALLS = {
+  pace: [
+    { id: 'fast', name: 'Fast', swing: 0, turn: 0, v: 1, up: 1 }, { id: 'out', name: 'Outswing', swing: .75, turn: .01, v: .96, up: 1 }, { id: 'in', name: 'Inswing', swing: -.75, turn: -.01, v: .96, up: 1 },
+    { id: 'slow', name: 'Slower', swing: 0, turn: 0, v: .74, up: .95 }, { id: 'cut', name: 'Cutter', swing: 0, turn: -.055, v: .88, up: .95 },
+  ],
+  spin: [
+    { id: 'stock', name: 'Stock', swing: 0, turn: .085, v: 1, up: 1 }, { id: 'big', name: 'Big turn', swing: 0, turn: .14, v: .9, up: 1 }, { id: 'wrong', name: 'Wrong one', swing: 0, turn: -.08, v: .98, up: 1 },
+    { id: 'arm', name: 'Quicker', swing: 0, turn: 0, v: 1.25, up: .8 }, { id: 'top', name: 'Top spin', swing: 0, turn: .015, v: 1.02, up: 1.35 },
+  ],
+};
+
+/* angles in degrees from straight back past the bowler: + is the off side, - the leg side
+   len: how far from the stumps the ball should pitch, line: where it should be (+ off side), h: best height */
+const CK_SHOTS = [
+  { id: 'straight', name: 'Straight drive', az: 4, from: -22, to: 22, len: [1.6, 6.2], line: [-.25, .35], h: [.1, .85], kind: 'drive', foot: 'F' },
+  { id: 'cover', name: 'Cover drive', az: 46, from: 22, to: 66, len: [1.6, 6.4], line: [.05, .8], h: [.1, .85], kind: 'cover', foot: 'F' },
+  { id: 'cut', name: 'Cut', az: 88, from: 66, to: 116, len: [5.8, 12], line: [.2, 1.1], h: [.35, 1.3], kind: 'cut', foot: 'B' },
+  { id: 'late', name: 'Late cut', az: 142, from: 116, to: 180.1, len: [5, 12], line: [.1, 1], h: [.25, 1.2], kind: 'late', foot: 'B' },
+  { id: 'flick', name: 'Flick', az: -46, from: -66, to: -22, len: [1.8, 7.6], line: [-.7, .14], h: [.1, .95], kind: 'flick', foot: 'F' },
+  { id: 'pull', name: 'Pull', az: -84, from: -116, to: -66, len: [6.6, 12], line: [-.8, .45], h: [.6, 1.8], kind: 'pull', foot: 'B' },
+  { id: 'sweep', name: 'Sweep', az: -92, from: -116, to: -66, len: [2.2, 6.6], line: [-.6, .35], h: [.05, .7], kind: 'sweep', foot: 'F', slow: true },
+  { id: 'glance', name: 'Leg glance', az: -146, from: -180.1, to: -116, len: [2, 9], line: [-.9, -.02], h: [.1, 1.1], kind: 'glance', foot: 'B' },
+  { id: 'scoop', name: 'Scoop', az: -160, from: -180.1, to: -116, len: [.4, 5.4], line: [-.5, .3], h: [.02, .7], kind: 'scoop', foot: 'F', air: true },
+];
+
+/* where fielders stand: [angle, distance from the batter]. The powerplay allows two outside the circle, later overs five */
+const CK_FIELDS = [
+  { name: 'Attack', pp: [[168, 13], [128, 17], [86, 25], [50, 27], [17, 29], [-20, 29], [-60, 26], [152, 51], [-140, 53]], rest: [[168, 13], [86, 25], [50, 27], [17, 29], [-24, 28], [-62, 27], [150, 51], [-138, 53], [-82, 60]] },
+  { name: 'Balanced', pp: [[140, 24], [86, 26], [52, 27], [18, 30], [-20, 30], [-58, 27], [-98, 25], [66, 62], [-72, 62]], rest: [[142, 24], [84, 27], [44, 28], [-22, 30], [-66, 27], [72, 63], [14, 72], [-52, 68], [-122, 57]] },
+  { name: 'Defend', pp: [[146, 25], [84, 27], [48, 28], [18, 30], [-20, 30], [-54, 28], [-96, 26], [58, 64], [-68, 64]], rest: [[146, 26], [66, 29], [-40, 29], [-96, 27], [84, 61], [30, 70], [-16, 72], [-62, 66], [-128, 56]] },
+];
+
+const CK_LEVELS = [
+  { name: 'Easy', text: 'Slower bowling and a wide timing window', pace: .82, win: 1.4, help: true, ai: .064, aim: .5, pay: 1, ctch: .8 },
+  { name: 'Medium', text: 'A fair contest', pace: .95, win: 1.02, help: true, ai: .052, aim: .34, pay: 1.35, ctch: .88 },
+  { name: 'Hard', text: 'Quick bowling, no timing bar and sharp rivals', pace: 1.08, win: .8, help: false, ai: .043, aim: .2, pay: 1.8, ctch: .95 },
+];
+const CK_OVERS = [2, 5, 10, 20], CK_R = 66; // length of an innings; distance to the rope
+
+const CK_SAY = {
+  six: ['That is huge! Six runs!', 'Up, up and into the crowd! Six!', 'He has hit that miles! Maximum!', 'Clean as a whistle. That is six!', 'Into the second tier! What a strike!'],
+  four: ['Beaten the field. Four runs!', 'Races away to the rope. Four!', 'Glorious shot. That is four!', 'No need to run for those. Four!', 'Threaded through the gap for four!'],
+  bowled: ['Bowled him! The stumps are lit up!', 'Through the gate! He is bowled!', 'Timber! What a delivery!'],
+  caught: ['In the air, and taken! He is gone!', 'Safe hands. Caught!', 'Straight to the fielder, and out!'],
+  behind: ['There is an edge, and the keeper has it!', 'Nicked it! Caught behind!'],
+  lbw: ['Big appeal, and up goes the finger! Leg before!', 'That looked dead in front. Given!'],
+  runout: ['Direct hit! He is short of his ground!', 'Trouble here. Run out!'],
+  stumped: ['Down the track, misses, and he is stumped!'],
+  drop: ['Put down! That is a big chance gone.', 'Oh, he has dropped it!'],
+  dot: ['Good ball. No run.', 'Straight to the fielder.', 'Dot ball. The pressure builds.', 'Well bowled.'],
+  miss: ['Beaten! That was close.', 'Past the outside edge!', 'Swing and a miss.'],
+  one: ['They take the single.', 'Pushed into the gap for one.', 'Good running. One more.'],
+  two: ['They come back for the second.', 'Two runs, well run.'], three: ['Three! Superb running.'],
+  wide: ['That is wide. An extra run.', 'Down the side, and the umpire signals wide.'], nb: ['No ball! Free hit coming up.'],
+  fifty: ['Fifty up! A fine knock.'], hundred: ['A hundred! Take a bow!'], hat: ['A hat-trick! Unbelievable scenes!'],
+  over: ['End of the over.'], save: ['Brilliant stop on the rope!'],
+};
+
+</script>
+<script>
+// Cricket: the stadium, the crowd, and players whose hands and feet are placed by poses, with elbows and knees worked out from them.
+// A player's own space: forward is -z, right is +x, feet at y = 0. Poses are lists of key moments that blend into each other.
+'use strict';
+
+const CkArt = {
+  ready: false,
+
+  /* ---------- blending ---------- */
+  mix(a, b, t) { const o = {}; for (const k in a) { const p = a[k], q = b[k] === undefined ? p : b[k]; o[k] = Array.isArray(p) ? p.map((v, i) => v + (q[i] - v) * t) : p + (q - p) * t; } return o; },
+  // keys: [[time, pose], ...]. Each pose lists only what differs from the base
+  seq(base, keys, t) {
+    if (t <= keys[0][0]) return { ...base, ...keys[0][1] }; const n = keys.length;
+    for (let i = 1; i < n; i++) if (t < keys[i][0]) { const u = (t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]); return this.mix({ ...base, ...keys[i - 1][1] }, { ...base, ...keys[i][1] }, keys[i][2] ? u : u * u * (3 - 2 * u)); }
+    return { ...base, ...keys[n - 1][1] };
+  },
+
+  /* ---------- poses ---------- */
+  STAND: { hip: [0, .885, 0], face: 0, twist: 0, pitch: .04, roll: 0, fl: [-.12, 0, .02], fr: [.12, 0, -.02], hl: [-.27, .84, -.03], hr: [.27, .84, -.03], hy: 0, nod: 0 },
+  READY: { hip: [0, .7, .1], pitch: .75, fl: [-.26, 0, .02], fr: [.26, 0, .02], hl: [-.16, .55, -.34], hr: [.16, .55, -.34], nod: -.25 },
+  BAT: { hip: [-.07, .84, .02], face: -1.42, twist: .2, pitch: .3, roll: 0, fl: [0, 0, -.2], fr: [0, 0, .24], grip: [.27, .8, .02], bd: [.02, -1, .2], bf: [0, -.15, -1], hy: 0, nod: -.05 },
+  LIFT: { hip: [-.06, .85, .07], twist: -.3, pitch: .22, grip: [.2, 1.06, .2], bd: [-.12, .82, .56], bf: [.1, .5, -.8] },
+  idle(t, m) { const w = Math.sin(t * .7 + m * 2.1); return { ...this.STAND, hip: [.02 * w, .885, 0], twist: .05 * w, hy: .35 * Math.sin(t * .4 + m), hl: [-.27, .84 + .01 * w, -.03], hr: [.27, .84 - .01 * w, -.03] }; },
+  run(ph, k = 1) {
+    const s = Math.sin(ph), c = Math.cos(ph);
+    return { ...this.STAND, hip: [0, .885 - .05 * k + .045 * Math.abs(c) * k, 0], pitch: .26 * k, twist: .22 * s * k, fl: [-.08, Math.max(0, c) * .36 * k, -.48 * s * k], fr: [.08, Math.max(0, -c) * .36 * k, .48 * s * k], hl: [-.24, 1.1 - .12 * s * k, .34 * s * k - .14], hr: [.24, 1.1 + .12 * s * k, -.34 * s * k - .14], nod: .12 * k };
+  },
+  batRun(ph, k = 1) { const p = this.run(ph, k); return { ...p, grip: [.3, .92, -.2], bd: [-.35, .15, -.9], bf: [0, 1, 0] }; },
+  bowl(t, spin) { // t = 0 is the moment the ball leaves the hand
+    return this.seq(this.STAND, spin ? [
+      [-.6, { hl: [-.12, 1.25, -.3], hr: [.1, 1.2, -.3], fl: [-.1, .1, -.3], fr: [.1, 0, .15] }], [-.34, { hip: [0, .95, 0], twist: -.7, hl: [-.2, 1.95, -.35], hr: [.3, .95, .2], fl: [-.1, .35, -.35], fr: [.1, 0, .1] }],
+      [-.14, { hip: [0, .87, -.12], twist: -.5, hl: [-.35, 1.5, -.5], hr: [.42, 1.45, .4], fl: [-.12, 0, -.6], fr: [.1, .05, .35] }], [0, { hip: [0, .86, -.2], twist: .25, pitch: .2, roll: .2, hl: [-.3, .95, -.1], hr: [.2, 2.1, -.25], fl: [-.1, 0, -.55], fr: [.12, .15, .45] }],
+      [.16, { hip: [0, .84, -.25], twist: .8, pitch: .45, hl: [-.35, .9, .25], hr: [-.1, 1.05, -.62], fl: [-.1, 0, -.5], fr: [.12, .2, .2] }], [.6, { hip: [0, .8, -.2], pitch: .35, hl: [-.25, .75, -.3], hr: [.25, .75, -.3], fl: [-.2, 0, -.2], fr: [.2, 0, -.25] }],
+    ] : [
+      [-.52, { hip: [0, .92, 0], hl: [-.08, 1.3, -.3], hr: [.06, 1.28, -.32], fl: [-.08, .3, -.35], fr: [.08, .05, .25], pitch: .1 }], [-.33, { hip: [0, 1.08, 0], twist: -.85, hl: [-.18, 2.05, -.3], hr: [.25, 1.05, .15], fl: [-.1, .5, -.4], fr: [.1, .25, .15], pitch: -.12 }],
+      [-.15, { hip: [0, .9, -.05], twist: -.75, hl: [-.3, 1.8, -.5], hr: [.35, 1.0, .55], fl: [-.12, .18, -.75], fr: [.08, 0, .2], pitch: -.1 }], [-.07, { hip: [0, .86, -.12], twist: -.3, hl: [-.35, 1.3, -.4], hr: [.35, 1.75, .42], fl: [-.12, 0, -.75], fr: [.1, .1, .4], pitch: .02 }],
+      [0, { hip: [0, .86, -.22], twist: .35, pitch: .24, roll: .22, hl: [-.3, .95, 0], hr: [.16, 2.16, -.28], fl: [-.1, 0, -.6], fr: [.12, .25, .55] }], [.1, { hip: [0, .82, -.32], twist: .95, pitch: .7, hl: [-.35, .95, .4], hr: [-.05, .85, -.75], fl: [-.1, 0, -.5], fr: [.12, .5, .3] }],
+      [.24, { hip: [0, .8, -.38], twist: 1.0, pitch: .85, hl: [-.35, 1.0, .45], hr: [-.4, .5, -.2], fl: [-.1, 0, -.1], fr: [.1, .4, -.4] }], [.75, { hip: [0, .84, -.2], pitch: .25, hl: [-.25, .8, -.25], hr: [.25, .8, -.25], fl: [-.18, 0, -.05], fr: [.18, 0, -.2] }],
+    ], t);
+  },
+  pick(t) { return this.seq({ ...this.STAND, ...this.READY }, [[-.2, {}], [0, { hip: [0, .52, .12], pitch: 1.15, hl: [-.07, .1, -.42], hr: [.09, .1, -.42], fl: [-.24, 0, -.1], fr: [.26, 0, .25] }], [.3, { hip: [0, .8, 0], pitch: .3, hl: [-.05, 1.05, -.3], hr: [.1, 1.05, -.28] }]], t); },
+  toss(t) { return this.seq(this.STAND, [[-.32, { twist: -.9, hl: [-.3, 1.4, -.45], hr: [.4, 1.35, .45], fl: [-.12, .15, -.4], fr: [.12, 0, .2] }], [0, { twist: .4, pitch: .25, hl: [-.3, .95, .1], hr: [.18, 1.85, -.5], fl: [-.12, 0, -.5], fr: [.12, .05, .35] }], [.25, { twist: .7, pitch: .45, hr: [-.15, .95, -.55], hl: [-.3, .9, .25], fl: [-.12, 0, -.4], fr: [.12, .15, .2] }], [.7, {}]], t); },
+  take(t, h) { const y = clamp(h, .25, 2.3), low = y < 1; return this.seq(low ? { ...this.STAND, ...this.READY } : this.STAND, [[-.35, {}], [0, { hip: [0, low ? .62 : .88 + Math.max(0, y - 1.95), 0], pitch: low ? .8 : .05, hl: [-.05, y, -.36], hr: [.07, y, -.36], fl: [-.2, Math.max(0, y - 2), 0], fr: [.2, Math.max(0, y - 2), 0], nod: low ? 0 : .35 }], [.3, { hip: [0, .84, 0], hl: [-.05, 1.2, -.24], hr: [.07, 1.2, -.24] }]], t); },
+  dive(t, s = 1) { return this.seq(this.STAND, [[-.32, { hip: [0, .75, 0], pitch: .5, hl: [-.1, .7, -.5], hr: [.1, .7, -.5] }], [0, { hip: [0, .34, -.35], pitch: 1.38, roll: .1 * s, hl: [-.06, .24, -1.35], hr: [.1, .28, -1.35], fl: [-.1, .3, .5], fr: [.12, .16, .55], nod: 1 }], [.4, { hip: [0, .17, -.55], pitch: 1.45, hl: [-.06, .1, -1.5], hr: [.1, .1, -1.5], fl: [-.1, .08, .35], fr: [.12, .06, .4], nod: .9 }], [1.0, { hip: [0, .6, -.4], pitch: .7, hl: [-.1, .5, -.8], hr: [.15, .6, -.8], fl: [-.15, 0, -.2], fr: [.15, 0, -.5] }], [1.3, { hip: [0, .885, -.4] }]], t); },
+  crouch(t) { return { ...this.STAND, hip: [0, .42 + .01 * Math.sin(t * 3), .1], pitch: .55, fl: [-.24, 0, -.02], fr: [.24, 0, -.02], hl: [-.09, .4, -.42], hr: [.09, .4, -.42], nod: .1 }; },
+  joy(t, m = 0) { const j = Math.abs(Math.sin(t * 6 + m)); return { ...this.STAND, hip: [0, .8 + .28 * j, 0], fl: [-.12, .2 * j, .04], fr: [.12, .24 * j, -.02], hl: [-.32, 1.95 + .2 * j, -.1], hr: [.3, 2.0 + .2 * j, -.12], nod: .2 }; },
+  sad(t) { return { ...this.STAND, pitch: .16, nod: -.55, hip: [0, .87, 0], hy: .15 * Math.sin(t * 1.4) }; },
+  sadBat(ph) { const p = this.run(ph, .42); return { ...p, nod: -.55, grip: [.3, .86, -.1], bd: [.1, -.8, -.45], bf: [0, .4, -1] }; },
+  lean() { return { ...this.STAND, grip: [.24, .92, -.24], bd: [0, -1, -.12], bf: [0, 0, -1], hip: [0, .87, 0], pitch: .1 }; },
+  salute(t) { return { ...this.STAND, grip: [.3, 2.0 + .04 * Math.sin(t * 5), -.1], bd: [.15, .95, -.1], bf: [0, 0, -1], hl: [-.27, .9, -.05], one: 1, nod: .15 }; },
+  umpire(t, sign) {
+    const S = this.STAND, u = clamp(t / .5, 0, 1); let g = {}; if (sign === 'out') g = { hr: [.16, 2.05, -.3] }; else if (sign === 'six') g = { hl: [-.18, 2.1, -.02], hr: [.18, 2.1, -.02] }; else if (sign === 'four') g = { hr: [.1 + .42 * Math.sin(t * 7), 1.15, -.42] }; else if (sign === 'wide') g = { hl: [-.78, 1.42, 0], hr: [.78, 1.42, 0] }; else if (sign === 'nb') g = { hr: [.78, 1.42, -.05] }; else return { ...S, hl: [.05, .92, -.2], hr: [-.05, .92, -.2] };
+    return this.mix(S, { ...S, ...g }, u);
+  },
+  /* the shots: u = 0 is contact. c is where the ball is met, in the batter's own space */
+  shot(q, t) {
+    const L = { ...this.LIFT }, F = { hip: [.02, .76, -.34], fl: [.16, 0, -.82], fr: [0, .03, .3] }, K = { hip: [-.02, .86, .2], fl: [.05, 0, .02], fr: [.02, 0, .46] }, foot = q.foot === 'B' ? K : F, c = q.c, big = q.loft ? 1 : .72;
+    const at = d => { const n = norm(d); return { bd: n, grip: [c[0] - n[0] * .64, Math.max(.35, c[1] - n[1] * .64), c[2] - n[2] * .64] }; };
+    let hit, thru, end; const W = { hip: foot.hip, fl: foot.fl, fr: foot.fr };
+    switch (q.kind) {
+      case 'cover': hit = { ...at([.1, -1, -.06]), bf: [.7, .1, -.75], twist: .3, pitch: .42 }; thru = { grip: [.5, 1.25 * big + .1, -.75], bd: [.55, .55, -.65], bf: [.3, -.6, -.5], twist: .85, pitch: .2 }; end = { grip: [.1, 1.5, -.55], bd: [-.45, .55, .55], bf: [.4, .8, 0], twist: 1.1, pitch: .06 }; break;
+      case 'cut': hit = { ...at([.93, -.18, -.1]), bf: [.2, .1, -1], twist: .3, pitch: .32 }; thru = { grip: [.4, .95, -.45], bd: [.35, .05, -.95], bf: [-.9, .2, -.3], twist: .75, pitch: .25 }; end = { grip: [-.05, 1.25, -.45], bd: [-.75, .45, -.4], bf: [-.4, .5, .7], twist: 1.1, pitch: .12 }; break;
+      case 'late': hit = { ...at([.8, -.45, .2]), bf: [.9, .3, .2], twist: -.1, pitch: .4 }; thru = { grip: [.45, .8, .12], bd: [.75, -.4, -.3], bf: [.5, .5, .2], twist: .1, pitch: .42 }; end = { grip: [.4, .9, -.1], bd: [.4, .1, -.8], bf: [.4, .8, .2], twist: .3, pitch: .3 }; break;
+      case 'flick': hit = { ...at([.05, -1, -.1]), bf: [-.6, .1, -.8], twist: .35, pitch: .4 }; thru = { grip: [.0, 1.15 * big + .15, -.7], bd: [-.65, .4, -.55], bf: [-.4, -.6, .4], twist: 1.0, pitch: .2 }; end = { grip: [-.12, 1.45, -.4], bd: [-.4, .5, .7], bf: [.2, .7, -.4], twist: 1.25, pitch: .05 }; break;
+      case 'pull': hit = { ...at([.8, -.1, -.5]), bf: [-.6, .15, -.8], twist: .5, pitch: .14 }; thru = { grip: [.05, 1.2, -.6], bd: [-.7, .1, -.65], bf: [-.6, .3, .7], twist: 1.25, pitch: .05, hip: [-.05, .88, .1] }; end = { grip: [-.3, 1.45, -.15], bd: [-.5, .5, .75], bf: [.6, .5, .3], twist: 1.6, pitch: .02, hip: [-.05, .88, .1], fl: [-.15, .12, -.1] }; break;
+      case 'sweep': Object.assign(W, { hip: [.05, .5, -.25], fl: [.14, 0, -.78], fr: [.05, 0, .42] }); hit = { ...at([.72, -.4, -.55]), bf: [-.6, .25, -.7], twist: .55, pitch: .5 }; thru = { grip: [.0, .8, -.75], bd: [-.75, .05, -.55], bf: [-.5, .4, .7], twist: 1.15, pitch: .35 }; end = { grip: [-.25, 1.1, -.45], bd: [-.6, .55, .5], bf: [.5, .6, .3], twist: 1.4, pitch: .2 }; break;
+      case 'glance': hit = { ...at([.02, -1, -.15]), bf: [-.9, .1, -.3], twist: .25, pitch: .3 }; thru = { grip: [.02, .95, -.45], bd: [-.5, -.6, -.5], bf: [-.8, .2, .4], twist: .6, pitch: .28 }; end = { grip: [.0, 1.05, -.45], bd: [-.6, -.1, -.6], bf: [-.5, .5, .5], twist: .8, pitch: .2 }; break;
+      case 'scoop': Object.assign(W, { hip: [.22, .52, -.2], fl: [.3, 0, -.6], fr: [.2, 0, .3] }); hit = { ...at([.12, -.35, -.92]), bf: [0, .95, -.2], twist: .5, pitch: .55 }; thru = { grip: [.15, 1.1, -.6], bd: [-.1, .75, -.55], bf: [0, .4, .9], twist: .6, pitch: .3 }; end = { grip: [.1, 1.45, -.35], bd: [-.2, .85, .45], bf: [0, -.3, .9], twist: .7, pitch: .15 }; break;
+      case 'block': hit = { ...at([.05, -1, .22]), bf: [0, -.15, -1], twist: .15, pitch: .48 }; thru = hit; end = hit; break;
+      default: hit = { ...at([.03, -1, -.05]), bf: [0, .1, -1], twist: .3, pitch: .42 }; thru = { grip: [.16, 1.28 * big + .12, -.85], bd: [.08, .72, -.68], bf: [0, -.7, -.7], twist: .7, pitch: .2 }; end = { grip: [.02, 1.55, -.5], bd: [-.3, .6, .75], bf: [0, .8, -.5], twist: .95, pitch: .02 };
+    }
+    if (q.loft && q.kind !== 'scoop') { thru = { ...thru, pitch: thru.pitch - .15 }; end = { ...end, pitch: -.1, nod: .25 }; W.fr = [W.fr[0], .06, W.fr[2] - .05]; }
+    return this.seq(this.BAT, [[-.17, L], [0, { ...W, ...hit }, 1], [.12, { ...W, ...thru }], [.34, { ...W, ...end }], [.95, { ...W, ...end }], [1.4, {}]], t);
+  },
+
+  /* ---------- skeleton ---------- */
+  rig(P) {
+    const M = Mat, pel = M.chain(M.T(...P.hip), M.RY(P.face)), up = M.chain(pel, M.T(0, .05, 0), M.RY(P.twist), M.RX(-P.pitch), M.RZ(P.roll)), out = [['hips', pel], ['chest', up]], near = (a, c, m) => { const d = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], l = Math.hypot(...d); return l <= m ? c : a.map((v, i) => v + d[i] * m / l); };
+    const neck = xf(up, [0, .56, -.01]); out.push(['head', M.chain(M.T(...neck), M.RY(P.grip ? P.hy : P.face + P.twist * .5 + P.hy), M.RX(P.nod - P.pitch * .25))]);
+    const fwd = [-pel[8], .25, -pel[10]]; for (const [s, f] of [[-1, P.fl], [1, P.fr]]) {
+      const a = xf(pel, [s * .1, -.02, 0]), c = near(a, [f[0], f[1] + .09, f[2]], .84), k = joint(a, c, .42, .43, fwd); out.push(['thigh', bone(a, k, .42)], ['shin', bone(k, c, .43)], ['foot', M.chain(M.T(...c), M.RY(P.face * .8), M.RX(f[1] > .12 ? -.5 : 0))]);
+    }
+    let hl = P.hl, hr = P.hr; if (P.grip) { P = { ...P, grip: near(xf(up, [P.one ? .19 : .04, .45, -.04]), P.grip, .5) }; // both hands on the bat, or one when running and saluting
+      const y = norm(P.bd), t = dot(P.bf, y), z = norm([P.bf[0] - y[0] * t, P.bf[1] - y[1] * t, P.bf[2] - y[2] * t]), x = cross(y, z), g = P.grip; out.push(['bat', [x[0], x[1], x[2], 0, y[0], y[1], y[2], 0, z[0], z[1], z[2], 0, g[0], g[1], g[2], 1]]);
+      const low = [g[0] + y[0] * .15, g[1] + y[1] * .15, g[2] + y[2] * .15]; if (P.one || P.fl[2] !== undefined && !P.two && P.hl && P.face === 0) hr = low; else { hl = [g[0] + y[0] * .04, g[1] + y[1] * .04, g[2] + y[2] * .04]; hr = low; }
+    }
+    for (const [s, h] of [[-1, hl], [1, hr]]) { const a = xf(up, [s * .19, .45, 0]), c = near(a, h, .545), q = [up[0] * s * .5 - up[4] * .7 + up[8] * .45, up[1] * s * .5 - up[5] * .7 + up[9] * .45, up[2] * s * .5 - up[6] * .7 + up[10] * .45], k = joint(a, c, .28, .27, q); out.push(['arm', bone(a, k, .28)], ['fore', bone(k, c, .27)], ['hand', M.T(...c)]); if (s > 0) out.hand = c; }
+    return out;
+  },
+  pose(e) { // what a player is doing right now
+    const t = e.t; switch (e.anim) {
+      case 'idle': return this.idle(t, e.k); case 'ready': return this.mix(this.idle(t, e.k), { ...this.STAND, ...this.READY }, clamp(t * 2.4, 0, 1)); case 'run': return this.run(e.ph, e.pace); case 'batrun': return this.batRun(e.ph, e.pace); case 'bowl': return this.bowl(t, e.spin); case 'pick': return this.pick(t); case 'throw': return this.toss(t);
+      case 'take': return this.take(t, e.h); case 'dive': return this.dive(t, e.k % 2 ? 1 : -1); case 'crouch': return this.crouch(t); case 'joy': return this.joy(t, e.k); case 'sad': return this.sad(t); case 'sadbat': return this.sadBat(e.ph); case 'lean': return this.lean(); case 'salute': return this.salute(t); case 'ump': return this.umpire(t, e.sign);
+      case 'stance': { const w = Math.sin(t * 5.2); return this.seq(this.BAT, [[0, { grip: [.27, .8 + .012 * w, .02 + .02 * w] }], [1, { grip: [.27, .8 + .012 * w, .02 + .02 * w] }]], .5); } case 'lift': return this.seq(this.BAT, [[0, {}], [.38, this.LIFT]], t); case 'shot': return this.shot(e.shot, t);
+    } return this.STAND;
+  },
+
+  /* ---------- drawing a player ---------- */
+  // e: { x, z, yaw, side (-1 for a left-hander), kit, skin, gear: 'cap' | 'helmet' | 'hat', pads, gloves }
+  drawMan(e, cast = true) {
+    const P = this.pose(e), g = Mat.chain(Mat.T(e.x, e.y || 0, e.z), Mat.RY(e.yaw), Mat.S(1.04 * (e.side || 1), 1.04, 1.04)), k = e.kit, R = this.rig(P), Q = this.m;
+    for (const [part, m] of R) {
+      const w = Mat.mul(g, m); switch (part) {
+        case 'hips': Gfx.draw(Q.hips, w, k.c2, k.acc, cast); break; case 'chest': Gfx.draw(Q.chest, w, k.c1, k.acc, cast); break; case 'head': Gfx.draw(Q[e.gear], w, e.skin, e.gear === 'hat' ? k.acc : k.c1, cast); break;
+        case 'thigh': Gfx.draw(Q.thigh, w, k.c2, null, cast); break; case 'shin': Gfx.draw(e.pads ? Q.pad : Q.shin, w, k.c2, k.acc, cast); break; case 'foot': Gfx.draw(Q.foot, w, k.acc, null, cast); break; case 'arm': Gfx.draw(Q.arm, w, k.c1, e.skin, cast); break; case 'fore': Gfx.draw(Q.fore, w, e.skin, k.acc, cast); break;
+        case 'hand': Gfx.draw(e.gloves ? Q.glove : Q.fist, w, e.skin, k.acc, cast); break; case 'bat': Gfx.draw(Q.bat, w, k.acc, null, cast); break;
+      }
+    } return R.hand && xf(g, R.hand);
+  },
+
+  build() {
+    if (this.ready) return; this.ready = true; const m = f => { const b = new Builder(); f(b); return Gfx.mesh(b); }, W = hex('#f3f1ea'), DK = hex('#1a1a20'), HAIR = hex('#16110f'), mul = (c, k) => c.map(v => v * k), Q = this.m = {}, T3 = [-.8, 0, 0], A3 = [-1, 1, 0];
+    const face = b => { b.ball(0, .11, -.005, .092, .125, .108, TINT, 12); b.ball(0, .085, -.108, .017, .024, .02, TINT, 6); b.box(0, .036, -.098, .05, .01, .012, [-.55, 0, 0]); for (const s of [-1, 1]) { b.ball(s * .036, .125, -.096, .017, .012, .01, W, 6); b.ball(s * .036, .125, -.104, .008, .009, .006, DK, 5); b.box(s * .036, .146, -.1, .034, .007, .012, HAIR); b.ball(s * .094, .1, .0, .014, .03, .02, TINT, 6); } b.limb([0, -.09, .01], [0, .03, 0], .055, .052, TINT, 8); };
+    Q.cap = m(b => { face(b); b.ball(0, .13, .022, .1, .115, .1, HAIR, 10); b.ball(0, .185, .004, .108, .075, .118, TINT2, 12); b.ext([[-.215, .182], [-.1, .2], [-.1, .186], [-.215, .172]], .062, TINT2, 0, .8); b.ball(0, .26, .004, .014, .008, .014, TINT2, 5); });
+    Q.helmet = m(b => { face(b); b.ball(0, .165, .008, .128, .125, .145, TINT2, 14, 5); b.ext([[-.21, .175], [-.1, .2], [-.1, .182], [-.21, .162]], .085, TINT2, 5, .8); for (let i = 0; i < 4; i++) { const y = .11 - i * .032; for (let j = 0; j < 6; j++) { const a = -1.2 + j * .4, c = a + .4; b.limb([Math.sin(a) * .115, y, -Math.cos(a) * .15], [Math.sin(c) * .115, y, -Math.cos(c) * .15], .005, .005, STEEL, 4, 5, false); } } for (const s of [-1, 1]) b.ball(s * .11, .085, .0, .025, .07, .06, TINT2, 7); });
+    Q.hat = m(b => { face(b); b.ball(0, .13, .022, .1, .11, .1, hex('#8a8580'), 10); b.limb([0, .185, 0], [0, .275, 0], .112, .096, W, 14); b.limb([0, .185, 0], [0, .195, 0], .2, .195, W, 16); b.limb([0, .196, 0], [0, .216, 0], .115, .114, TINT2, 14); });
+    Q.chest = m(b => { b.at(Mat.S(1, 1, .72)); b.limb([0, -.04, 0], [0, .18, 0], .145, .16, TINT, 14); b.limb([0, .18, 0], [0, .38, 0], .16, .185, TINT, 14); b.limb([0, .38, 0], [0, .5, 0], .185, .095, TINT, 14); b.limb([0, .485, 0], [0, .52, 0], .09, .075, TINT2, 12); for (const s of [-1, 1]) { b.ball(s * .165, .44, 0, .075, .072, .09, TINT, 9); b.limb([s * .148, -.03, 0], [s * .172, .36, 0], .02, .024, TINT2, 6); } b.at(null); b.box(0, .3, -.139, .2, .05, .012, TINT2); b.box(0, .2, .118, .2, .16, .012, TINT2); b.box(0, .37, .128, .22, .035, .01, W); });
+    Q.hips = m(b => { b.at(Mat.S(1, 1, .8)); b.ball(0, 0, 0, .158, .12, .15, TINT, 12); b.limb([0, .0, 0], [0, .09, 0], .15, .146, TINT, 12); b.limb([0, .07, 0], [0, .09, 0], .152, .152, TINT2, 12); b.at(null); });
+    Q.thigh = m(b => { b.ball(0, 0, 0, .092, .08, .092, TINT, 9); b.limb([0, 0, 0], [0, .42, 0], .092, .07, TINT, 10); b.ball(0, .42, 0, .071, .071, .071, TINT, 9); }); Q.shin = m(b => { b.limb([0, 0, 0], [0, .2, 0], .069, .07, TINT, 10); b.limb([0, .2, 0], [0, .41, 0], .07, .055, TINT, 10); });
+    Q.pad = m(b => { b.limb([0, .02, 0], [0, .4, 0], .098, .078, W, 10); b.limb([0, -.13, 0], [0, .02, 0], .088, .1, W, 10); for (let i = 0; i < 3; i++) b.limb([0, .08 + i * .12, 0], [0, .1 + i * .12, 0], .1 - i * .005, .1 - i * .005, TINT2, 10); });
+    Q.foot = m(b => { b.ext([[.09, -.085], [.085, .0], [-.04, .015], [-.15, -.035], [-.19, -.075], [-.18, -.085]], .052, W, 0, .8); b.box(0, -.092, -.045, .098, .02, .27, TINT); });
+    Q.arm = m(b => { b.ball(0, 0, 0, .07, .062, .07, TINT, 9); b.limb([0, 0, 0], [0, .17, 0], .066, .064, TINT, 9); b.limb([0, .16, 0], [0, .28, 0], .046, .042, TINT2, 8); b.ball(0, .28, 0, .043, .043, .043, TINT2, 7); }); Q.fore = m(b => { b.limb([0, 0, 0], [0, .12, 0], .043, .041, TINT, 8); b.limb([0, .12, 0], [0, .25, 0], .041, .029, TINT, 8); b.limb([0, .215, 0], [0, .24, 0], .036, .034, TINT2, 8); });
+    Q.fist = m(b => { b.ball(0, 0, 0, .042, .046, .046, TINT, 8); for (let i = 0; i < 3; i++) b.ball(-.022 + i * .022, -.008, -.036, .012, .022, .016, TINT, 5); }); Q.glove = m(b => { b.ball(0, 0, 0, .062, .06, .066, W, 9); for (let i = 0; i < 4; i++) b.ball(-.036 + i * .024, .0, -.05, .016, .032, .02, TINT2, 6); });
+    Q.bat = m(b => { b.limb([0, -.02, 0], [0, .3, 0], .017, .018, DK, 8); b.ball(0, -.02, 0, .022, .014, .022, DK, 7); const C = hex('#e6c48d'), D = hex('#c79f63'); b.ext([[-.012, .27], [-.018, .36], [-.02, .84], [.004, .86], [.03, .8], [.034, .62], [.012, .36], [.01, .27]], .052, C, 0, .9); b.box(0, .44, -.0235, .078, .19, .004, TINT); b.box(0, .5, .034, .03, .22, .006, D); });
+    Q.ball = m(b => { b.ball(0, 0, 0, .05, .05, .05, W, 12, .55); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, c = (i + 1) / 14 * TAU; b.limb([Math.cos(a) * .0505, Math.sin(a) * .0505, 0], [Math.cos(c) * .0505, Math.sin(c) * .0505, 0], .005, .005, hex('#b8342c'), 4, .3, false); } });
+    Q.stump = m(b => { b.limb([0, 0, 0], [0, .71, 0], .02, .02, hex('#f0c34a'), 9); b.limb([0, .6, 0], [0, .68, 0], .0215, .0215, hex('#d5402c'), 9); }); Q.lit = m(b => { b.limb([0, 0, 0], [0, .71, 0], .021, .021, [1.6, .18, .08], 9, 1); }); Q.bail = m(b => { b.limb([-.055, 0, 0], [.055, 0, 0], .011, .011, hex('#f0c34a'), 7); }); Q.bailLit = m(b => { b.limb([-.055, 0, 0], [.055, 0, 0], .013, .013, [1.7, .2, .08], 7, 1); });
+    Q.mark = m(b => { for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, c = (i + 1) / 28 * TAU, p = (t, r) => [Math.cos(t) * r, 0, Math.sin(t) * r * 1.35]; b.quad(p(a, .13), p(c, .13), p(c, .19), p(a, .19), TINT, .9); if (i % 2) b.quad([0, 0, 0], p(a, .05), p(c, .05), [0, 0, 0], TINT, .9); } });
+    Q.arrow = m(b => { b.quad([-.07, 0, -1], [.07, 0, -1], [.1, 0, -2.1], [-.1, 0, -2.1], TINT, .85); b.tri([-.3, 0, -2.05], [.3, 0, -2.05], [0, 0, -2.75], TINT, .85); });
+    const G35 = ['111101101101111', '010110010010111', '111001111100111', '111001111001111', '101101111001001', '111100111001111', '111100111101111', '111001010010010', '111101111101111', '111101111001111']; Q.digit = G35.map(s => m(b => { [...s].forEach((v, i) => { if (v === '1') { const x = i % 3, y = 4 - (i / 3 | 0); b.quad([x - 1.5, y, 0], [x - .56, y, 0], [x - .56, y + .94, 0], [x - 1.5, y + .94, 0], TINT, 1); } }); })); Q.dash = m(b => b.quad([-1.4, 2, 0], [1.2, 2, 0], [1.2, 2.9, 0], [-1.4, 2.9, 0], TINT, 1));
+    this.ground(m); this.stands(m);
+  },
+
+  ground(m) {
+    const A = hex('#4f9440'), B = hex('#438537'), R = CK_R; this.m.grass = m(b => {
+      for (let i = -14; i < 14; i++) { const x = i * 5.4, y = x + 5.4, e = v => Math.sqrt(Math.max(0, 75 * 75 - v * v)); for (let j = 0; j < 8; j++) { const f = k => k / 8 * 2 - 1; b.quad([x, 0, e(x) * f(j)], [y, 0, e(y) * f(j)], [y, 0, e(y) * f(j + 1)], [x, 0, e(x) * f(j + 1)], (i & 1) ? A : B, 3); } }
+      const ring = (r1, r2, y, c, k, n = 96) => { for (let i = 0; i < n; i++) { const a = i / n * TAU, q = (i + 1) / n * TAU, p = (t, r) => [Math.cos(t) * r, y, Math.sin(t) * r]; b.quad(p(a, r1), p(q, r1), p(q, r2), p(a, r2), c, k); } }; ring(74, 84, -.02, hex('#3c4a44'), 3); ring(R - .1, R + .12, .04, hex('#f5f2ea'), .2);
+      for (let i = 0; i < 132; i++) { const a = i / 132 * TAU, q = a + .036, c = [['#ff4a2b', '#ffc82e', '#35c4ff', '#7a3b8f'].map(hex)][0][i % 12 / 3 | 0], p = (t, r, y) => [Math.cos(t) * r, y, Math.sin(t) * r]; b.quad(p(a, R + .15, 0), p(q, R + .15, 0), p(q, R + .5, .5), p(a, R + .5, .5), c, .12); b.quad(p(a, R + .5, .5), p(q, R + .5, .5), p(q, R + .8, 0), p(a, R + .8, 0), c); }
+      const P1 = hex('#c8aa78'), P2 = hex('#bd9d69'); for (let i = 0; i < 12; i++) b.quad([-1.5, .012, -11.6 + i * 1.94], [1.5, .012, -11.6 + i * 1.94], [1.5, .012, -9.66 + i * 1.94], [-1.5, .012, -9.66 + i * 1.94], i % 2 ? P1 : P2, 3);
+      for (const s of [-1, 1]) { b.quad([-.55, .015, s * 5.4], [.55, .015, s * 5.4], [.5, .015, s * 8.4], [-.5, .015, s * 8.4], hex('#b08f5e'), 3); const L = hex('#fbfaf5'), line = (x0, x1, z0, z1) => b.quad([x0, .022, z0], [x1, .022, z0], [x1, .022, z1], [x0, .022, z1], L, .15); line(-1.83, 1.83, s * 8.84 - .03, s * 8.84 + .03); line(-1.32, 1.32, s * 10.06 - .025, s * 10.06 + .025); for (const x of [-1, 1]) line(x * 1.32 - .025, x * 1.32 + .025, Math.min(s * 8.84, s * 11.2), Math.max(s * 8.84, s * 11.2)); for (const x of [-.89, .89]) line(x - .02, x + .02, Math.min(s * 8.84, s * 10.06), Math.max(s * 8.84, s * 10.06)); }
+      for (let i = 0; i < 64; i++) { const a = i / 64 * TAU, x = Math.sin(a) * 27.4, z = Math.cos(a) * 27.4 + clamp(Math.cos(a) * 99, -1, 1) * 10; b.quad([x - .14, .03, z - .14], [x + .14, .03, z - .14], [x + .14, .03, z + .14], [x - .14, .03, z + .14], hex('#f7f5ee'), .2); }
+    });
+  },
+
+  stands(m) {
+    const p = (a, r, y) => [Math.sin(a) * r, y, Math.cos(a) * r], N = 72, steel = hex('#8f98a3'), conc = hex('#6d7078'), dark = hex('#33363f'), tiers = [[80, 1.7, 14, .98, .52], [95.5, 13.2, 13, .95, .66]];
+    this.m.bowl = m(b => {
+      for (let i = 0; i < N; i++) {
+        const a = i / N * TAU, c = (i + 1) / N * TAU, q = (r0, y0, r1, y1, col, k = 0) => b.quad(p(a, r0, y0), p(c, r0, y0), p(c, r1, y1), p(a, r1, y1), col, k);
+        q(79, -.1, 79, 1.7, dark); for (const [r, y, n, dr, dy] of tiers) for (let j = 0; j < n; j++) { const k = i % 9 === 0 ? 1.5 : .8 + (j % 2) * .12; q(r + j * dr, y + j * dy, r + (j + 1) * dr, y + j * dy, conc.map(v => v * k)); q(r + (j + 1) * dr, y + j * dy, r + (j + 1) * dr, y + (j + 1) * dy, conc.map(v => v * k * .75)); }
+        q(93.7, 9, 94.6, 13.2, dark); q(94.6, 12.2, 94.6, 14, hex(['#e8443a', '#2a7de1', '#f2b01e', '#1c8a72'][(i / 6 | 0) % 4]), .35); q(107.8, 21.8, 107.8, 27.5, dark); q(107.8, 27.5, 91, 25.2, hex('#d9dee6')); q(107.8, 27.2, 91, 24.9, hex('#7d8592')); q(91, 24.9, 91, 25.9, hex('#ffffff'), .25);
+        if (i % 4 === 0) b.limb(p(a, 100, 16), p(a, 97, 25.6), .22, .16, steel, 6, 5);
+      }
+      const cols = ['#7a3b8f', '#ff4a2b', '#1557c0', '#111820', '#1c8a72', '#ffc82e'].map(hex); for (let i = 0; i < 60; i++) { const a = i / 60 * TAU, c = (i + .97) / 60 * TAU, k = cols[(i / 3 | 0) % 6]; b.quad(p(a, 76, 0), p(c, 76, 0), p(c, 76.2, 1.05), p(a, 76.2, 1.05), k, .32); if (i % 3 === 1) { b.quad(p(a + .02, 75.9, .35), p(c - .02, 75.9, .35), p(c - .02, 76, .5), p(a + .02, 76, .5), [1, 1, 1], .5); b.quad(p(a + .035, 75.9, .62), p(c - .035, 75.9, .62), p(c - .035, 76, .72), p(a + .035, 76, .72), [1, 1, 1], .5); } }
+      for (const s of [0, Math.PI]) for (let i = 0; i < 7; i++) { const a = s + (i - 3.5) * .03, c = a + .029; b.quad(p(a, 77.6, 1), p(c, 77.6, 1), p(c, 77.6, 8), p(a, 77.6, 8), hex('#10141c')); }
+      for (let i = 0; i < 6; i++) { const a = (i + .5) / 6 * TAU, o = p(a, 116, 0), t = p(a, 114, 45); b.limb([o[0], -2, o[2]], t, .9, .5, steel, 8, 5); for (let x = -3; x <= 3; x++) for (let y = 0; y < 4; y++) { const e = a + x * .014, v = p(e, 113.4, 44 + y * 1.6); b.box(v[0], v[1], v[2], 1.25, 1.25, .5, [1.6, 1.6, 1.5], 1); } }
+      const s = Math.PI * .75, f = p(s, 93, 0); b.at(Mat.chain(Mat.T(f[0], 26, f[2]), Mat.RY(s + Math.PI))); b.box(0, 0, -.6, 25, 11.5, .8, hex('#0b0d12')); b.box(0, 11.5, -.5, 26, .6, 1.2, steel, 5); b.box(-9, -8, -1, .8, 8, .8, steel, 5); b.box(9, -8, -1, .8, 8, .8, steel, 5); b.at(null); this.board = Mat.chain(Mat.T(f[0], 26, f[2]), Mat.RY(s + Math.PI));
+    });
+    // three groups of people, so they do not all jump at once. The tint is the home side's colour
+    this.m.crowd = [0, 1, 2].map(g => m(b => {
+      const rnd = makeRng(41 + g), cloth = ['#f3efe6', '#e23b2e', '#2f6fdd', '#f2b01e', '#22252e', '#1c8a72', '#d86aa0', '#8fa3ad'].map(hex), skin = CK_SKIN.map(hex);
+      for (const [r, y, n, dr, dy] of tiers) for (let j = 0; j < n; j++) { const R = r + j * dr + .55, Y = y + j * dy, C = Math.floor(TAU * R / .74); for (let i = g; i < C; i += 3) { const a = (i + rnd() * .3) / C * TAU; if (rnd() < .24 || (i / C * N | 0) % 9 === 0 || (j < 9 && r < 90 && Math.abs(Math.sin(a)) < .11)) continue; const w = .2 / R, h = .62 + rnd() * .14, c = rnd() < .42 ? TINT : rnd() < .2 ? TINT2 : cloth[rnd() * 8 | 0], s = skin[rnd() * 5 | 0]; b.quad(p(a - w, R, Y), p(a + w, R, Y), p(a + w * .85, R + .04, Y + h), p(a - w * .85, R + .04, Y + h), c); b.quad(p(a - w * .5, R + .03, Y + h), p(a + w * .5, R + .03, Y + h), p(a + w * .5, R + .03, Y + h + .24), p(a - w * .5, R + .03, Y + h + .24), s); } }
+    }));
+    this.seats = Array.from({ length: 260 }, (_, i) => { const t = tiers[i % 2], j = (hash2(i, 5) * t[2]) | 0, a = hash2(i, 9) * TAU; return p(a, t[0] + j * t[3] + .5, t[1] + j * t[4] + 1.2); }); this.lamps = Array.from({ length: 6 }, (_, i) => p((i + .5) / 6 * TAU, 112.8, 47));
+  },
+};
+
+</script>
+<script>
+// Cricket: the match itself. Ball flight, shots, fielding, running, the rules of T20, computer players and replays.
+// The batter stands at z = +8.75 and the bowler runs in from -z. Metres and seconds. The world always looks the same way; only the players change ends.
+'use strict';
+
+const CK_ZB = 8.75, CK_ZC = 8.2, CK_ZS = 10.06, CK_SWING = .16, CK_RUN = 2.75; // batter, where the ball is met, stumps, swing before contact, time for one run
+const CK_KEY = 'dusk-riders-cricket', gauss = () => { let s = 0; for (let i = 0; i < 6; i++) s += Math.random(); return (s - 3) / .707; }, pickOf = a => a[Math.random() * a.length | 0];
+
+const Cricket = {
+  on: false, M: null, phase: '', ents: [], T: 0, t: 0, speedy: 1,
+
+  /* ---------- the score book ---------- */
+  side(team, second) { return { bat: team, runs: 0, balls: 0, wkts: 0, extras: 0, fours: 0, sixes: 0, b: Array.from({ length: 11 }, () => ({ r: 0, b: 0, f: 0, s: 0, how: '' })), w: Array.from({ length: 11 }, () => ({ b: 0, r: 0, w: 0, d: 0 })), str: 0, non: 1, next: 2, bowler: -1, last: -1, over: [], overs: [], fow: [], free: false, target: second || 0, run: 0, field: 1 }; },
+  fresh(cfg) { return { cfg, inn: [], cur: 0, batFirst: -1, sup: 0, won: -1, best: null }; },
+  get I() { return this.M.inn[this.M.cur]; }, get batT() { return CK_TEAMS[this.I.bat]; }, get bowlT() { const c = this.M.cfg; return CK_TEAMS[this.I.bat === c.me ? c.opp : c.me]; },
+  get userBats() { return this.I.bat === this.M.cfg.me; }, get L() { return CK_LEVELS[this.M.cfg.level]; }, get overs() { return this.M.sup ? 1 : this.M.cfg.overs; }, get maxW() { return this.M.sup ? 2 : 10; },
+  get ppBalls() { return this.M.sup ? 6 : Math.round(this.overs * 6 * .3); }, get quota() { return this.M.sup ? 1 : Math.ceil(this.overs / 5); },
+  left: () => Cricket.overs * 6 - Cricket.I.balls, need() { return this.I.target ? this.I.target - this.I.runs : 0; },
+  side1: i => CK_LEFT(Cricket.I.bat, i) ? -1 : 1, kindOf: i => CK_BOWL[i][0],
+  canBowl(i) { const I = this.I; return !!CK_BOWL[i] && i !== I.last && I.w[i].b < this.quota * 6; },
+  autoBowler() { // leave enough good bowlers for the end
+    const I = this.I, over = I.balls / 6, ok = Object.keys(CK_BOWL).map(Number).filter(i => this.canBowl(i)), pace = over < this.overs * .3 || over >= this.overs * .75; if (!ok.length) return 10;
+    const v = i => CK_BOWL[i][1] + (CK_BOWL[i][0] === (pace ? 'pace' : 'spin') ? .25 : 0) - I.w[i].b / 6 * .05 - (I.w[i].b ? clamp(I.w[i].r / I.w[i].b - 1.4, 0, 1) * .15 : 0) + Math.random() * .08; return ok.sort((a, b) => v(b) - v(a))[0];
+  },
+  save() { try { if (this.M && this.M.won < 0 && this.M.inn.length) localStorage.setItem(CK_KEY, JSON.stringify(this.M)); } catch (e) { /* storage blocked */ } },
+  drop() { try { localStorage.removeItem(CK_KEY); } catch (e) { /* storage blocked */ } },
+  stored() { // a match that was left unfinished
+    try { const m = JSON.parse(localStorage.getItem(CK_KEY) || 'null'), c = m && m.cfg, n = (v, k) => Number.isInteger(v) && v >= 0 && v < k; if (!c || !n(c.me, CK_TEAMS.length) || !n(c.opp, CK_TEAMS.length) || !n(c.level, 3) || !CK_OVERS.includes(c.overs) || !Array.isArray(m.inn) || !m.inn[m.cur] || m.won >= 0) return null; const I = m.inn[m.cur]; return n(I.bat, CK_TEAMS.length) && I.b.length === 11 && I.w.length === 11 && Number.isFinite(I.runs) ? m : null; } catch (e) { return null; }
+  },
+
+  /* ---------- starting ---------- */
+  begin(cfg) {
+    CkArt.build(); G.cricket = true; G.bus = G.train = false; G.players = []; G.rivals = []; G.net = null; G.state = 'race'; G.cfg = cfg; G.endless = false; this.on = true; this.T = 0; this.parts = []; this.cam = null; this.hold = false; this.quick = 0; this.snap = null; this.fade = 0; this.mood = .3; this.hatB = [-1, 0]; this.res = this.then = this.plan = this.D = null; this.fire = this.shake = 0; this.near = this.replayNext = false;
+    const old = cfg.resume && this.stored(); if (old) { this.M = old; CkUI.last = { mode: 'cricket', ...old.cfg }; UI.last = CkUI.last; this.lineup(); this.after(() => this.nextBall(), .1); return; }
+    this.drop(); this.M = this.fresh({ me: cfg.me, opp: cfg.opp, overs: cfg.overs, level: cfg.level, night: !!cfg.night }); this.M.inn = [this.side(cfg.me)]; this.lineup(); this.phase = 'toss'; this.t = 0; CkUI.toss();
+  },
+  after(f, wait) { this.then = f; this.phase = 'wait'; this.t = 0; this.wait = wait; },
+  start(first) { this.M.batFirst = first; this.M.inn = [this.side(first)]; this.M.cur = 0; this.lineup(); this.save(); CkUI.say(`${this.batT.name} will bat first.`, 1); this.after(() => this.nextOver(), 1.6); },
+
+  /* ---------- people on the field ---------- */
+  man(role, team, idx, x, z, o = {}) {
+    const k = CK_TEAMS[team] || {}, tone = CK_TONES[team] ? CK_TONES[team][hash2(team * 3 + 1, idx + 5) * 3 | 0] : 1, ump = role === 'ump'; return { role, idx, x, z, y: 0, yaw: 0, anim: 'idle', t: Math.random() * 6, ph: 0, pace: 1, k: idx * 1.7 + x, side: 1, skin: hex(CK_SKIN[tone]), kit: ump ? { c1: hex('#f0ede4'), c2: hex('#1c1d24'), acc: hex('#1c1d24') } : { c1: hex(k.c1), c2: hex(k.c2), acc: hex(k.acc) }, gear: ump ? 'hat' : 'cap', ...o };
+  },
+  lineup() { // everyone in place for the next ball
+    const I = this.I, c = this.M.cfg, bt = I.bat, ft = bt === c.me ? c.opp : c.me, bw = I.bowler < 0 ? 10 : I.bowler, hs = this.side1(I.str), spin = this.kindOf(bw) === 'spin', B = { gear: 'helmet', pads: true, gloves: true };
+    const E = [this.man('str', bt, I.str, -.32 * hs, CK_ZB, { ...B, side: hs, anim: 'stance' }), this.man('non', bt, I.non, 1.15, -9.1, { ...B, side: this.side1(I.non), yaw: Math.PI, anim: 'lean' }), this.man('bowl', ft, bw, .55, -10 - (spin ? 5.5 : 15), { yaw: Math.PI, spin })];
+    E.push(this.man('keep', ft, 4, .18 * hs, CK_ZS + (spin ? 1.5 : 10), { pads: true, gloves: true, gear: spin ? 'helmet' : 'cap', anim: 'idle' }));
+    const F = CK_FIELDS[I.field][I.balls < this.ppBalls ? 'pp' : 'rest'], who = [0, 1, 2, 3, 5, 6, 7, 8, 9, 10].filter(i => i !== bw); F.forEach(([a, r], n) => { const q = a * Math.PI / 180 * hs; let x = Math.sin(q) * r, z = CK_ZB - Math.cos(q) * r; const l = Math.hypot(x, z), m = CK_R - 2.5; if (l > m) { x *= m / l; z *= m / l; } E.push(this.man('field', ft, who[n], x, z, { hx: x, hz: z, yaw: Math.atan2(x, z - CK_ZB) })); });
+    E.push(this.man('ump', -1, 1, -.95, -12.6, { yaw: Math.PI, anim: 'ump' }), this.man('ump', -1, 2, -17 * hs, CK_ZB, { yaw: hs * -Math.PI / 2, anim: 'ump' }));
+    this.ents = E; [this.S, this.N, this.W, this.K] = E; this.fielders = E.slice(2, 13); this.stump = [null, null]; this.ball = { x: this.W.x, y: 1, z: this.W.z, on: false }; this.runs = null; this.plan = null; this.dir = null; this.trail = [];
+  },
+
+  /* ---------- between balls ---------- */
+  nextOver() { const I = this.I; I.over = []; I.run = 0; if (this.userBats || this.M.sup) { I.bowler = this.autoBowler(); if (this.userBats) { const need = this.need(), rr = I.target ? need / Math.max(1, this.left()) : I.runs / Math.max(1, I.balls); I.field = I.wkts >= 5 || I.balls < this.ppBalls && I.wkts > 1 ? 0 : rr > 1.6 || I.balls > this.overs * 4.6 ? 2 : 1; } this.nextBall(); } else { I.bowler = -1; this.lineup(); this.phase = 'pick'; this.t = 0; CkUI.pickBowler(this.autoBowler()); } },
+  choose(i) { if (!this.canBowl(i)) return; this.I.bowler = i; CkUI.panel(''); this.nextBall(); },
+  nextBall() {
+    this.save(); this.lineup(); this.rec = []; this.shotIn = null; this.res = null; this.D = null; this.meter = null; this.t = 0; this.fade = .35; this.snap = null; this.ringT = 0; this.catchPress = null; const I = this.I; I.pair = I.pair || 0; CkUI.score();
+    if (this.quick > 0) { this.simOver(); return; }
+    if (this.userBats) { this.D = this.aiBall(); this.phase = 'ready'; this.wait = this.speedy ? 1.0 : 1.5; } else { this.phase = 'aim'; const k = this.kindOf(I.bowler); this.pickB = this.pickB && this.pickB.k === k ? this.pickB : { k, i: 0 }; this.aim = { x: .22 * this.side1(I.str), L: k === 'spin' ? 4.6 : 6.4 }; } CkUI.mode();
+  },
+
+  /* ---------- bowling ---------- */
+  type(k, i) { return CK_BALLS[k][i]; },
+  aiBall() { // what the computer bowls to you
+    const I = this.I, k = this.kindOf(I.bowler), T = CK_BALLS[k], sk = CK_BOWL[I.bowler][1], lv = this.M.cfg.level, death = I.balls > this.overs * 6 * .78, i = Math.random() < .45 - lv * .1 ? 0 : 1 + (Math.random() * (T.length - 1) | 0), hs = this.side1(I.str), r = Math.random();
+    let L = k === 'spin' ? 3.6 + Math.random() * 2.6 : r < (death ? .42 : .12) ? .9 + Math.random() * 1.4 : r > .82 ? 8.6 + Math.random() * 1.6 : 4.6 + Math.random() * 3.2, x = hs * (.03 + Math.random() * .36); if (Math.random() < .12) x = -hs * (.1 + Math.random() * .2);
+    const s = this.L.aim * (1.35 - sk * .6); L += gauss() * s * 1.5; x += gauss() * s * .55; return this.ballOf(k, i, x, clamp(L, .4, 11), Math.random() < .006 + s * .008);
+  },
+  ballOf(k, i, tx, L, nb = false) {
+    const T = CK_BALLS[k][i], I = this.I, hs = this.side1(I.str), leg = k === 'spin' && CK_LEG(this.bowlT.i, I.bowler), sk = CK_BOWL[I.bowler][1], kmh = (k === 'pace' ? 118 + sk * 28 : 78 + sk * 12) * T.v + gauss() * 1.5, user = this.userBats, v = kmh / 3.6 * .6 * (k === 'spin' ? 1.08 : 1) * (user ? this.L.pace : .95), turnSide = k === 'spin' ? (leg ? 1 : -1) : hs;
+    const x0 = .42, y0 = 2.14, z0 = -9.05, zp = CK_ZS - L, t1 = (zp - z0) / v, y1 = .045, vy = (y1 - y0 + 4.9 * t1 * t1) / t1, sw = T.swing * hs, vx1 = ((tx - x0) + sw) / t1, end = vy - 9.8 * t1, e = lerp(.5, k === 'spin' ? .74 : .86, smooth(3, 9.5, L)) * T.up * (k === 'spin' ? 1.05 : 1), v2 = v * (k === 'spin' ? .86 : .89), turn = T.turn * v * turnSide * (.75 + sk * .4);
+    const D = { k, i, name: T.name, kmh, v, L, tx, nb, spin: k === 'spin', t1, at(t) { if (t < t1) { const s = t / t1; return [x0 + (tx - x0) * s + sw * (s * s - s), y0 + vy * t - 4.9 * t * t, z0 + v * t]; } const u = t - t1; return [tx + (vx1 * .8 + turn) * u, Math.max(.045, y1 - end * e * u - 4.9 * u * u), zp + v2 * u]; } };
+    const reach = z => { const a = (z - z0) / v; return a < t1 ? a : t1 + (z - zp) / v2; }; D.tc = reach(CK_ZC); D.ts = reach(CK_ZS); D.c = D.at(D.tc); D.s = D.at(D.ts); D.off = D.c[0] * hs; D.hits = Math.abs(D.s[0]) < .16 && D.s[1] < .76; D.wide = !D.nb && (D.off > 1.0 || D.off < -.62 || D.c[1] > 2.15);
+    D.good = clamp(.25 + (D.hits || (D.off > -.05 && D.off < .5) ? .3 : 0) + (k === 'spin' ? smooth(2, 3.6, L) * smooth(7, 5, L) * .3 : Math.max(smooth(4, 6, L) * smooth(8.4, 7, L), smooth(2.4, 1, L)) * .4) + Math.abs(T.turn) * 1.6 + Math.abs(T.swing) * .16 + (T.v < .8 ? .16 : 0), 0, 1); return D;
+  },
+  release() { // your ball leaves the hand: how close the bar was to the green mark decides the aim
+    const m = this.meter, sk = CK_BOWL[this.I.bowler][1], at = m.hit === null ? .5 : m.hit, nb = at > .975 && Math.random() < .55, acc = m.hit === null ? .25 : clamp(1 - Math.abs(at - .86) / .3, 0, 1), s = (.05 + (1 - acc) * .55) * (1.4 - sk * .5) * (this.M.cfg.level === 0 ? .8 : 1);
+    CkUI.pop(m.hit === null ? 'Loose' : nb ? 'Overstepped' : acc > .85 ? 'Perfect release' : acc > .55 ? 'Good release' : 'Off target'); return this.ballOf(this.pickB.k, this.pickB.i, this.aim.x + gauss() * s * .42, clamp(this.aim.L + gauss() * s * 1.7, .3, 11), nb);
+  },
+  bowlNow() { if (this.phase !== 'aim') return; this.meter = { hit: null }; this.phase = 'run'; this.t = 0; CkUI.mode(); Sound.play('click'); },
+  runTime() { return this.W.spin ? 1.5 : 2.15; },
+
+  /* ---------- the shot ---------- */
+  bestShot(D, rnd = 0) { return CK_SHOTS.filter(s => !s.air && (!s.slow || D.spin)).map(s => [this.suit(s, D) + Math.random() * rnd, s]).sort((a, b) => b[0] - a[0])[0][1]; },
+  suit(s, D) { const f = (v, [a, b], w) => v < a ? Math.exp(-(((a - v) / w) ** 2)) : v > b ? Math.exp(-(((v - b) / w) ** 2)) : 1; return .5 * f(D.L, s.len, 2.1) + .3 * f(D.off, s.line, .35) + .2 * f(D.c[1], s.h, .3); },
+  shotFor(la, D, loft) { return CK_SHOTS.find(s => la > s.from && la <= s.to && (!s.slow || (D.spin && D.L < 6.4)) && (s.id !== 'pull' || !D.spin || D.L >= 6.4) && (!s.air || loft)) || CK_SHOTS.find(s => la > s.from && la <= s.to && !s.air); },
+  // dir: null or an angle from straight, + to the right of the screen. kind: 'hit', 'loft' or 'block'
+  swing(kind, dir, forced) {
+    if (this.phase !== 'flight' || this.shotIn) return; const D = this.D, hs = this.S.side, la = dir === null ? null : ((dir * hs + 540) % 360) - 180, loft = kind === 'loft', s = kind === 'block' ? { id: 'block', name: 'Block', az: 0, kind: 'block', foot: 'F', len: [0, 12], line: [-.5, .6], h: [0, 1.3] } : la === null ? this.bestShot(D) : this.shotFor(la, D, loft);
+    const c = this.meet(s.kind); this.shotIn = { s, la: la === null ? s.az : la * .72 + s.az * .28, loft, kind, err: forced === undefined ? this.t + CK_SWING - D.tc : forced, at: this.t }; Object.assign(this.S, { anim: 'shot', t: forced === undefined ? -CK_SWING : this.t - D.tc, shot: { kind: s.kind, foot: s.foot, loft, c } });
+  },
+  meet(kind) { // where the bat meets the ball, after a step towards it
+    const D = this.D, hs = this.S.side, x = (D.c[0] - this.S.x) * hs, want = { drive: .32, cover: .42, cut: .9, late: .72, flick: .2, pull: .62, sweep: .55, glance: .12, scoop: .2, block: .28 }[kind], go = clamp(x - want, -.5, .62); this.S.goX = this.S.x + go * hs; return [x - go, clamp(D.c[1], .12, 1.7), CK_ZC - CK_ZB];
+  },
+  aiSwing() { // the computer bats
+    const D = this.D, I = this.I, i = I.str, sk = CK_BAT[i], left = this.left(), need = I.target ? this.need() / Math.max(1, left) : 0, frac = I.balls / (this.overs * 6), res = (this.maxW - I.wkts) / Math.max(1, left / 6), pp = I.balls < this.ppBalls;
+    const par = [1.15, 1.3, 1.45][this.M.cfg.level], want = I.target ? need : par * (.86 + frac * .5), agg = clamp(.1 + (want - .9) * .3 + clamp(res - 1.3, -1, 1.5) * .1 + (pp ? .08 : 0) + (frac > .75 ? .16 : 0) + (sk - .6) * .14 - D.good * .1, .04, .82), r = Math.random();
+    if (D.wide && Math.random() < .8 || !D.hits && D.off > .55 && D.L > 5 && agg < .3 && Math.random() < .5) return null; const s = this.bestShot(D, .35), loft = r < agg * .8, block = !loft && !I.free && Math.random() < (.32 - agg * .5) * (D.good + .4), set = Math.min(1, I.b[i].b / 25), sig = this.L.ai * (1.42 - sk * .62) * (.72 + D.good * .75) * (1 - set * .14) * (loft ? .88 : 1) * (block ? .6 : 1) * (D.k === 'pace' && CK_BALLS.pace[D.i].id === 'slow' ? 1.2 : 1);
+    const beat = D.hits && Math.random() < (.045 + .09 * D.good) * (1.35 - sk) * (block ? .6 : 1); // a good straight ball simply beats the bat
+    return { s, la: s.az + gauss() * 16, loft, kind: block ? 'block' : loft ? 'loft' : 'hit', err: beat ? .21 * Math.sign(gauss()) : gauss() * sig };
+  },
+  hit() { // the ball reaches the bat
+    const D = this.D, q = this.shotIn, I = this.I, hs = this.S.side, user = this.userBats, sk = CK_BAT[I.str], set = Math.min(1, I.b[I.str].b / 24), win = .17 * (user ? this.L.win * (.86 + sk * .2 + set * .12) : .93), p = [D.c[0], Math.max(.08, D.c[1]), CK_ZC]; if (!q) return false;
+    const e = q.err / win, far = Math.abs(D.off - .1) > 1.25 || D.c[1] > 2.2, su = q.s.air ? this.suit(q.s, D) * .95 : this.suit(q.s, D); let Q = clamp(1 - Math.abs(e) ** 1.5, 0, 1) * (.5 + .5 * su); if (user) CkUI.timing(e, Math.abs(e) > 1 || far); q.Q = Q;
+    if (Math.abs(e) > 1 || far) return false; let la = q.la, v, el; const r = Math.random();
+    if (q.kind === 'block') { la = gauss() * 30; v = 4 + Math.random() * 5; el = -4; if (Math.abs(e) > .8) { la = 170 * Math.sign(gauss()); v = 14; el = 10; } }
+    else if (Q < .24 && r < .5) { const top = D.c[1] > 1 || q.s.kind === 'pull' || q.s.kind === 'sweep'; q.edge = true; if (top && r < .3) { la = -120 - Math.random() * 110; v = 13 + Math.random() * 8; el = 42 + Math.random() * 22; } else { la = 180 + (e > 0 ? -1 : 1) * (4 + Math.abs(gauss()) * 13); v = 15 + Math.random() * 9; el = 2 + Math.random() * 15; } }
+    else {
+      la += e * 34 + gauss() * 5 * (1.25 - Q); const pow = (.86 + sk * .19) * (user ? 1.02 : 1); if (q.loft) { el = q.s.air ? 44 + gauss() * 4 : 24 + (1 - Q) * 26 + Math.random() * 13; v = (13.6 + 18.6 * Q) * pow; if (q.s.air) v *= .9; } else { v = (10 + 26 * Q) * pow; el = -3 + (Q < .5 ? (0.5 - Q) * 60 * Math.random() : Math.random() * 6); }
+      if (/late|glance/.test(q.s.kind)) { v = Math.min(v, 20 + 6 * Q); if (!q.loft) el = Math.min(el, 3); }
+    }
+    const a = la * hs * Math.PI / 180, E = el * Math.PI / 180; this.vel = [Math.sin(a) * Math.cos(E) * v, Math.sin(E) * v, -Math.cos(a) * Math.cos(E) * v]; if (this.vel[1] < 0 && p[1] < .3) this.vel[1] *= -.4; q.v = v; q.el = el; CkUI.crack(Q, q.kind === 'block', q.edge); if (Q > .8 && q.kind !== 'block') this.shake = .18; this.launch(p, this.vel); return true;
+  },
+
+  /* ---------- where the ball goes, and who gets there ---------- */
+  path(p, v) {
+    p = [...p]; v = [...v]; const P = [[...p]], h = 1 / 60; let hop = -1, roll = false, rope = -1;
+    for (let i = 1; i < 660; i++) {
+      const s = Math.hypot(...v); if (roll) { const k = Math.max(0, 1 - (1.45 + s * .115) * h / Math.max(s, .01)); v[0] *= k; v[2] *= k; } else { const k = 1 - .0052 * s * h; v = [v[0] * k, v[1] * k - 9.8 * h, v[2] * k]; }
+      p[0] += v[0] * h; p[1] += v[1] * h; p[2] += v[2] * h; if (!roll && p[1] < .045 && v[1] < 0) { p[1] = .045; if (hop < 0) hop = i; if (v[1] > -1.1) { v[1] = 0; roll = true; } else v[1] *= -.44; v[0] *= .84; v[2] *= .84; } P.push([p[0], p[1], p[2]]); if (Math.hypot(p[0], p[2]) > CK_R && rope < 0) { rope = i; if (hop < 0) { for (let j = 0; j < 90 && p[1] > .3; j++) { v[1] -= 9.8 * h; p[0] += v[0] * h; p[1] += v[1] * h; p[2] += v[2] * h; const R = Math.hypot(p[0], p[2]); if (R > 80 && p[1] < 1.7 + (R - 80) * .7) break; P.push([p[0], p[1], p[2]]); } } else for (let j = 0; j < 20; j++) { p[0] += v[0] * h; p[2] += v[2] * h; P.push([p[0], .05, p[2]]); } break; } if (roll && Math.hypot(v[0], v[2]) < .25) break;
+    } return { P, hop: hop < 0 ? 9999 : hop, rope };
+  },
+  launch(p, v, skip = null, stun = 0) {
+    const R = this.path(p, v), S = this.fielders, last = R.rope >= 0 ? R.rope : R.P.length - 1; let best = null, back = null; this.plan = { ...R, t: 0, i0: this.t, best: null, state: 'loose' }; this.phase = 'live';
+    for (const f of S) {
+      const react = (f.role === 'keep' ? .12 : f.role === 'bowl' ? .42 : .34) + (f === skip ? stun : 0), sp = 6.2; let got = null;
+      for (let i = 4; i <= last; i += 2) { const q = R.P[i], air = i < R.hop; if (q[1] > (air ? 2.35 : 1.6)) continue; const d = Math.hypot(q[0] - f.x, q[2] - f.z), t = i / 60, rad = .75, gap = t - react - Math.max(0, d - rad) / sp; if (gap >= 0 || (d < 2.1 && t > .22 && gap > -.32 && q[1] < 1.4)) { got = { f, i, d, air, gap, dive: gap < 0 || d > rad + (t - react) * sp - .25 && d > 2.4, q }; break; } }
+      if (!got) { const q = R.P[last]; got = { f, i: last + 60 + Math.hypot(q[0] - f.x, q[2] - f.z) * 9, q, miss: true }; } if (!best || got.i < best.i) { back = best; best = got; } else if (!back || got.i < back.i) back = got;
+    }
+    if (best.miss) best = R.rope >= 0 ? { ...best, i: 99999 } : { ...best, i: last + Math.max(0, best.i - last - 60) * .75 | 0, q: R.P[last], miss: false, air: false, gap: 1, end: true };
+    this.plan.best = best; this.plan.back = back; for (const f of S) if (f !== best.f && f !== (back && back.f)) { f.to = null; } best.f.to = best.miss ? R.P[last] : best.q; if (back) back.f.to = [lerp(back.f.x, best.f.to[0], .6), 0, lerp(back.f.z, best.f.to[2], .6)];
+    if (best.air) { const fast = Math.hypot(...v) > 23 && best.i < 50, ease = best.f.role === 'keep' ? .93 : best.dive ? .5 : best.gap < .25 ? .74 : best.i > 100 ? .93 : .84; best.p = clamp((ease - (fast ? .16 : 0)) * (this.userBats ? this.L.ctch : .93), .08, .97); best.at = this.T + best.i / 60; }
+    if (!this.runs) this.runs = { n: 0, go: false, p: 0, back: false, want: 0, safe: 0 };
+    // when the ball could be back at the stumps
+    const land = best.i / 60, home = best.miss ? 99 : land + (best.dive ? 1 : .5) + Math.min(Math.hypot(best.q[0], best.q[2] - CK_ZS), Math.hypot(best.q[0], best.q[2] + CK_ZS)) / 27; this.plan.home = this.T + home;
+  },
+  runNow() { const r = this.runs, B = this.plan; if (this.phase !== 'live' || !r || this.res || B.state === 'dead') return; if (r.go && r.p < .4 && r.back) { r.back = false; return; } if (!r.go) { r.go = true; r.p = 0; r.back = false; } else r.want = 1; },
+  turnBack() { const r = this.runs; if (r) { r.want = 0; if (r.go && r.p < .45) r.back = true; } },
+  running(dt) {
+    const r = this.runs, B = this.plan; if (!r) return; const auto = !this.userBats || save.ckRun, boundary = B.best.miss && B.rope >= 0;
+    if (!r.go && B.state !== 'dead' && !this.res && auto && !(B.best.air && B.state === 'loose') && this.shotIn && this.shotIn.kind !== 'none') { const margin = this.userBats ? .34 : .22 + (this.M.cfg.level === 2 ? -.06 : 0); if (r.n < 3 && (boundary ? r.n < 1 : this.T + CK_RUN + margin + r.n * .12 < B.home)) { r.go = true; r.p = 0; } }
+    if (B.best.air && B.state === 'loose' && r.go && r.p < .3 && auto) r.back = true;
+    if (r.go) { r.p += (r.back ? -1 : 1) * dt / (CK_RUN - (r.n ? .15 : 0)); if (r.p >= 1) { r.n++; r.p = 0; r.go = false; if (r.want) { r.want = 0; r.go = true; } } else if (r.p <= 0) { r.go = false; r.back = false; r.p = 0; } }
+    const a = CK_ZB - .55, flip = r.n % 2, z = lerp(a, -a, r.go ? smooth(0, 1, r.p) * .4 + r.p * .6 : 0) * (flip ? -1 : 1), hs = this.S.side; const move = (e, zz, x, dirZ) => { if (r.go) { const v = Math.abs(zz - e.z) / Math.max(dt, .001); e.anim = 'batrun'; e.pace = clamp(v / 6, .3, 1); e.ph += Math.abs(zz - e.z) * 1.9; e.yaw = dirZ < 0 ? 0 : Math.PI; e.x = damp(e.x, x, 6, dt); e.z = zz; } else if (e.anim === 'batrun') { e.anim = 'lean'; e.t = 0; e.z = zz; e.yaw = zz > 0 ? 0 : Math.PI; } };
+    if (r.go || r.n) { const d = (flip ? 1 : -1) * (r.back ? -1 : 1); if (r.go && this.S.anim === 'shot' && this.S.t < .3) return; move(this.S, z, 1.05 * hs, d); move(this.N, -z, -1.2 * hs, -d); }
+  },
+  fieldStep(dt) { // chasing, picking up, throwing
+    const B = this.plan, b = B.best, i = (this.T - B.T0) * 60;
+    for (const f of this.fielders) { if (['dive', 'pick', 'throw', 'take', 'joy', 'sad'].includes(f.anim) && !(f.anim !== 'joy' && f.t > .9)) continue; if (!f.to) { if (f.role === 'field' || f.role === 'keep') { f.yaw = Math.atan2(f.x - this.ball.x, f.z - this.ball.z); if (f.anim !== 'ready' && f.anim !== 'crouch') { f.anim = 'ready'; f.t = 0; } } continue; }
+      const dx = f.to[0] - f.x, dz = f.to[2] - f.z, d = Math.hypot(dx, dz), mine = f === b.f && !b.miss, left = mine ? Math.max(.05, (b.i - i) / 60 - .06) : 9, v = mine ? Math.min(7.6, Math.max(2.2, d / left)) : 5.8; if (this.T - B.T0 < .22) continue;
+      if (d > (mine && b.dive ? 1.35 : .32)) { const s = Math.min(d, v * dt); f.x += dx / d * s; f.z += dz / d * s; f.yaw = Math.atan2(-dx, -dz); f.anim = 'run'; f.pace = clamp(v / 6.5, .35, 1); f.ph += s * 2.05; } else if (f.anim === 'run') { f.anim = 'ready'; f.t = .5; f.yaw = Math.atan2(f.x - this.ball.x, f.z - this.ball.z); }
+    }
+    if (B.state === 'loose') {
+      const k = Math.min(i, B.P.length - 1), a = Math.floor(k), p = B.P[a], q = B.P[Math.min(a + 1, B.P.length - 1)], u = k - a; Object.assign(this.ball, { x: lerp(p[0], q[0], u), y: lerp(p[1], q[1], u), z: lerp(p[2], q[2], u) }); if (a >= B.hop && !B.hopped) { B.hopped = true; this.dust(B.P[B.hop]); }
+      if (!b.miss && i > b.i - (b.dive ? 19 : 21) && !b.set && b.f.anim !== 'dive') { b.set = true; b.f.yaw = Math.atan2(b.f.x - b.q[0], b.f.z - b.q[2]); b.f.anim = b.dive ? 'dive' : b.air || b.q[1] > .6 ? 'take' : 'pick'; b.f.t = b.dive ? -.32 : b.f.anim === 'pick' ? -.2 : -.35; b.f.h = b.q[1]; b.f.to = null; }
+      if (B.rope >= 0 && i >= B.rope && !this.res) { const six = B.hop >= B.rope; this.finish({ runs: six ? 6 : 4, six, four: !six }); B.after = true; }
+      if (!b.miss && i >= b.i && !this.res) this.gather();
+    } else if (B.state === 'hand') { const h = b.f.hand; if (h) Object.assign(this.ball, { x: h[0], y: h[1], z: h[2] }); if (this.T > B.free && !this.res) this.sendIn(); }
+    else if (B.state === 'air') { const u = clamp((this.T - B.t0) / B.tt, 0, 1), A = B.from, Z = B.dest; Object.assign(this.ball, { x: lerp(A[0], Z[0], u), y: lerp(A[1], Z[1], u) + Math.sin(u * Math.PI) * Math.min(5, B.tt * B.tt * 1.3), z: lerp(A[2], Z[2], u) }); if (u >= 1) this.arrive(); }
+  },
+  gather() {
+    const B = this.plan, b = B.best, q = this.shotIn; if (b.air) { let p = b.p; if (!this.userBats && this.catchPress !== null) { const d = Math.abs(this.catchPress - b.at + .08); p = clamp(p + (d < .16 ? .14 : d < .3 ? .04 : -.12), .1, .985); } if (Math.random() < p) { this.finish({ runs: 0, out: q && q.edge && b.f.role === 'keep' ? 'behind' : 'caught', by: b.f.idx, dive: b.dive }); B.state = 'hand'; B.free = 1e9; return; } CkUI.say(pickOf(CK_SAY.drop), 2); CkUI.crowd('ooh'); CkUI.pop('Dropped'); const s = this.vel.map(v => v * .16); this.vel = [s[0] + gauss() * 1.5, 1.5, s[2] + gauss() * 1.5]; const f = b.f; this.launch([this.ball.x, Math.max(.3, this.ball.y), this.ball.z], this.vel, f, .9); this.plan.T0 = this.T; return; }
+    B.state = 'hand'; const edge = Math.hypot(b.q[0], b.q[2]) > CK_R - 6; if (b.dive && edge) { CkUI.say(pickOf(CK_SAY.save), 1); CkUI.crowd('clap'); } if (Math.hypot(...this.vel) > 18) Sound.burst(.07, 900, 300, .35, 1.2); B.free = this.T + (b.dive ? 1 : .42);
+    if (b.f.role === 'keep' && !this.runs.go) { this.settle(); }
+  },
+  sendIn() { // throw to the end where a runner is in more trouble
+    const B = this.plan, f = B.best.f, r = this.runs, zf = CK_ZS, near = Math.abs(f.z - zf) < Math.abs(f.z + zf) ? 1 : -1; let end = near; if (!r.go && !r.want && Math.hypot(f.x, f.z) < 32) { this.settle(); return; } const d = Math.hypot(f.x, f.z - end * zf); if (d < 2.4 && r.go) { B.dest = [0, .6, end * zf]; B.end = end; this.arrive(); return; }
+    B.end = end; B.state = 'air'; B.from = [f.x, 1.7, f.z]; B.dest = [0, .75, end * (zf + .1)]; B.t0 = this.T + .12; B.tt = Math.max(.18, d / 27); f.anim = 'throw'; f.t = -.12; f.yaw = Math.atan2(f.x, f.z - end * zf); Sound.burst(.12, 700, 1500, .12, 1.4); const c = end > 0 ? this.K : this.W; if (c !== f) c.to = [.35, 0, end * (zf + .75)];
+  },
+  arrive() {
+    const B = this.plan, r = this.runs; B.state = 'dead'; const c = B.end > 0 ? this.K : this.W; if (c !== B.best.f) { c.anim = 'take'; c.t = -.02; c.h = .8; c.to = null; c.yaw = Math.atan2(c.x - this.S.x, c.z); } if (r.go && !this.res) {
+      // both runners are p of the way: one is heading to each end
+      const p = r.back ? 1 - r.p : r.p, sure = Math.random() < (this.userBats ? .9 : .82); if (p < .955 && sure) { this.break(B.end > 0 ? 0 : 1); const strikerGoesTo = (r.n % 2 ? 1 : -1) * (r.back ? -1 : 1); this.finish({ runs: r.n, out: 'runout', by: B.best.f.idx, who: strikerGoesTo === B.end ? 'str' : 'non', close: p > .8 }); return; } if (!sure) { CkUI.pop('Missed the stumps'); CkUI.crowd('ooh'); } if (!r.back) { r.n++; } r.go = false; this.walkIn = true;
+    } this.settle();
+  },
+  settle() { if (!this.res) this.finish({ runs: this.runs ? this.runs.n : 0 }); },
+  break(end, v = 4) { if (this.stump[end]) return; this.stump[end] = { t: 0, r: [0, 1, 2].map(i => ({ a: 0, w: (Math.random() * 3 + v) * (i === 1 || v > 4 ? 1 : .35), s: gauss() * .5, z: v * (i === 1 ? .5 : .18) * Math.random() })), b: [0, 1].map(i => ({ v: [gauss() * 1.2, 2.5 + Math.random() * 2, (end ? -1 : 1) * v * .5], x: i ? .057 : -.057, y: .72, z: 0, w: 9 + Math.random() * 9 })) }; Sound.tone(1250, 700, .09, 'square', .12); Sound.tone(840, 480, .13, 'triangle', .22, .02); Sound.burst(.16, 2600, 900, .35, 2.2); },
+
+  /* ---------- result of the ball ---------- */
+  finish(r) { if (this.res) return; this.res = r; this.drift = ['bowled', 'lbw', 'stumped'].includes(r.out) || this.K.anim !== 'take' ? [gauss() * .8, 1.2, r.out === 'bowled' ? 3 : 1] : null; this.after0 = this.phase; this.apply(r, true); const big = r.out || r.six || r.four; this.phase = 'dead'; this.t = 0; this.wait = r.out ? 3.1 : r.six ? 3.2 : r.four ? 2.6 : r.wide || r.nb ? 1.5 : 1.15; if (r.out) this.react(r); else if (r.six || r.four) { this.mood = 1; if (r.six) this.fire = this.T + 2.6; } if (big && this.rec && save.ckReplay && !(r.four && Math.random() < .55)) this.replayNext = true; CkUI.mode(); },
+  react(r) { this.mood = 1; const c = r.out === 'bowled' || r.out === 'lbw' || r.out === 'stumped' ? this.W : this.fielders.find(f => f.idx === r.by) || this.W; this.hero = c; for (const f of this.fielders) { const d = Math.hypot(f.x - c.x, f.z - c.z); if (f === c || d < 28) { f.to = f === c ? null : [c.x + (f.x - c.x) / Math.max(d, 1) * 1.4, 0, c.z + (f.z - c.z) / Math.max(d, 1) * 1.4]; if (f === c) { f.anim = 'joy'; f.t = 0; } } else { f.anim = 'joy'; f.t = 0; f.to = null; } } const o = r.who === 'non' ? this.N : this.S; this.outMan = o; },
+  apply(r, live) {
+    const I = this.I, s = I.b[I.str], w = I.w[I.bowler], extra = r.wide || r.nb ? 1 : 0, bat = r.wide ? 0 : r.runs, total = bat + extra; I.runs += total; I.extras += extra; w.r += total; I.run += total; I.pair = (I.pair || 0) + total; const was = s.r;
+    if (!r.wide) { s.b++; s.r += bat; if (r.six) { s.s++; I.sixes++; } if (r.four) { s.f++; I.fours++; } } if (!extra) { I.balls++; w.b++; if (!total) w.d++; } let label = r.out ? 'W' : r.wide ? 'wd' : r.nb ? 'nb' + (bat || '') : String(bat); I.over.push(label); I.free = !!r.nb || (I.free && !!r.wide);
+    let gone = -1; if (r.out) { gone = r.who === 'non' ? I.non : I.str; I.wkts++; const f = this.bowlT.names, by = r.by === undefined ? '' : ckLast(f[r.by]), bl = ckLast(f[I.bowler]); I.b[gone].how = { bowled: `b ${bl}`, caught: r.by === I.bowler ? `c and b ${bl}` : `c ${by} b ${bl}`, behind: `c ${by} b ${bl}`, lbw: `lbw b ${bl}`, stumped: `st ${ckLast(f[4])} b ${bl}`, runout: `run out (${by})` }[r.out]; if (r.out !== 'runout') w.w++; I.fow.push([I.runs, I.balls, gone]); I.pair = 0; }
+    r.label = label; r.gone = gone; r.name = this.batT.names[I.str]; r.b = I.bowler; if (live) CkUI.call(r, was, s); if (bat % 2) [I.str, I.non] = [I.non, I.str]; if (gone >= 0) { const n = I.next++; if (I.wkts < this.maxW) { if (I.str === gone) I.str = n; else I.non = n; } }
+    r.over = !extra && I.balls % 6 === 0; if (r.over) { [I.str, I.non] = [I.non, I.str]; I.overs.push(I.run); I.last = I.bowler; } r.end = I.wkts >= this.maxW || I.balls >= this.overs * 6 || (I.target && I.runs >= I.target); if (r.end && !r.over && I.balls % 6) I.overs.push(I.run); if (live) CkUI.score();
+  },
+  moveOn() { // after the ball, and after any replay
+    const r = this.res || {}; this.res = null; if (r.end) { this.endInnings(); return; } if (r.over) { CkUI.overDone(); this.after(() => this.nextOver(), this.speedy ? 1.5 : 2.4); return; } this.nextBall();
+  },
+  endInnings() {
+    const M = this.M, I = this.I, c = M.cfg; if (M.cur % 2 === 0) { M.inn.push(this.side(I.bat === c.me ? c.opp : c.me, I.runs + 1)); M.cur++; this.lineup(); this.phase = 'break'; this.quick = 0; this.save(); CkUI.score(); CkUI.break(); return; }
+    const A = M.inn[M.cur - 1]; if (A.runs === I.runs) { M.sup++; M.inn.push(this.side(I.bat)); M.cur++; this.lineup(); this.phase = 'break'; this.quick = 0; this.save(); CkUI.score(); CkUI.break(true); return; }
+    M.won = I.runs > A.runs ? I.bat : A.bat; this.phase = 'over'; this.quick = 0; this.t = 0; this.mood = 1; this.drop(); this.lineup(); for (const e of this.ents) { const mine = (['str', 'non'].includes(e.role) ? I.bat : I.bat === c.me ? c.opp : c.me) === M.won; if (e.role !== 'ump') { e.anim = mine ? e.pads && e.role !== 'keep' ? 'salute' : 'joy' : 'sad'; e.t = 0; } } this.fire = this.T + 6; CkUI.won(); this.after(() => { G.state = 'done'; Portal.gameplayStop(); CkUI.results(); }, 4.6);
+  },
+  goOn() { CkUI.panel(''); this.nextOver(); },
+
+  /* ---------- skipping ahead ---------- */
+  simBall() {
+    const I = this.I, sk = CK_BAT[I.str], bw = CK_BOWL[I.bowler][1], left = this.left(), want = I.target ? clamp(this.need() / Math.max(1, left), .5, 3) : 1.35 + I.balls / (this.overs * 6) * .6, lv = this.M.cfg.level, tilt = this.userBats ? [.05, 0, -.05][lv] : [-.05, 0, .05][lv], a = clamp(.4 + (want - 1.3) * .35 + (sk - .6) * .4 + tilt, .05, 1), r = Math.random(), pw = clamp(.028 + a * .035 + (bw - .6) * .035 + (.8 - sk) * .05, .02, .15);
+    if (r < .035) return { runs: 0, wide: true }; if (r < .035 + pw) { const q = Math.random(); return I.free ? { runs: 0 } : { runs: 0, out: q < .6 ? 'caught' : q < .82 ? 'bowled' : q < .93 ? 'lbw' : 'runout', by: q < .6 ? pickOf([0, 1, 2, 3, 4, 5, 6]) : q >= .93 ? 3 : undefined, who: 'str' }; }
+    const q = Math.random(), six = .025 + a * .085, four = .06 + a * .13; if (q < six) return { runs: 6, six: true }; if (q < six + four) return { runs: 4, four: true }; if (q < six + four + .075) return { runs: 2 }; if (q < six + four + .42 + a * .06) return { runs: 1 }; return { runs: 0 };
+  },
+  skip() { if (!['aim', 'ready', 'pick', 'run'].includes(this.phase)) return; if (this.phase === 'pick') { this.I.bowler = this.autoBowler(); CkUI.panel(''); } this.quick = 1; if (this.phase !== 'pick') { this.D = null; } this.simOver(); },
+  simOver() { const I = this.I; this.quick = 0; let r, n = 0; if (I.bowler < 0) I.bowler = this.autoBowler(); do { r = this.simBall(); this.apply(r, false); } while (!r.over && !r.end && ++n < 40); this.res = r; CkUI.score(); CkUI.pop(`${I.run} from the over`); this.lineup(); CkUI.mode(); this.moveOn(); },
+
+  /* ---------- time ---------- */
+  key(code) { // pressed once
+    const P = this.phase; if (code === 'KeyV') { CkUI.flipVoice(); return; } if (P === 'dead' || P === 'replay') { if (['Space', 'Enter', 'ShiftLeft', 'Tap'].includes(code) && (P === 'replay' || this.t > .7)) { if (P === 'replay') this.endReplay(); else { this.replayNext = false; this.wait = 0; } } return; }
+    if (this.userBats) { if (P === 'flight') { const d = this.aimDir(); if (code === 'Space' || code === 'Enter' || code === 'Tap') this.swing('hit', d); else if (/^Shift/.test(code) || code === 'Tap2') this.swing('loft', d); else if (code === 'KeyX') this.swing('block', d); } else if (P === 'live') { if (code === 'KeyR' || !save.ckRun && ['Space', 'Enter', 'Tap'].includes(code)) this.runNow(); else if (code === 'KeyX' || !save.ckRun && (/^Shift/.test(code) || code === 'Tap2')) this.turnBack(); } }
+    else if (P === 'aim') { if (/^Digit[1-5]$/.test(code)) { this.pickB.i = +code[5] - 1; CkUI.mode(); } if (code === 'KeyQ' || code === 'KeyE') { this.pickB.i = (this.pickB.i + (code === 'KeyE' ? 1 : 4)) % 5; CkUI.mode(); } if (code === 'KeyF') this.nextField(); if (['Space', 'Enter'].includes(code)) this.bowlNow(); }
+    else if (P === 'run') { if (['Space', 'Enter', 'Tap', 'ShiftLeft'].includes(code) && this.meter && this.meter.hit === null && this.t > .25) { this.meter.hit = clamp(this.t / this.runTime(), 0, 1); Sound.play('click'); } } else if (P === 'live' && ['Space', 'Enter', 'Tap'].includes(code) && this.catchPress === null) this.catchPress = this.T;
+  },
+  nextField() { const I = this.I; I.field = (I.field + 1) % 3; const b = I.bowler, a = this.aim; this.lineup(); this.aim = a; I.bowler = b; CkUI.mode(); Sound.play('click'); },
+  stick() { const k = (...c) => c.some(q => keys[q]) ? 1 : 0; let x = k('ArrowRight', 'KeyD') - k('ArrowLeft', 'KeyA'), y = k('ArrowUp', 'KeyW') - k('ArrowDown', 'KeyS'); if (CkUI.pad) { x += CkUI.pad[0]; y += CkUI.pad[1]; } return [x, y]; },
+  aimDir() { const [x, y] = this.stick(); return Math.hypot(x, y) < .3 ? null : Math.atan2(x, y) * 180 / Math.PI; },
+  dust(p) { for (let i = 0; i < 7; i++) this.parts.push({ p: [p[0], .05, p[2]], v: [gauss() * .7, .5 + Math.random() * .8, gauss() * .7], t: 0, l: .5, c: [.32, .25, .16], a: .45, s: .1 }); },
+
+  step(dt) {
+    this.T += dt; const slow = this.phase === 'live' && this.near ? .55 : 1; dt *= slow; if (slow < 1) this.T -= dt / slow - dt; this.t += dt; this.fade = Math.max(0, this.fade - dt); this.mood = damp(this.mood, this.phase === 'run' || this.phase === 'flight' ? .42 : .28, .5, dt); G.time = this.T; const P = this.phase;
+    if (P === 'replay') { this.rt += dt * this.rs; const n = this.rec.length; if (this.rt * 60 >= n - 1) this.endReplay(); else this.snap = this.rec[Math.floor(this.rt * 60)]; CkUI.tick(dt); this.fx(dt); return; }
+    for (const e of this.ents) e.t += dt; for (const s of this.stump) if (s) { s.t += dt; for (const k of s.r) k.a = Math.min(1.45, k.a + k.w * dt * (1 + k.a * 2)); for (const b of s.b) { b.v[1] -= 9.8 * dt; b.x += b.v[0] * dt; b.y = Math.max(.02, b.y + b.v[1] * dt); b.z += b.v[2] * dt; if (b.y <= .021) { b.v = [0, 0, 0]; b.w = 0; } } }
+    if (P === 'wait') { if (this.t > this.wait) { const f = this.then; this.then = null; if (f) f(); } }
+    else if (P === 'aim') { const [x, y] = this.stick(); this.aim.x = clamp(this.aim.x - x * dt * 1.0, -.85, .85); this.aim.L = clamp(this.aim.L - y * dt * 4.2, .5, 10.6); }
+    else if (P === 'ready') { if (this.t > this.wait) { this.phase = 'run'; this.t = 0; CkUI.mode(); } }
+    else if (P === 'run') this.runUp(dt); else if (P === 'flight') this.flight(dt); else if (P === 'live') { this.running(dt); if (this.phase === 'live') this.fieldStep(dt); this.follow(dt); }
+    else if (P === 'dead') { if (this.plan && this.plan.state) { if (this.plan.after) { const i = Math.min(Math.floor((this.T - this.plan.T0) * 60), this.plan.P.length - 1), q = this.plan.P[i]; Object.assign(this.ball, { x: q[0], y: q[1], z: q[2] }); } else if (this.plan.state === 'hand' && this.plan.best.f.hand) { const h = this.plan.best.f.hand; Object.assign(this.ball, { x: h[0], y: h[1], z: h[2] }); } if (this.runs && this.walkIn) this.runs.go = false; } else if (this.drift) { const v = this.drift, b = this.ball; v[1] -= 9.8 * dt; b.x += v[0] * dt; b.y += v[1] * dt; b.z += v[2] * dt; if (b.y < .05) { b.y = .05; v[1] *= -.4; v[0] *= .7; v[2] *= .7; if (Math.abs(v[1]) < .4) v[1] = 0; } } else if (this.K.hand) Object.assign(this.ball, { x: this.K.hand[0], y: this.K.hand[1], z: this.K.hand[2] }); this.follow(dt); this.crew(dt); if (this.t > this.wait) { if (this.replayNext) this.startReplay(); else { this.replayNext = false; this.moveOn(); } } }
+    if (['flight', 'live', 'dead', 'run'].includes(this.phase) && this.rec && (this.phase !== 'run' || this.t > this.runTime() - .5) && this.rec.length < 700) { this.ra = (this.ra || 0) + dt; if (this.ra > .0165) { this.ra = Math.min(.0165, this.ra - 1 / 60); this.record(); } } if (this.phase === 'over' || this.then && this.M.won >= 0) this.mood = 1; CkUI.tick(dt); this.fx(dt);
+  },
+  crew(dt) { // the celebration, the walk back and the umpire's signal
+    const r = this.res; if (!r) return; for (const f of this.fielders) if (f.to && (f.anim === 'run' || f.t > .3)) { const dx = f.to[0] - f.x, dz = f.to[2] - f.z, d = Math.hypot(dx, dz); if (d > .3) { const s = Math.min(d, 5.6 * dt); f.x += dx / d * s; f.z += dz / d * s; f.yaw = Math.atan2(-dx, -dz); f.anim = 'run'; f.pace = .85; f.ph += s * 2.05; } else { f.to = null; if (r.out) { f.anim = 'joy'; f.t = 0; } else { f.anim = 'ready'; } } }
+    const u = this.ents[13]; u.sign = r.out ? 'out' : r.six ? 'six' : r.four ? 'four' : r.wide ? 'wide' : r.nb ? 'nb' : ''; if (u.sign && !u.done) { u.done = true; u.t = 0; } if (r.out && this.t > .9 && this.outMan) { const o = this.outMan; o.anim = 'sadbat'; o.yaw = damp(o.yaw, 1.3, 4, dt); o.x -= Math.sin(o.yaw) * 1.35 * dt; o.z -= Math.cos(o.yaw) * 1.35 * dt; o.ph += dt * 3; } else if (this.S.anim === 'shot' && this.S.t > 1.3) { this.S.anim = r.six ? 'salute' : 'lean'; this.S.t = 0; }
+    for (const e of [this.S, this.N]) if (e.anim === 'batrun' && !r.out) { e.anim = 'lean'; e.t = 0; }
+  },
+  runUp(dt) {
+    const R = this.runTime(), W = this.W, u = this.t / R, spin = W.spin, from = -10 - (spin ? 5.5 : 15), to = spin ? -9.5 : -9.35, k = clamp(u, 0, 1), z = lerp(from, to, spin ? k : k * k * .35 + k * .65), v = (z - W.z) / Math.max(dt, .001); W.z = z; W.x = lerp(.95, .5, k); W.yaw = Math.PI; const left = this.t - R, pre = spin ? .6 : .52; if (left > -pre) { W.anim = 'bowl'; W.t = left; } else { W.anim = 'run'; W.pace = clamp(v / 7.5, .25, 1); W.ph += Math.abs(v) * dt * 1.95; }
+    if (this.S.anim === 'stance' && left > -.35) { this.S.anim = 'lift'; this.S.t = 0; } for (const f of this.fielders) if (f !== W && u > .45 && f.anim === 'idle') { f.anim = f === this.K ? 'crouch' : 'ready'; f.t = 0; } if (u > .5 && this.N.anim === 'lean' && left > -.3) { this.N.z = damp(this.N.z, -8.2, 3, dt); }
+    if (W.hand) Object.assign(this.ball, { x: W.hand[0], y: W.hand[1], z: W.hand[2], on: true }); if (this.t >= R) { if (!this.userBats) { this.D = this.release(); this.ai = this.aiSwing(); } this.phase = 'flight'; this.t = 0; W.t = 0; CkUI.mode(); Sound.burst(.12, 500, 1100, .12, 1.2); }
+  },
+  flight(dt) {
+    const D = this.D, t = this.t, p = D.at(t); if (this.S.goX !== undefined) this.S.x = damp(this.S.x, this.S.goX, 16, dt); Object.assign(this.ball, { x: p[0], y: p[1], z: p[2], on: true }); this.W.z += dt * (t < .5 ? 2.4 : .5); this.W.x += dt * .5; if (t >= D.t1 && !D.puff && D.t1 < D.tc + .1) { D.puff = true; this.dust([D.tx, 0, CK_ZS - D.L]); Sound.burst(.05, 420, 160, .3, .8); }
+    if (!this.userBats && this.ai && !this.shotIn && t >= D.tc - CK_SWING) { const a = this.ai, c = this.meet(a.kind === 'block' ? 'block' : a.s.kind); this.shotIn = { ...a }; Object.assign(this.S, { anim: 'shot', t: -CK_SWING - clamp(a.err, -.1, .1), shot: { kind: a.kind === 'block' ? 'block' : a.s.kind, foot: a.s.foot, loft: a.loft, c } }); }
+    if (t >= D.tc && !D.met) { D.met = true; if (this.userBats && !this.shotIn && this.L.help && this.M.cfg.level === 0 && D.hits && Math.random() < .8) this.swing('block', null, 0); if (this.hit()) { this.plan.T0 = this.T; this.near = false; CkUI.mode(); return; } D.missed = true; }
+    if (D.met && t >= Math.min(D.ts, D.tc + .06) && !D.pad && D.hits && !I0(this) && this.legs(D)) return;
+    if (D.met && t >= D.ts && !D.past) { D.past = true; if (D.hits) { if (I0(this)) { this.break(0); CkUI.pop('Free hit, not out'); } else { this.break(0, clamp(D.v * .28, 3, 7)); this.finish({ runs: 0, out: 'bowled' }); return; } } else if (this.shotIn && !D.wide) { CkUI.say(pickOf(CK_SAY.miss), 1); CkUI.crowd('ooh'); if (D.spin && this.shotIn.loft && Math.random() < .3 && !I0(this)) { this.break(0); this.finish({ runs: 0, out: 'stumped', by: 4 }); return; } } }
+    const K = this.K, tk = D.ts + Math.max(0, K.z - .5 - CK_ZS) / (D.v * .86); if (t > tk - .32 && K.anim !== 'take') { const q = D.at(tk); K.anim = 'take'; K.t = t - tk; K.h = q[1]; K.x = damp(K.x, q[0], 30, .1); } if (t > tk) { if (K.hand) Object.assign(this.ball, { x: K.hand[0], y: K.hand[1], z: K.hand[2] }); this.finish(D.nb ? { runs: 0, nb: true } : D.wide && !this.touched() ? { runs: 0, wide: true } : { runs: 0 }); }
+  },
+  touched: () => false,
+  legs(D) { D.pad = true; if (this.shotIn && this.shotIn.s.foot === 'B' && Math.random() < .6) return false; if (Math.random() > .4 || D.nb) return false; const hs = this.S.side, out = D.tx * hs > -.2 && D.s[1] < .66 && Math.abs(D.s[0]) < .125; this.ball.y = Math.min(this.ball.y, .5); Sound.burst(.08, 500, 180, .5, .9); CkUI.crowd('appeal'); if (out) this.finish({ runs: 0, out: 'lbw' }); else { CkUI.say('Big appeal, but the umpire says no.', 2); this.finish({ runs: 0 }); } return true; },
+  follow() { // a moment of slow motion before a catch that is up in the air
+    const B = this.plan, b = B && B.best; this.near = !!(b && b.air && B.state === 'loose' && b.i > 70 && (b.i / 60 - (this.T - B.T0)) < .55); if (this.phase === 'live') { this.trail.push([this.ball.x, this.ball.y, this.ball.z]); if (this.trail.length > 16) this.trail.shift(); }
+  },
+  fx(dt) {
+    for (const p of this.parts) { p.t += dt; p.v[1] -= (p.g || 1.5) * dt; for (let i = 0; i < 3; i++) p.p[i] += p.v[i] * dt; } this.parts = this.parts.filter(p => p.t < p.l && p.p[1] > -.1);
+    if (this.fire > this.T && !calm && Math.random() < dt * 5) { const a = Math.random() * TAU, o = [Math.sin(a) * 88, 34 + Math.random() * 16, Math.cos(a) * 88], c = pickOf([[2, .5, .15], [.3, .9, 2], [2, 1.5, .3], [1.6, .3, 1.5], [.4, 1.8, .6]]); for (let i = 0; i < 46; i++) { const u = Math.random() * 2 - 1, q = Math.random() * TAU, s = Math.sqrt(1 - u * u) * (9 + Math.random() * 2); this.parts.push({ p: [...o], v: [Math.cos(q) * s, u * 10, Math.sin(q) * s], t: 0, l: 1.1 + Math.random() * .5, c, a: 0, s: .5, g: 6 }); } Sound.burst(.9, 320, 60, .22, .6, .1, 'lowpass'); }
+  },
+
+  /* ---------- replay ---------- */
+  record() { this.rec.push({ b: { ...this.ball }, e: this.ents.map(e => ({ ...e })), s: this.stump.map(s => s && { r: s.r.map(k => ({ ...k })), b: s.b.map(k => ({ ...k })) }), t: this.t, p: this.phase }); },
+  startReplay() { this.replayNext = false; const r = this.res, n = this.rec.length; if (n < 40) { this.moveOn(); return; } const met = this.rec.findIndex(q => q.p === 'live' || q.p === 'dead'), stop = r.out === 'bowled' || r.out === 'lbw' || r.out === 'stumped' ? met + 60 : r.out === 'runout' ? n - 80 : n - 100; this.rec.length = clamp(Math.floor(stop), 50, n); this.phase = 'replay'; this.rt = 0; this.rs = r.six || r.four || r.out === 'caught' ? .72 : .4; this.rk = r.out === 'runout' || r.out === 'caught' || r.six || r.four ? 'side' : 'low'; this.met = met; this.cam = null; this.fade = .25; CkUI.mode(); },
+  endReplay() { this.snap = null; this.phase = 'dead'; this.t = 9; this.wait = 0; this.replayNext = false; this.cam = null; this.fade = .25; CkUI.mode(); },
+
+  /* ---------- pictures ---------- */
+  look(from, to, fov) { const b = norm([from[0] - to[0], from[1] - to[1], from[2] - to[2]]), r = norm(cross([0, 1, 0], b)); return { pos: from, r, u: cross(b, r), b, fov }; },
+  view(asp) { // where the camera is and what it looks at
+    const P = this.phase, tall = asp < 1, fov = tall ? 1.0 : .72, b = this.snap ? this.snap.b : this.ball, hs = this.S ? this.S.side : 1;
+    if (P === 'replay') { const S = this.snap || this.rec[0], k = this.rec.indexOf(S); if (this.rk === 'low') return [[1.9 * hs, .75, CK_ZS + 3.2], [0, .75, 4], .62, 9]; if (k < this.met + 14 || this.met < 0) return [[5.6 * hs, 1.35, CK_ZB - 3.6], [0, .95, CK_ZB - .2], .62, 9]; const f = this.plan && this.plan.best && !this.plan.best.miss ? S.e[this.ents.indexOf(this.plan.best.f)] : null; if (f && Math.hypot(f.x - b.x, f.z - b.z) < 9) { const l = Math.hypot(f.x, f.z) || 1; return [[f.x - f.x / l * 9 + 2, 2.2, f.z - f.z / l * 9], [f.x, 1.2, f.z], .62, 4]; } return [[b.x * .45, 7 + b.y * .3, b.z * .45 + 9], [b.x, b.y, b.z], .75, 5]; }
+    if (P === 'toss' || P === 'pick' || P === 'break' || P === 'over' || this.M.won >= 0) { const a = this.T * .06, r = this.M.won >= 0 ? 13 : 46, y = this.M.won >= 0 ? 3.4 : 15; return [[Math.sin(a) * r, y, Math.cos(a) * r + (this.M.won >= 0 ? 6 : 0)], [0, this.M.won >= 0 ? 1.6 : 2, this.M.won >= 0 ? 6 : 0], .85, 9]; }
+    if ((P === 'live' || P === 'dead' && !(this.res && (this.res.wide || this.res.nb))) && this.plan) { const r = this.res; if (r && r.out && this.t > 1 && this.hero) { const h = this.hero; return [[h.x + 5, 1.9, h.z + 5.5], [h.x, 1.25, h.z], .7, 3]; } const d = Math.hypot(b.x, b.z - CK_ZB), h = clamp(d / 40, 0, 1); return [[b.x * (.16 + h * .3), 3 + h * 7 + Math.max(0, b.y - 6) * .35, CK_ZB + 6.5 + (b.z - CK_ZB) * (.25 + h * .22)], [b.x * .94, b.y * .62 + .3, b.z], fov + .06 + clamp(b.y / 60, 0, .3), 5]; }
+    if (P === 'dead' && this.res && this.res.out && this.t > .7) return [[-2.6 * hs, 1.7, 3.4], [0, 1.1, CK_ZB], .62, 4];
+    if (this.userBats || !this.M) return tall ? [[-.0, 3.5, CK_ZB + 7], [0, .3, CK_ZB - 3.6], .98, 8] : [[.0, 3.15, CK_ZB + 6.7], [0, .62, CK_ZB - 3.4], .68, 8]; const z = Math.min(-13.6, (this.W ? this.W.z : -20) - 4.2); return P === 'flight' || P === 'dead' ? [[-.15, 4.4, -16], [0, tall ? -1.6 : asp > 1.9 ? -.5 : .5, CK_ZB - 1], tall ? .72 : .48, 5] : [[-.35, 4.6, z], [0, tall ? -2.2 : asp > 1.9 ? -.9 : .3, CK_ZB - 2.5], tall ? .78 : .5, 7];
+  },
+  env() {
+    const n = this.M && this.M.cfg.night, s = norm([.42, .8, .38]); return n ? { sun: norm([.25, .9, .3]), sunCol: [1.55, 1.6, 1.68], top: [.006, .01, .035], hor: [.045, .055, .11], gnd: [.52, .56, .55], night: .5, wet: 0, time: this.T, fog: .0004, ridge: [.01, .01, .03], cloud: .15, peak: 0, headP: [0, 900, 0], headD: [0, 1, 0] } : { sun: s, sunCol: [2.1, 1.85, 1.5], top: [.1, .27, .68], hor: [.55, .7, .88], gnd: [.2, .25, .17], night: 0, wet: 0, time: this.T, fog: .0006, ridge: [.3, .4, .5], cloud: .45, peak: 0, headP: [0, 900, 0], headD: [0, 1, 0] };
+  },
+  render(dt) {
+    Gfx.resize(); const asp = Gfx.canvas.width / Gfx.canvas.height, [f, t, fov, k] = this.view(asp); if (!this.cam || this.fade > .3) this.cam = { f: [...f], t: [...t], fov }; else { const c = this.cam; for (let i = 0; i < 3; i++) { c.f[i] = damp(c.f[i], f[i], k * .7, dt); c.t[i] = damp(c.t[i], t[i], k, dt); } c.fov = damp(c.fov, fov, 4, dt); } const c = this.cam, sh = calm ? 0 : this.shake || 0; this.shake = Math.max(0, sh - dt); const cam = this.look([c.f[0] + (Math.random() - .5) * sh * .3, c.f[1] + (Math.random() - .5) * sh * .3, c.f[2]], c.t, c.fov); Gfx.begin(cam); this.draw(cam); Gfx.end(this.env()); CkUI.fade(this.fade);
+  },
+  draw(cam) {
+    const Q = CkArt.m, o = cam.pos, S = this.snap, E = S ? S.e : this.ents, ball = S ? S.b : this.ball, M = this.M, home = CK_TEAMS[M.cfg.me], away = CK_TEAMS[M.cfg.opp], at = (x, y, z) => Mat.T(x - o[0], y - o[1], z - o[2]), W = Mat.T(-o[0], -o[1], -o[2]), P = this.phase;
+    Gfx.draw(Q.grass, W, null, null, false); Gfx.draw(Q.bowl, W, null, null, false); const jump = this.mood > .5 ? (this.mood - .5) * .9 : 0; Q.crowd.forEach((c, i) => Gfx.draw(c, at(0, calm ? 0 : jump * Math.abs(Math.sin(this.T * (6 + i * .7) + i * 2.1)), 0), hex(home.c1), hex(away.c1), false));
+    // players are drawn in their own space, then moved so the camera is the centre
+    const push = Gfx.draw; Gfx.draw = (m, a, t1, t2, cast) => { const w = a.slice(); w[12] -= o[0]; w[13] -= o[1]; w[14] -= o[2]; push.call(Gfx, m, w, t1, t2, cast); }; for (let i = 0; i < E.length; i++) { const h = CkArt.drawMan(E[i]); if (!S) this.ents[i].hand = h; } Gfx.draw = push;
+    const st = S ? S.s : this.stump; for (const e of [0, 1]) { const z = e ? -CK_ZS : CK_ZS, s = st[e], d = e ? -1 : 1; for (let i = 0; i < 3; i++) { const k = s && s.r[i]; Gfx.draw(s ? Q.lit : Q.stump, k ? Mat.chain(at((i - 1) * .11, 0, z), Mat.RZ(k.s * k.a * .5), Mat.RX(d * k.a)) : at((i - 1) * .11, 0, z)); } for (let i = 0; i < 2; i++) { const b = s && s.b[i]; Gfx.draw(s ? Q.bailLit : Q.bail, b ? Mat.chain(at(b.x, b.y, z + b.z), Mat.RX(b.w * this.T), Mat.RZ(b.w * .6 * this.T)) : at(i ? .057 : -.057, .72, z)); } }
+    if (ball.on) { const big = P === 'flight' ? 1.12 : 1 + clamp(Math.hypot(ball.x - o[0], ball.z - o[2]) / 42, 0, 1.7); Gfx.draw(Q.ball, Mat.chain(at(ball.x, Math.max(ball.y, .05 * big), ball.z), Mat.RX(-this.T * 17), Mat.S(big))); if (P === 'live') this.trail.forEach((p, i) => Gfx.sprite(p[0], p[1], p[2], .05 + i * .009, [.05 * i / 16 * 2, .05 * i / 16 * 2, .06 * i / 16 * 2])); }
+    if (!S && P === 'flight' && this.userBats) { const D = this.D; if (this.t < D.t1 + .1 && D.L > .3 && this.M.cfg.level < 2) Gfx.draw(Q.mark, Mat.mul(at(D.tx, .035, CK_ZS - D.L), Mat.S(1.7)), [1.5, .04, .02], null, false); }
+    if (!S && (P === 'aim' || P === 'run' && !this.userBats)) Gfx.draw(Q.mark, Mat.mul(at(this.aim.x, .035, CK_ZS - this.aim.L), Mat.S(2.1 + .2 * Math.sin(this.T * 6))), [1.5, .04, .02], null, false); if (!S && this.userBats && ['ready', 'run', 'flight'].includes(P)) { const d = this.aimDir(); if (d !== null) Gfx.draw(Q.arrow, Mat.chain(at(0, .04, CK_ZB), Mat.RY(-d * Math.PI / 180)), [1.5, 1.05, .2], null, false); }
+    const b = this.plan && this.plan.best; if (!S && P === 'live' && b && b.air && this.plan.state === 'loose' && b.i > 45) { const q = b.q; Gfx.draw(Q.mark, Mat.chain(at(q[0], .05, q[2]), Mat.S(5 + 1.2 * Math.sin(this.T * 9), 1, 4)), [1.7, 1.1, .2], null, false); }
+    for (const p of this.parts) { const u = 1 - p.t / p.l; Gfx.sprite(p.p[0], p.p[1], p.p[2], p.s * (p.a ? 1.6 - u * .6 : u), p.c.map(v => v * (p.a ? .5 * u : u)), p.a * u); } if (M.cfg.night) for (const l of CkArt.lamps) Gfx.sprite(l[0], l[1], l[2], 9, [.5, .52, .55]); if (this.mood > .55 && !calm) for (let i = 0; i < 9; i++) { const s = CkArt.seats[Math.random() * 260 | 0]; Gfx.sprite(s[0], s[1], s[2], .55, [1.5, 1.5, 1.6]); }
+    // the big screen shows the score
+    const I = this.I, put = (txt, x, y, h, c) => { let q = x; for (const ch of String(txt)) { const m = ch === '-' ? Q.dash : Q.digit[+ch]; if (m) Gfx.draw(m, Mat.chain(W, CkArt.board, Mat.T(q, y, .02), Mat.S(h / 5)), c, null, false); q += h * .8; } }, tx = `${I.runs}-${I.wkts}`; put(tx, -tx.length * 1.9, 4.6, 5.2, [1.6, 1.25, .4]); const ov = `${I.balls / 6 | 0}`; put(ov, -9, .8, 2.4, [.8, 1.2, 1.6]); put(String(I.balls % 6), -9 + ov.length * 2 + 1.1, .8, 1.6, [.8, 1.2, 1.6]); if (I.target) put(I.target, 4, .8, 2.4, [1.6, .5, .3]);
+  },
+};
+const I0 = C => C.I.free; // a free hit: only a run out counts
+
+Keys.mode = function () { return G.cricket ? 'cricket' : G.train ? 'train' : G.bus ? 'bus' : 'bike'; };
+Object.assign(Guide.KEYS, { cricket: [['Aim the shot or ball', [['←', 'ArrowLeft KeyA'], ['→', 'ArrowRight KeyD'], ['↑', 'ArrowUp KeyW'], ['↓', 'ArrowDown KeyS']]], ['Hit, bowl, run', [['Space', 'Space Enter']]], ['Big hit, no run', [['Shift', 'ShiftLeft ShiftRight']]], ['Block', [['X', 'KeyX']]], ['Change ball', [['Q', 'KeyQ'], ['E', 'KeyE']]], ['Change field', [['F', 'KeyF']]]] }); Guide.TAP.cricket = '';
+
+</script>
+<script>
+// Cricket screens: choosing a match, the score strip, commentary, stadium sound, touch controls and results.
+'use strict';
+
+const CK_HUD = `
+  <div class="ckTop"><div class="ckTags"><span data-h="pp" hidden>Powerplay</span><span data-h="fh" class="hot" hidden>Free hit</span><span data-h="spd" hidden></span></div><p class="ckSay" data-h="say" aria-live="polite"></p>
+    <div class="chips"><button data-ck="card" title="Scorecard (C)">Scores</button><button data-ck="skip" title="Play the rest of this over quickly">Skip over</button><button class="pauseBtn" aria-label="Pause">II</button></div></div>
+  <div class="ckBot">
+    <div class="ckPad" data-h="pad" aria-label="Aim"><i data-h="knob"></i></div>
+    <div class="ckMid"><div class="hint" data-h="hint"></div><div class="ckPicks" data-h="picks" hidden></div><div class="ckMeter" data-h="meter" hidden><i data-h="zone"></i><u data-h="mark"></u><b data-h="mTxt"></b></div></div>
+    <div class="ckActs"><button data-ck="b2" data-h="b2"></button><button data-ck="b1" data-h="b1" class="hot"></button><button data-ck="b3" data-h="b3"></button></div>
+    <div class="ckStrip"><div class="ckTeam" data-h="team"><b data-h="tName"></b><strong data-h="score"></strong><span data-h="ov"></span></div><div class="ckMen"><span data-h="m1"></span><span data-h="m2"></span></div><div class="ckBowl"><span data-h="bw"></span><div data-h="balls"></div></div><p data-h="need"></p></div>
+  </div>
+  <div class="ckFade" data-h="fade"></div><div class="ckTape" data-h="tape" hidden>Replay</div>
+  <div class="pops" data-h="pops"></div><div class="bigp" data-h="big"></div><div class="ckPanel" data-h="panel" hidden></div>`;
+
+const CkUI = {
+  last: null, pad: null, m: null, open1: '', sayT: 0, sayP: 0, tim: null, bed: null,
+
+  /* ---------- choosing a match ---------- */
+  open() {
+    if (save.ckTeam === save.ckOpp) save.ckOpp = (save.ckTeam + 1) % CK_TEAMS.length; const C = Cricket; if (!G.cricket || G.state !== 'menu' || C.shown !== save.ckTeam * 100 + save.ckOpp * 2 + save.ckNight) this.scene();
+    const chips = (id, cur, key) => { $(id).innerHTML = CK_TEAMS.map((t, i) => `<button data-t="${i}" aria-pressed="${i === cur}" aria-label="${t.name}"><i style="background:linear-gradient(${t.c1} 62%,${t.acc} 62%)"></i>${t.short}</button>`).join(''); $(id).onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; Sound.play('click'); const v = +b.dataset.t; if (key === 'ckTeam' && v === save.ckOpp) save.ckOpp = save.ckTeam; if (key === 'ckOpp' && v === save.ckTeam) save.ckTeam = save.ckOpp; save[key] = v; store(); this.open(); }; };
+    chips('ckMe', save.ckTeam, 'ckTeam'); chips('ckThem', save.ckOpp, 'ckOpp'); $('ckVs').textContent = `${CK_TEAMS[save.ckTeam].name} v ${CK_TEAMS[save.ckOpp].name}`;
+    UI.seg('ckOvers', CK_OVERS.map(o => o === 20 ? 'T20, 20 overs' : o + ' overs'), save.ckOvers, i => { save.ckOvers = i; store(); this.open(); }); UI.seg('ckLevel', CK_LEVELS.map(l => l.name), save.ckLevel, i => { save.ckLevel = i; store(); this.open(); }); UI.seg('ckTime', ['Day match', 'Under lights'], save.ckNight, i => { save.ckNight = i; store(); this.open(); });
+    for (const [id, k, t] of [['ckRun', 'ckRun', 'Auto running'], ['ckReplay', 'ckReplay', 'Replays'], ['ckVoice', 'ckVoice', 'Commentator']]) { $(id).textContent = `${t} ${save[k] ? 'on' : 'off'}`; $(id).setAttribute('aria-pressed', !!save[k]); }
+    const st = save.ckStars[this.slot()]; $('ckInfo').innerHTML = this.goals().map((t, i) => `<div>${STAR(st >> i & 1)}${t}</div>`).join(''); $('ckNote').textContent = `${CK_LEVELS[save.ckLevel].text}. ${save.ckPlayed ? `Won ${save.ckWins} of ${save.ckPlayed}. Highest score ${save.ckBest}.` : 'Full T20 rules: powerplay, free hits and a Super Over if it is a tie.'}`;
+    const old = C.stored(), r = $('ckBack'); r.hidden = !old; if (old) { const I = old.inn[old.cur]; r.innerHTML = `Continue your match<small>${CK_TEAMS[I.bat].name} ${I.runs}-${I.wkts} after ${I.balls / 6 | 0}.${I.balls % 6} of ${old.sup ? 1 : old.cfg.overs}</small>`; } UI.show('cricket');
+  },
+  slot: (l = save.ckLevel, o = save.ckOvers) => l * 4 + o, goals(o = save.ckOvers) { return ['Win the match', `Hit ${[2, 4, 7, 12][o]} sixes`, `Take ${[2, 4, 6, 8][o]} wickets`]; },
+  scene() { // the stadium behind the menu
+    const C = Cricket; CkArt.build(); G.cricket = true; G.bus = G.train = false; G.state = 'menu'; Object.assign(C, { M: C.fresh({ me: save.ckTeam, opp: save.ckOpp, overs: 20, level: 0, night: !!save.ckNight }), phase: 'toss', T: C.T || 0, t: 0, parts: [], cam: null, snap: null, mood: .3, fade: 0, fire: 0, shake: 0, shown: save.ckTeam * 100 + save.ckOpp * 2 + save.ckNight }); C.M.inn = [C.side(save.ckTeam)]; C.lineup(); this.m = null;
+  },
+  play(cfg) { // called from UI.play once sound is running
+    BusUI.touch(false); this.last = cfg; this.pad = null; this.tim = null; this.open1 = ''; const box = $('huds'); box.className = ''; box.innerHTML = `<div class="hud ck">${CK_HUD}${Guide.html('cricket')}</div>`; const m = {}; box.querySelectorAll('[data-h]').forEach(e => { m[e.dataset.h] = e; }); m.root = box.firstChild; m.combo = document.createElement('i'); this.m = m; UI.hudEls = [m]; UI.riders = []; $('touch').hidden = true;
+    box.querySelector('.pauseBtn').onclick = () => { Sound.play('click'); UI.pause(); }; box.querySelector('[data-ck=card]').onclick = () => { Sound.play('click'); this.card(); }; box.querySelector('[data-ck=skip]').onclick = e => { e.target.blur(); Sound.play('click'); Cricket.skip(); };
+    for (const [k, code] of [['b1', 'Space'], ['b2', 'ShiftLeft'], ['b3', 'KeyX']]) { const b = m[k]; b.onpointerdown = e => { e.preventDefault(); b.classList.add('dn'); if (!UI.paused) Cricket.key(k === 'b1' && Cricket.phase === 'live' && Cricket.userBats ? 'KeyR' : code); }; b.onpointerup = b.onpointercancel = b.onpointerleave = () => b.classList.remove('dn'); }
+    const pad = m.pad, move = e => { const r = pad.getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / R * 1.25, y = -(e.clientY - r.top - R) / R * 1.25; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } this.pad = [x, y]; m.knob.style.transform = `translate(${x * R * .55}px,${-y * R * .55}px)`; }, end = () => { this.pad = null; m.knob.style.transform = ''; };
+    pad.onpointerdown = e => { e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch (x) { /* synthetic */ } move(e); }; pad.onpointermove = e => { if (this.pad) move(e); }; pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = end;
+    m.picks.onclick = e => { const b = e.target.closest('button'); if (!b) return; b.blur(); if (b.dataset.f) Cricket.nextField(); else if (Cricket.phase === 'aim') { Cricket.pickB.i = +b.dataset.i; Sound.play('click'); this.mode(); } };
+    m.panel.onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled && this.acts) { Sound.play('click'); const f = this.acts[+b.dataset.a]; if (f) f(); } };
+    Portal.gameplayStart(); UI.big(''); UI.show(null); if (document.activeElement) document.activeElement.blur(); Cricket.begin(cfg); Sound.setMusic(save.music);
+  },
+
+  /* ---------- panels: toss, bowlers, innings break, scorecard ---------- */
+  panel(html, acts, id = '') { const p = this.m && this.m.panel; if (!p) return; this.acts = acts || null; this.open1 = html ? id : ''; p.innerHTML = html; p.hidden = !html; this.mode(); const b = p.querySelector('button.main:not(:disabled)'); if (b) b.focus({ preventScroll: true }); },
+  btn: (i, t, main, off) => `<button data-a="${i}" class="${main ? 'main' : ''}" ${off ? 'disabled' : ''}>${t}</button>`,
+  toss() {
+    const C = Cricket, c = C.M.cfg, me = CK_TEAMS[c.me], op = CK_TEAMS[c.opp], call = h => { const land = Math.random() < .5, won = land === h, side = land ? 'Heads' : 'Tails'; Sound.tone(1900, 2300, .5, 'sine', .08); Sound.tone(2900, 2600, .4, 'sine', .05, .06); if (won) this.panel(`<h2>${side}. You won the toss</h2><p>What will ${me.name} do first?</p><div class="row">${this.btn(0, 'Bat first', 1)}${this.btn(1, 'Bowl first', 1)}</div>`, [() => go(c.me), () => go(c.opp)], 'toss2'); else { const bat = Math.random() < .5; this.panel(`<h2>${side}. ${op.name} won the toss</h2><p>They will ${bat ? 'bat' : 'bowl'} first.</p>${this.btn(0, 'Start', 1)}`, [() => go(bat ? c.opp : c.me)], 'toss2'); } }, go = t => { this.panel(''); C.start(t); };
+    this.panel(`<h2>${me.name} v ${op.name}</h2><p>${c.overs} overs each. Call the toss.</p><div class="row">${this.btn(0, 'Heads', 1)}${this.btn(1, 'Tails', 1)}</div>`, [() => call(true), () => call(false)], 'toss');
+  },
+  pickBowler(auto) {
+    const C = Cricket, I = C.I, T = C.bowlT, list = Object.keys(CK_BOWL).map(Number).sort((a, b) => CK_BOWL[b][1] - CK_BOWL[a][1]); this.auto = auto;
+    this.panel(`<h2>Who bowls over ${(I.balls / 6 | 0) + 1}?</h2><div class="ckList">${list.map((i, n) => { const w = I.w[i], ok = C.canBowl(i), left = C.quota - (w.b / 6 | 0); return `<button data-a="${n}" class="${i === auto ? 'main' : ''}" ${ok ? '' : 'disabled'}>${T.names[i]}<small>${CK_BOWL[i][0] === 'pace' ? 'Fast' : 'Spin'}, ${w.w}-${w.r}. ${i === I.last ? 'Just bowled' : left ? left + (left === 1 ? ' over left' : ' overs left') : 'No overs left'}</small></button>`; }).join('')}</div>`, list.map(i => () => C.choose(i)), 'pick');
+  },
+  sheet(I) {
+    const t = CK_TEAMS[I.bat], c = Cricket.M.cfg, f = CK_TEAMS[I.bat === c.me ? c.opp : c.me], ov = b => `${b / 6 | 0}.${b % 6}`, men = I.b.map((b, i) => [b, i]).filter(([b, i]) => b.b || b.how || i === I.str || i === I.non), bw = I.w.map((w, i) => [w, i]).filter(([w]) => w.b || w.r);
+    return `<h3>${t.name} ${I.runs}-${I.wkts} <small>${ov(I.balls)} overs</small></h3><table><tbody>${men.map(([b, i]) => `<tr><td>${t.names[i]}<small>${b.how || 'not out'}</small></td><td><b>${b.r}</b> (${b.b})</td><td>${b.f}x4 ${b.s}x6</td></tr>`).join('')}<tr><td>Extras</td><td><b>${I.extras}</b></td><td></td></tr></tbody></table><table><tbody>${bw.map(([w, i]) => `<tr><td>${f.names[i]}</td><td><b>${w.w}-${w.r}</b></td><td>${ov(w.b)} ov</td></tr>`).join('')}</tbody></table>`;
+  },
+  card() {
+    const C = Cricket; if (this.open1 === 'card') { UI.resume(); return; } if (!C.M || !C.M.inn.length || G.state !== 'race' || UI.paused) return; if (C.phase === 'toss') return;
+    this.under = this.open1; UI.paused = true; Sound.hush(true); this.panel(`<div class="ckCards">${C.M.inn.map(I => `<div>${this.sheet(I)}</div>`).join('')}</div>${this.btn(0, 'Back to the match', 1)}`, [() => UI.resume()], 'card');
+  },
+  unCard() { if (this.open1 !== 'card') return; const u = this.under; this.panel(''); if (u === 'pick') this.pickBowler(this.auto); else if (u === 'break') this.break(Cricket.M.sup > 0 && Cricket.M.cur % 2 === 0); },
+  break(sup) {
+    const C = Cricket, M = C.M, A = M.inn[M.cur - 1], I = C.I, t = CK_TEAMS[I.bat], a = CK_TEAMS[A.bat], top = A.b.reduce((q, b, i) => b.r > A.b[q].r ? i : q, 0), w = A.w.reduce((q, b, i) => b.w > A.w[q].w || b.w === A.w[q].w && b.r < A.w[q].r && b.b ? i : q, 10);
+    if (sup) this.panel(`<h2>Scores level. Super Over!</h2><p>One over each, and two wickets end it. ${t.name} bat first.</p>${this.btn(0, 'Start the Super Over', 1)}`, [() => C.goOn()], 'break');
+    else this.panel(`<h2>${a.name} ${A.runs}-${A.wkts}</h2><p>${t.name} need <b>${I.target}</b> from ${C.overs} ${C.overs === 1 ? 'over' : 'overs'}.</p><table><tbody><tr><td>Top score</td><td>${a.names[top]} ${A.b[top].r} (${A.b[top].b})</td></tr><tr><td>Best bowling</td><td>${t.names[w]} ${A.w[w].w}-${A.w[w].r}</td></tr><tr><td>Sixes and fours</td><td>${A.sixes} and ${A.fours}</td></tr></tbody></table>${this.btn(0, C.userBats ? 'Start the chase' : 'Defend it', 1)}`, [() => C.goOn()], 'break'); this.say(sup ? 'It is a tie! We are going to a Super Over!' : `${t.name} need ${I.target} to win.`, 3);
+  },
+
+  /* ---------- score strip ---------- */
+  score() {
+    const m = this.m, C = Cricket; if (!m || !C.M.inn.length) return; const I = C.I, T = C.batT, set = UI.set, n = i => `${T.names[i]}${i === I.str ? '*' : ''} ${I.b[i].r} (${I.b[i].b})`; m.team.style.setProperty('--team', T.c1); m.team.style.setProperty('--team2', T.acc); m.team.classList.toggle('pale', ['#f4c521'].includes(T.c1)); set(m.tName, T.short); set(m.score, `${I.runs}-${I.wkts}`); set(m.ov, `${I.balls / 6 | 0}.${I.balls % 6} / ${C.overs}`);
+    set(m.m1, I.wkts >= C.maxW ? 'All out' : n(I.str)); set(m.m2, I.wkts >= C.maxW ? '' : n(I.non)); const w = I.bowler >= 0 ? I.w[I.bowler] : null; set(m.bw, w ? `${C.bowlT.names[I.bowler]} ${w.w}-${w.r}` : C.bowlT.name + ' bowling'); m.balls.innerHTML = I.over.slice(-9).map(b => `<i class="${b === 'W' ? 'w' : b === '4' ? 'f' : b === '6' ? 's' : /^(wd|nb)/.test(b) ? 'x' : ''}">${b === '0' ? '&middot;' : b}</i>`).join('');
+    const left = C.left(), need = C.need(), rr = I.balls ? I.runs / I.balls * 6 : 0; set(m.need, I.target ? need > 0 ? `Need ${need} from ${left} ${left === 1 ? 'ball' : 'balls'}` : 'Target reached' : I.balls > 5 ? `Run rate ${rr.toFixed(1)}. On course for ${Math.round(I.runs + rr * left / 6)}` : 'First innings'); m.pp.hidden = I.balls >= C.ppBalls || !!C.M.sup; m.fh.hidden = !I.free;
+  },
+  T: () => document.body.classList.contains('touch'),
+  mode() { // which controls and hints fit this moment
+    const m = this.m, C = Cricket; if (!m || !C.M) return; const P = C.phase, bat = C.M.inn.length ? C.userBats : true, T = this.T(), busy = !!this.open1, k = a => Keys.name(Keys.of(a)); m.root.dataset.ph = busy ? 'panel' : P; m.root.classList.toggle('bat', bat); m.tape.hidden = P !== 'replay'; const lab = (e, t) => { UI.set(e, t); e.style.visibility = t ? 'visible' : 'hidden'; };
+    const live = P === 'live', play = ['ready', 'run', 'flight', 'aim'].includes(P); if (P === 'dead' || P === 'replay') { lab(m.b1, 'Skip'); lab(m.b2, ''); lab(m.b3, ''); } else if (bat) { lab(m.b1, live ? 'Run' : play ? 'Hit' : ''); lab(m.b2, live ? '' : play ? 'Big hit' : ''); lab(m.b3, live ? 'Stay' : play ? 'Block' : ''); } else { lab(m.b1, P === 'aim' ? 'Bowl' : P === 'run' ? 'Release' : live ? 'Catch' : ''); lab(m.b2, ''); lab(m.b3, ''); }
+    m.picks.hidden = P !== 'aim' || busy; if (P === 'aim') { const B = C.pickB, F = CK_FIELDS[C.I.field]; m.picks.innerHTML = CK_BALLS[B.k].map((b, i) => `<button data-i="${i}" aria-pressed="${i === B.i}">${b.name}</button>`).join('') + `<button data-f="1" class="fld">Field: ${F.name}</button>`; }
+    m.root.querySelector('[data-ck=skip]').disabled = !['aim', 'ready', 'pick', 'run'].includes(P); if (P === 'flight' && C.D) { m.spd.hidden = false; UI.set(m.spd, `${C.D.name}, ${Math.round(C.D.kmh)} km/h`); } else if (P === 'aim' || P === 'ready') m.spd.hidden = true;
+    let h = ''; const fresh1 = C.I && C.I.balls < 4 && save.ckPlayed < 3; if (!busy && fresh1) { if (bat && (P === 'ready' || P === 'run')) h = T ? 'Hold the pad towards the gap, then tap Hit when the marker reaches green' : `Hold an arrow to choose where to hit, then press ${k('hit')} as the marker reaches green. ${k('loft')} hits it in the air`; else if (P === 'aim') h = T ? 'Move the red target with the pad, choose a ball, then tap Bowl' : `Move the red target with the arrows, choose a ball with 1 to 5, then press ${k('hit')}`; else if (!bat && P === 'run') h = T ? 'Tap Release in the green part' : `Press ${k('hit')} in the green part`; } if (!busy && live && bat && !save.ckRun) h = T ? 'Tap Run to take a run' : `Press ${k('hit')} to run, ${k('block')} to stay`; UI.set(m.hint, h);
+  },
+  timing(e, miss) { const a = Math.abs(e); this.tim = { e, t: 0 }; if (miss) this.pop(a > 1 ? e < 0 ? 'Too early' : 'Too late' : 'Out of reach'); else this.pop(a < .18 ? 'Perfect timing' : a < .45 ? e < 0 ? 'Slightly early' : 'Slightly late' : e < 0 ? 'Early' : 'Late'); },
+  tick(dt) {
+    const m = this.m, C = Cricket; this.air(dt); if (!m) return; const P = C.phase, L = C.L; if (this.tim) { this.tim.t += dt; if (this.tim.t > 1) this.tim = null; }
+    const bowl = !C.userBats && P === 'run' && !this.open1, bat = C.userBats && L.help && (P === 'flight' || this.tim && P !== 'replay'); if (m.meter.hidden !== !(bowl || bat)) m.meter.hidden = !(bowl || bat);
+    if (bowl) { const at = C.meter && C.meter.hit !== null ? C.meter.hit : clamp(C.t / C.runTime(), 0, 1); m.zone.style.cssText = 'left:80%;width:12%'; m.mark.style.left = at * 100 + '%'; UI.set(m.mTxt, 'Release'); } else if (bat && C.D) { const w = .17 * L.win / 1.0; m.zone.style.cssText = `left:${50 - w * 45}%;width:${w * 90}%`; m.mark.style.left = clamp(50 + (this.tim ? this.tim.e * .17 * L.win : C.t - (C.D.tc - CK_SWING)) * 100, 0, 100) + '%'; UI.set(m.mTxt, 'Timing'); }
+    if (this.sayT > 0) { this.sayT -= dt; if (this.sayT <= 0) { this.sayP = 0; m.say.classList.remove('on'); } }
+  },
+  fade(v) { const m = this.m; if (m) { const o = calm ? '0' : String(Math.round(clamp(v / .35, 0, 1) * 10) / 10); if (m.fade._o !== o) { m.fade._o = o; m.fade.style.opacity = o; } } },
+  pop(t) { UI.pop({ k: 0 }, t); }, key(code) {
+    if (this.open1) { const bs = [...this.m.panel.querySelectorAll('button:not(:disabled)')], at = bs.indexOf(document.activeElement); if (/^(Space|Enter|NumpadEnter)$/.test(code)) (bs[at] || bs.find(b => b.classList.contains('main')) || bs[0]).click(); else if (/^(ArrowRight|ArrowDown|KeyD|KeyS)$/.test(code)) bs[(at + 1) % bs.length].focus(); else if (/^(ArrowLeft|ArrowUp|KeyA|KeyW)$/.test(code)) bs[(at + bs.length - 1) % bs.length].focus(); return; }
+    if (code === 'KeyC') this.card(); else Cricket.key(code);
+  },
+
+  /* ---------- commentary ---------- */
+  say(t, p = 1) { if (this.m && (p >= this.sayP || this.sayT < .4)) { this.sayP = p; this.sayT = 3.2; UI.set(this.m.say, t); this.m.say.classList.add('on'); this.speak(t, p); } },
+  speak(t, p) { try { const S = window.speechSynthesis; if (!S || !save.ckVoice || !save.sfx) return; if (S.speaking || S.pending) { if (p < 2) return; S.cancel(); } if (!this.voice) { const v = S.getVoices(); this.voice = v.find(q => /en[-_]IN/i.test(q.lang)) || v.find(q => /en[-_]GB/i.test(q.lang)) || v.find(q => /^en/i.test(q.lang)); } const u = new SpeechSynthesisUtterance(t); if (this.voice) u.voice = this.voice; u.lang = this.voice ? this.voice.lang : 'en-GB'; u.rate = p > 1 ? 1.18 : 1.08; u.pitch = p > 1 ? 1.15 : 1; u.volume = .95; S.speak(u); } catch (e) { /* no speech on this device: the words still show */ } },
+  hush() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { /* not available */ } },
+  flipVoice() { save.ckVoice = save.ckVoice ? 0 : 1; store(); this.hush(); this.pop('Commentator ' + (save.ckVoice ? 'on' : 'off')); },
+  call(r, was, s) {
+    const C = Cricket, I = C.I, H = C.hatB || (C.hatB = [-1, 0]); if (r.out && r.out !== 'runout') { if (H[0] === I.bowler) H[1]++; else C.hatB = [I.bowler, 1]; } else if (!r.wide && !r.nb && H[0] === I.bowler) C.hatB = [-1, 0]; const L = CK_SAY, mine = C.userBats;
+    if (r.out) { UI.big('OUT'); const o = I.b[r.gone]; this.say(C.hatB[1] === 3 ? L.hat[0] : `${pickOf(L[r.out])} ${ckLast(C.batT.names[r.gone])} goes for ${o.r}.`, 3); this.crowd(mine ? 'groan' : 'roar'); this.pop(`${C.batT.names[r.gone]} ${o.r} (${o.b})`); }
+    else if (r.six) { UI.big('SIX'); this.say(pickOf(L.six), 2); this.crowd('roar'); this.horn(); } else if (r.four) { UI.big('FOUR'); this.say(pickOf(L.four), 2); this.crowd('cheer'); this.horn(); }
+    else if (r.wide) { this.say(pickOf(L.wide), 2); this.pop('Wide'); } else if (r.nb) { this.say(L.nb[0], 2); this.pop('No ball'); this.horn(); } else if (r.runs) { this.say(pickOf(L[['', 'one', 'two', 'three'][Math.min(3, r.runs)]]), 1); this.crowd('clap'); } else if (this.sayT < 2.2) this.say(pickOf(L.dot), 0);
+    if (r.runs && !r.wide) for (const [n, k] of [[50, 'fifty'], [100, 'hundred']]) if (was < n && s.r >= n) { this.say(L[k][0], 3); this.pop(`${n} for ${C.batT.names[C.S.idx]}`); this.crowd('roar'); }
+  },
+  overDone() { const C = Cricket, I = C.I, n = I.balls / 6; this.pop(`End of over ${n}`); this.say(`End of over ${n}. ${C.batT.name} ${I.runs} for ${I.wkts}.`, 2); this.crowd('clap'); },
+  won() { const t = this.margin(); UI.big(''); this.pop(t); this.say(t + '!', 4); this.crowd('roar'); this.horn(); Sound.play(Cricket.M.won === Cricket.M.cfg.me ? 'win' : 'lose'); this.mode(); if (this.m) { UI.set(this.m.need, t); this.m.spd.hidden = true; } },
+  margin() { const M = Cricket.M, I = M.inn[M.cur], A = M.inn[M.cur - 1], n = CK_TEAMS[M.won].name; if (M.sup) return `${n} win the Super Over`; if (M.won === I.bat) { const w = 10 - I.wkts; return `${n} win by ${w} ${w === 1 ? 'wicket' : 'wickets'}`; } const r = A.runs - I.runs; return `${n} win by ${r} ${r === 1 ? 'run' : 'runs'}`; },
+
+  /* ---------- stadium sound ---------- */
+  swell(dur, f0, f1, vol, up = .15, q = 1, delay = 0) { const c = Sound.ctx; if (!c) return; const t = c.currentTime + delay, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = Sound.noise; s.loop = true; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.linearRampToValueAtTime(f1, t + dur * .4); f.frequency.linearRampToValueAtTime(f0 * .8, t + dur); g.gain.setValueAtTime(.0008, t); g.gain.linearRampToValueAtTime(vol, t + up); g.gain.exponentialRampToValueAtTime(.0008, t + dur); s.connect(f); f.connect(g); g.connect(Sound.fxBus); s.start(t, Math.random()); s.stop(t + dur + .05); },
+  shout(f0, f1, dur, vol, n = 7, delay = 0) { const c = Sound.ctx; if (!c) return; for (let i = 0; i < n; i++) { const t = c.currentTime + delay + Math.random() * .09, k = .8 + Math.random() * .7, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f0 * k, t); o.frequency.linearRampToValueAtTime(f1 * k, t + dur); f.type = 'bandpass'; f.Q.value = 3; f.frequency.setValueAtTime(700 + i * 60, t); f.frequency.linearRampToValueAtTime(1150 + i * 40, t + dur * .5); g.gain.setValueAtTime(.0008, t); g.gain.linearRampToValueAtTime(vol / n * 2, t + .05); g.gain.exponentialRampToValueAtTime(.0008, t + dur); o.connect(f); f.connect(g); g.connect(Sound.fxBus); o.start(t); o.stop(t + dur + .03); } },
+  crowd(kind) {
+    const C = Cricket; switch (kind) {
+      case 'roar': C.mood = 1; this.swell(3.6, 620, 1250, .62, .22, .7); this.swell(3, 1400, 2300, .26, .35, .9, .08); this.shout(230, 330, 1.3, .1, 8); this.clap(26, 2.4); break; case 'cheer': C.mood = Math.max(C.mood, .9); this.swell(2.4, 640, 1150, .45, .2, .7); this.swell(2, 1500, 2100, .16, .3, 1, .06); this.clap(22, 2); break;
+      case 'clap': C.mood = Math.max(C.mood, .45); this.clap(14, 1.2); break; case 'ooh': C.mood = Math.max(C.mood, .6); this.swell(1.1, 820, 420, .34, .1, 1.4); this.shout(260, 170, .8, .07, 6); break; case 'groan': C.mood = Math.max(C.mood, .5); this.swell(1.8, 560, 300, .4, .16, 1.1); this.shout(230, 130, 1.1, .08, 6); break; case 'appeal': this.shout(290, 390, .5, .16, 6); this.shout(400, 330, .6, .16, 6, .3); this.swell(1.2, 700, 1200, .3, .1); break;
+    }
+  },
+  clap(n, dur) { for (let i = 0; i < n; i++) Sound.burst(.03, 1500 + Math.random() * 900, 900, .07 + Math.random() * .05, 1.6, Math.random() * dur); },
+  crack(Q, soft, edge) { if (edge) { Sound.tone(1900, 900, .03, 'triangle', .3); Sound.burst(.03, 3200, 1500, .25, 2); return; } const v = soft ? .4 : .6 + Q * .4; Sound.tone(1250, 480, .05, 'triangle', .55 * v); Sound.tone(420, 150, .09, 'sine', .7 * v); Sound.burst(.045, 2600, 900, .6 * v, .9); if (Q > .8 && !soft) Sound.burst(.35, 900, 300, .12, .6, .03); },
+  horn() { if (!Sound.ctx) return; [[0, 392], [.13, 392], [.26, 523], [.45, 659]].forEach(([d, f]) => { Sound.tone(f, f, .16, 'sawtooth', .05, .25 + d); Sound.tone(f * 1.005, f, .16, 'square', .025, .25 + d); }); this.drum(8, .3); },
+  drum(n, d = 0) { for (let i = 0; i < n; i++) { const t = d + i * .165; if (i % 4 !== 3) Sound.tone(i % 2 ? 210 : 115, i % 2 ? 160 : 58, .13, 'sine', .22, t); if (i % 2) Sound.burst(.03, 2300, 1500, .1, 2, t); } },
+  air(dt) { // the murmur of the ground follows the mood
+    const c = Sound.ctx; if (!c) return; if (!this.bed) { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = Sound.noise; s.loop = true; f.type = 'bandpass'; f.frequency.value = 480; f.Q.value = .55; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(Sound.fxBus); s.start(); this.bed = { f, g }; } const v = Cricket.mood || .3; this.bed.g.gain.setTargetAtTime(.035 + v * v * .17 + .012 * Math.sin(Cricket.T * .9), c.currentTime, .3); this.bed.f.frequency.setTargetAtTime(420 + v * 420, c.currentTime, .4);
+    this.beat = (this.beat === undefined ? 6 : this.beat) - dt; if (this.beat < 0) { this.beat = 9 + Math.random() * 12; if (['ready', 'aim', 'wait'].includes(Cricket.phase)) this.drum(12); }
+  },
+  quiet() { if (this.bed) this.bed.g.gain.setTargetAtTime(0, Sound.ctx.currentTime, .1); this.hush(); this.open1 = ''; this.m = null; Sound.setMusic(save.music); },
+
+  /* ---------- results ---------- */
+  results() {
+    const M = Cricket.M, c = M.cfg, win = M.won === c.me, o = CK_OVERS.indexOf(c.overs), mine = M.inn.filter(I => I.bat === c.me), his = M.inn.filter(I => I.bat !== c.me), A = mine[0], B = his[0], sixes = A.sixes, wk = B.wkts, got = (win ? 1 : 0) | (sixes >= [2, 4, 7, 12][o] ? 2 : 0) | (wk >= [2, 4, 6, 8][o] ? 4 : 0), at = this.slot(c.level, o), neu = [1, 2, 4].filter(b => got & ~save.ckStars[at] & b).length * 100, pay = CK_LEVELS[c.level].pay, runs = A.runs * 3, wp = wk * 25, prize = win ? [250, 500, 900, 1600][o] : [60, 120, 220, 400][o], earn = Math.round((runs + wp + prize) * pay) + neu;
+    save.ckStars[at] |= got; save.ckPlayed++; if (win) save.ckWins++; save.ckBest = Math.max(save.ckBest, A.runs); save.coins += earn; store(); this.hush();
+    const best = (I, t) => { const i = I.b.reduce((q, b, k) => b.r > I.b[q].r ? k : q, 0); return `${CK_TEAMS[t].names[i]} ${I.b[i].r} (${I.b[i].b})`; }, wk1 = I => { const i = I.w.reduce((q, w, k) => w.b && (w.w > I.w[q].w || w.w === I.w[q].w && w.r < I.w[q].r) ? k : q, 10); return [i, I.w[i]]; }, [bi, bw] = wk1(B), sc = I => `${I.runs}-${I.wkts} (${I.balls / 6 | 0}.${I.balls % 6})`, rows = [[CK_TEAMS[c.me].name, sc(A)], [CK_TEAMS[c.opp].name, sc(B)]]; if (M.sup) rows.push(['Super Over', M.inn.slice(-2).map(I => `${CK_TEAMS[I.bat].short} ${I.runs}`).join(', ')]);
+    rows.push(['Your top score', best(A, c.me)], ['Your best bowling', `${CK_TEAMS[c.me].names[bi]} ${bw.w}-${bw.r}`], ['Runs, wickets and match prize', `${runs} + ${wp} + ${prize}`], ['Difficulty', 'x' + pay]); if (neu) rows.push(['New stars', neu]); rows.push(['Coins earned', '+' + fmt(earn)]);
+    $('rStars').innerHTML = this.goals(o).map((t, i) => `<div>${STAR(got >> i & 1)}${t}</div>`).join(''); $('rTitle').textContent = this.margin(); $('rRows').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join(''); $('rBoard').innerHTML = ''; $('rBoard').hidden = true; UI.next = { mode: 'cricket', me: c.me, opp: c.opp, overs: c.overs, level: c.level, night: c.night }; $('rNext').textContent = 'Play again'; $('rRetry').hidden = true; $('rGarage').textContent = 'Teams'; UI.show('result'); $('rNext').focus({ preventScroll: true });
+  },
+  wire(on) {
+    on('bCricket', () => this.open()); const cfg = () => ({ mode: 'cricket', me: save.ckTeam, opp: save.ckOpp, overs: CK_OVERS[save.ckOvers], level: save.ckLevel, night: !!save.ckNight }); on('ckGo', () => UI.play(cfg())); on('ckBack', () => UI.play({ ...cfg(), resume: true }));
+    for (const k of ['ckRun', 'ckReplay', 'ckVoice']) on(k, () => { save[k] = save[k] ? 0 : 1; store(); this.open(); });
+  },
+};
+
+/* ---------- joining the rest of the game ---------- */
+{
+  const step = G.step, render = G.render, map = Keys.map, music = Sound.setMusic; G.cricket = false;
+  G.step = function (dt) { if (!this.cricket) return step.call(this, dt); if (this.state === 'menu' || this.state === 'done') { Cricket.T += dt; this.time = Cricket.T; for (const e of Cricket.ents) e.t += dt; Cricket.fx(dt); return; } Cricket.step(dt); };
+  G.render = function (dt) { if (this.cricket) Cricket.render(dt); else render.call(this, dt); };
+  Keys.map = function (code, mode = this.mode()) { const to = map.call(this, code, mode); return mode === 'cricket' ? { MouseLeft: 'Tap', MouseRight: 'Tap2' }[to] || to : to; };
+  Sound.setMusic = function (v) { music.call(this, v); if (this.ctx && G.cricket && G.state !== 'menu') { this.muBus.gain.value *= .3; this.songBus.gain.value *= .35; } }; // the ground is louder than the band
+}
+
+</script>
+<script>
 // Screens, race display, garage, friends lobby, start-up.
 'use strict';
 
@@ -4123,14 +4868,14 @@ const UI = {
   screen: 'home', world: 0, sel: 0, paused: false, tryOn: null, gearKind: 'helmet', gearPick: null, tab: 'bike', way: 'same', hudEls: [],
 
   show(id) {
-    this.screen = id; for (const s of ['home', 'stages', 'bus', 'train', 'garage', 'friends', 'music', 'account', 'controls', 'pause', 'result']) $(s).hidden = s !== id; $('hud').hidden = !(id === null || id === 'pause');
+    this.screen = id; for (const s of ['home', 'stages', 'bus', 'train', 'cricket', 'garage', 'friends', 'music', 'account', 'controls', 'pause', 'result']) $(s).hidden = s !== id; $('hud').hidden = !(id === null || id === 'pause');
     document.querySelectorAll('[data-coins]').forEach(e => { e.textContent = fmt(save.coins); }); document.querySelectorAll('[data-tokens]').forEach(e => { e.textContent = fmt(save.tokens); });
   },
   seg(id, items, cur, pick) { const box = $(id); box.innerHTML = items.map((t, i) => `<button data-i="${i}" aria-pressed="${i === cur}">${t}</button>`).join(''); box.onclick = e => { const b = e.target.closest('[data-i]'); if (b && !b.disabled) { Sound.play('click'); pick(+b.dataset.i); } }; },
 
   /* ---------- home ---------- */
   home() {
-    G.state = 'menu'; this.paused = false; this.tryOn = null; Sound.intensity = .15; Sound.engine(0, 0, 0, false); G.menuBike = save.bike;
+    if (G.cricket) { G.cricket = false; Cricket.on = false; CkUI.quiet(); } G.state = 'menu'; this.paused = false; this.tryOn = null; Sound.intensity = .15; Sound.engine(0, 0, 0, false); G.menuBike = save.bike;
     if (!G.track || G.track.length || G.endless || G.bus || G.train || G.menuBus !== null || G.menuTrain !== null || G.menuWorld !== this.world || G.menuCond !== 'stage') { G.endless = false; G.menuTrack(this.world); }
     $('bestTxt').textContent = save.best ? 'Best ' + fmt(save.best) : 'No best score yet'; $('bikeTxt').textContent = BIKES[save.bike].name; this.audioLabels(); this.show('home');
   },
@@ -4220,7 +4965,7 @@ const UI = {
 
   /* ---------- race ---------- */
   play(cfg) {
-    this.last = cfg; this.paused = false; this.tryOn = null; Sound.start(); Sound.setMusic(save.music); Sound.setSfx(save.sfx); Sound.hush(false); if (cfg.mode === 'bus') { BusUI.play(cfg); return; } if (cfg.mode === 'train') { TrainUI.play(cfg); return; } BusUI.touch(false); G.begin(cfg); if (G.net) Net.set({ a: 1 });
+    this.last = cfg; this.paused = false; this.tryOn = null; Sound.start(); Sound.setMusic(save.music); Sound.setSfx(save.sfx); Sound.hush(false); if (cfg.mode === 'cricket') { CkUI.play(cfg); return; } G.cricket = false; if (cfg.mode === 'bus') { BusUI.play(cfg); return; } if (cfg.mode === 'train') { TrainUI.play(cfg); return; } BusUI.touch(false); G.begin(cfg); if (G.net) Net.set({ a: 1 });
     const n = G.players.length, box = $('huds'); box.className = n > 1 ? 'two' : ''; box.innerHTML = G.players.map((p, i) => `<div class="hud">${HUD_HTML}${Guide.html(n < 2 ? 'bike' : i ? 'two' : 'one')}</div>`).join(''); this.hudEls = [...box.children].map(h => { const m = {}; h.querySelectorAll('[data-h]').forEach(e => { m[e.dataset.h] = e; }); m.root = h; return m; });
     box.querySelectorAll('.pauseBtn').forEach((b, i) => { b.hidden = i > 0; b.onclick = () => { Sound.play('click'); this.pause(); }; });
     box.querySelectorAll('.viewBtn').forEach((b, i) => { b.onclick = () => { G.nextView(i); b.blur(); }; });
@@ -4231,7 +4976,7 @@ const UI = {
   },
   pause() { if (this.paused || !['race', 'count'].includes(G.state)) return; this.paused = true; $('pTitle').textContent = G.net ? 'Race still running' : 'Paused'; $('pRetry').hidden = G.net; $('pQuit').textContent = this.freeRide() ? 'Finish drive' : 'Quit to menu'; if (!G.net) { Sound.hush(true); Portal.gameplayStop(); } this.audioLabels(); Tunes.draw(); this.show('pause'); $('pResume').focus({ preventScroll: true }); },
   freeRide: () => (G.bus ? ['free', 'far'].includes(Bus.H.id) && !Bus.p.finished && Bus.p.s > 100 : !!G.train && G.st.len === Infinity && Train.p.s > 200) && ['race', 'done'].includes(G.state),
-  resume() { if (!this.paused) return; this.paused = false; Sound.hush(false); if (!G.net) Portal.gameplayStart(); this.show(null); document.activeElement && document.activeElement.blur(); },
+  resume() { if (!this.paused) return; this.paused = false; if (G.cricket) CkUI.unCard(); Sound.hush(false); if (!G.net) Portal.gameplayStart(); this.show(null); document.activeElement && document.activeElement.blur(); },
   audioLabels() { for (const [ids, t, v] of [[['bMusic', 'pMusic'], 'Music ', save.music], [['bSfx', 'pSfx'], 'Sound ', save.sfx]]) for (const id of ids) { $(id).textContent = t + (v ? 'on' : 'off'); $(id).setAttribute('aria-pressed', v); } },
   pop(p, t, pts = '') { const m = this.hudEls[p.k]; if (!m) return; const d = document.createElement('div'); d.textContent = t; if (pts) { const s = document.createElement('small'); s.textContent = pts; d.append(s); } m.pops.prepend(d); while (m.pops.children.length > 3) m.pops.lastChild.remove(); setTimeout(() => d.remove(), 1250); },
   big(t, p) { this.hudEls.forEach((m, k) => { if (p && p.k !== k) return; const b = m.big; b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }); },
@@ -4303,10 +5048,10 @@ const UI = {
     $('fName').addEventListener('input', e => { save.name = e.target.value.trim().slice(0, 12); store(); if (Net.ch) Net.set({ n: cleanName(save.name || 'Rider') }); }); on('fCreate', () => UI.joinRoom(Net.newCode(), true)); on('fEnter', () => UI.joinRoom($('fCodeIn').value, false)); $('fCodeIn').addEventListener('keydown', e => { if (e.key === 'Enter') UI.joinRoom($('fCodeIn').value, false); }); on('fLeave', () => { Net.leave(); UI.friends(); }); on('fGo', () => UI.startFriends());
     for (const [id, k, f] of [['fStage', 'stage', Number], ['fLevel', 'level', Number], ['fCond', 'cond', String]]) $(id).addEventListener('change', e => { UI.setup[k] = f(e.target.value); UI.pushSetup(); }); $('fBots').addEventListener('change', e => { UI.setup.bots = e.target.checked; UI.pushSetup(); }); $('fFair').addEventListener('change', e => { UI.setup.fair = e.target.checked; UI.pushSetup(); });
     on('pResume', () => UI.resume()); on('pRetry', () => UI.play(UI.last)); on('pQuit', () => { if (UI.freeRide()) { UI.resume(); G.state = 'done'; Portal.gameplayStop(); (G.train ? TrainUI : BusUI).results(); return; } Net.leave(); UI.toMenu(); });
-    const after = f => () => Portal.adBreak(f); on('rNext', after(() => UI.next ? UI.play(UI.next) : UI.toMenu(() => { UI.way = 'net'; UI.friends(); }))); on('rRetry', after(() => UI.play(UI.last))); on('rGarage', () => { const { bus, train } = G; UI.toMenu(() => train ? TrainUI.open() : bus ? BusUI.open() : UI.garage()); }); BusUI.wire(on, tap); TrainUI.wire(on, tap); Cloud.wire(on); on('rMenu', () => { Net.leave(); UI.toMenu(); });
+    const after = f => () => Portal.adBreak(f); on('rNext', after(() => UI.next ? UI.play(UI.next) : UI.toMenu(() => { UI.way = 'net'; UI.friends(); }))); on('rRetry', after(() => UI.play(UI.last))); on('rGarage', () => { const { bus, train, cricket } = G; UI.toMenu(() => cricket ? CkUI.open() : train ? TrainUI.open() : bus ? BusUI.open() : UI.garage()); }); BusUI.wire(on, tap); TrainUI.wire(on, tap); CkUI.wire(on); Cloud.wire(on); on('rMenu', () => { Net.leave(); UI.toMenu(); });
 
     const playing = () => ['race', 'count'].includes(G.state) && !UI.paused, typing = e => /^(INPUT|SELECT)$/.test(e.target.tagName);
-    const act = code => { if (playing() && G.bus && code === 'Space') Bus.door(); if (playing() && G.bus && code === 'KeyH') Bus.horn(); if (playing() && G.train) { if (code === 'Space') Train.door(); if (code === 'KeyH') Train.horn(); if (code === 'KeyQ') Train.answer(); if (code === 'ArrowLeft' || code === 'KeyA') Train.point(-1); if (code === 'ArrowRight' || code === 'KeyD') Train.point(1); } if (playing() && G.bus) { if (code === 'KeyQ') Bus.signalTo(-1); if (code === 'KeyE') Bus.signalTo(1); } if (playing() && code === 'KeyC') G.nextView(0); if (playing() && code === 'Slash' && G.players.length > 1) { G.nextView(1); } };
+    const act = code => { if (G.cricket) { if (playing()) CkUI.key(code); else if (code === 'KeyC' && CkUI.open1 === 'card') UI.resume(); return; } if (playing() && G.bus && code === 'Space') Bus.door(); if (playing() && G.bus && code === 'KeyH') Bus.horn(); if (playing() && G.train) { if (code === 'Space') Train.door(); if (code === 'KeyH') Train.horn(); if (code === 'KeyQ') Train.answer(); if (code === 'ArrowLeft' || code === 'KeyA') Train.point(-1); if (code === 'ArrowRight' || code === 'KeyD') Train.point(1); } if (playing() && G.bus) { if (code === 'KeyQ') Bus.signalTo(-1); if (code === 'KeyE') Bus.signalTo(1); } if (playing() && code === 'KeyC') G.nextView(0); if (playing() && code === 'Slash' && G.players.length > 1) { G.nextView(1); } };
     addEventListener('keydown', e => {
       const code = typing(e) ? e.code : Keys.press(e.code); if (GAME_KEYS.has(code) && !typing(e)) { keys[code] = 1; if (playing()) e.preventDefault(); } if (e.repeat) return; if (playing()) { Keys.watch(e.code, code, true); Guide.light(code, true); } if (e.code === 'KeyG' && !typing(e) && (playing() || UI.paused)) Guide.flip();
       if (code === 'Slash' && playing()) e.preventDefault(); act(code);
