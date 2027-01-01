@@ -11,13 +11,13 @@
 h1,h2,.go{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-style:italic;font-weight:900;line-height:.95;margin:0;text-wrap:balance}
 a{color:var(--sun);text-underline-offset:3px}a:focus-visible{outline:3px solid #35c4ff;outline-offset:3px}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
-.hero{padding-bottom:44px;min-height:min(720px,88svh);display:grid;align-items:end;background:linear-gradient(#21122500 45%,#211225),url(bike.jpg) 50% 40%/cover}
-.hero h1{font-size:clamp(76px,14vw,170px);line-height:.8;letter-spacing:-.02em;text-shadow:0 4px 0 var(--ink)}
-.hero p{max-width:34ch;font-size:21px;line-height:1.45;margin:22px 0 24px;text-shadow:0 1px 6px var(--ink)}
-.go{display:inline-block;background:var(--sun);color:var(--ink);text-decoration:none;font-size:34px;padding:17px 34px 19px;border-radius:7px}.go:hover{background:#ffd860}
+.top{padding:44px 0 26px}.top h1{font-size:clamp(64px,11vw,128px);line-height:.85;letter-spacing:-.02em}.top p{font-size:21px;line-height:1.45;margin:16px 0 0;max-width:44ch}
+.games{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding-bottom:40px}.games a{grid-column:span 2;position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none}.games a:nth-child(-n+2){grid-column:span 3;aspect-ratio:16/9}
+.games img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.games a:hover img{transform:scale(1.04)}.games span{position:absolute;inset:auto 0 0;padding:60px 18px 14px;background:linear-gradient(#21122500,#211225e6);font-size:17px;line-height:1.3}.games b{display:block;font:italic 900 clamp(40px,5vw,60px)/.95 "Barlow Condensed","Arial Narrow",Impact,sans-serif}.games a:hover b{color:var(--sun)}
+@media(max-width:720px){.games{grid-template-columns:1fr}.games a,.games a:nth-child(-n+2){grid-column:auto;aspect-ratio:16/9}}@media(prefers-reduced-motion:reduce){.games img{transition:none}}
 .ride{display:grid;grid-template-columns:3fr 2fr;gap:36px;align-items:center;padding:52px 0}.ride+.ride{grid-template-columns:2fr 3fr}.ride+.ride img{order:1}
 .ride img{width:100%;height:auto;border-radius:10px;display:block}.ride h2,.friends h2{font-size:clamp(42px,6vw,64px)}.ride p{margin:14px 0 0;max-width:46ch}
-.friends{background:var(--hot);color:#fff;padding:56px 0;margin-top:28px}.friends ol{margin:20px 0 0;padding-left:1.3em;max-width:60ch}.friends li{margin:6px 0}
+.friends{background:var(--hot);color:#fff;padding:56px 0;margin-top:28px}.friends ol{margin:20px 0 0;padding-left:1.3em;max-width:60ch}.friends li{margin:6px 0}.friends a{color:#fff}
 .save{padding:52px 0 20px}.save p{max-width:66ch;margin:0}.save h2,.doc h2{font-size:34px;margin:0 0 10px}
 footer{padding:26px 0 46px;font-size:16px}footer a{margin-right:22px}
 .doc{padding:48px 0;max-width:70ch}.doc h1{font-size:clamp(50px,9vw,84px);margin:22px 0 12px}.doc h2{margin-top:36px}.doc li{margin:7px 0}
@@ -28,7 +28,7 @@ footer{padding:26px 0 46px;font-size:16px}footer a{margin-right:22px}
 <main class="wrap doc">
 <a href="index.html">Dusk Riders</a>
 <h1>Privacy policy</h1>
-<p>Last updated 28 December 2026. This covers the Dusk Riders website and the Dusk Riders apps for Windows and Android. The game has no adverts and no tracking, and its maker runs no server that collects your data.</p>
+<p>Last updated 1 January 2027. This covers the Dusk Riders website and the Dusk Riders apps for Windows and Android. The game has no adverts and no tracking, and its maker runs no server that collects your data.</p>
 <h2>Progress on your device</h2>
 <p>Your coins, stars, vehicles, settings and rider name are stored on the device you play on. Clearing the browser's data for this website, or removing the app and its data, deletes them.</p>
 <h2>Google sign-in, in the apps only</h2>
@@ -47,7 +47,7 @@ footer{padding:26px 0 46px;font-size:16px}footer a{margin-right:22px}
 <li>Remove the game's access at any time in your <a href="https://myaccount.google.com/connections">Google account settings</a>.</li>
 </ul>
 <h2>Online rooms</h2>
-<p>Racing in an online room connects the players' devices to each other. A free outside service, PeerJS, introduces the devices, and may pass the data on if they cannot connect directly. Other people in the room receive your rider name, your bike and clothing choices and your position in the race. Their devices, and the connection services, can also see your internet (IP) address. Share room codes only with people you trust. Nothing from a race is kept by the game's maker.</p>
+<p>Racing in an online room, or playing chess with a friend online, connects the players' devices to each other. A free outside service, PeerJS, introduces the devices, and may pass the data on if they cannot connect directly. Other people in the room receive your rider name, your bike and clothing choices and your position in the race, or in chess your name, moves and clock. Their devices, and the connection services, can also see your internet (IP) address. Share room codes only with people you trust. Nothing from a race or an online chess game is kept by the game's maker.</p>
 <h2>Other services</h2>
 <p>This website is hosted by GitHub Pages. Fonts come from Google Fonts, and the online room code comes from jsDelivr. Like any website host, these services see your IP address when your device loads files from them, under their own privacy policies.</p>
 <h2>Contact</h2>
